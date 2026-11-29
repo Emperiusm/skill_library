@@ -53,6 +53,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`flesh-dynamics-godot-soft-body-paint`](characters/flesh-dynamics-godot-soft-body-paint/SKILL.md) | Add runtime soft-body flesh to an animated Godot character with Flesh Dynamics: paint soft regions, one godot-cpp binary for 4.3-4.7, 26-neighbour weld, plain paths. |
 | [`comfyui-yedp-face3d-face-reconstruction`](characters/comfyui-yedp-face3d-face-reconstruction/SKILL.md) | Reconstruct one editable 3D face from one image with Yedp-Face3D in ComfyUI, track and animate it, reuse expressions across shots via OpenPose plus ControlNet. |
 
+| [`rigged-vehicle-asset-pack-blender-unreal`](characters/rigged-vehicle-asset-pack-blender-unreal/SKILL.md) | Ship a rigged vehicle asset in Blender and Unreal: 45k-75k polygons, Substance Painter PBR slots at 2K, constraint-driven rig, four LODs on one rig, five package formats including a Chaos Vehicle project. |
 ## Procedural generation and worlds (`procgen-worlds/`)
 
 | Skill | What it teaches |
@@ -110,6 +111,8 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`unity-planet-database-burst-terrain`](procgen-worlds/unity-planet-database-burst-terrain/SKILL.md) | Build a procedural planet in Unity with a lat/lon planet database queried by a Burst CPU mesh generator: icosahedron subdivided around the camera, weighted heightmaps per vertex, terrain/water/atmosphere from one source. |
 | [`procedural-race-circuits-racing-line-first`](procgen-worlds/procedural-race-circuits-racing-line-first/SKILL.md) | Generate procedural race circuits racing-line-first: measure 173 real circuits, score up to 24 candidates per seed against grade statistics, minimum-curvature racing line coloured by the speed profile, surroundings last. |
 | [`blender-geometry-nodes-data-visualization`](procgen-worlds/blender-geometry-nodes-data-visualization/SKILL.md) | Turn a Census density map into 3D bars in Blender: Krita cleanup to isolated blobs, image texture into a Principled BSDF, Geometry Nodes extrusion driven by ColorRamp and Multiply values. DEPTH-LIMITED: frames only, no transcript. |
+| [`unity-terragen-unified-planet-renderer`](procgen-worlds/unity-terragen-unified-planet-renderer/SKILL.md) | Unified Unity planet renderer (TerraGen): one codebase for terrain, ocean, clouds, and atmosphere; double precision plus floating origin for the descent; Fresnel 2% ocean fix. |
+| [`parsegen-recursive-descent-room-generation`](procgen-worlds/parsegen-recursive-descent-room-generation/SKILL.md) | Generate rooms with ParseGen: Blueprint 1x1 placement cells, then a recursive-descent-style parser fits room shapes onto the patterns. |
 ## AI video and film (`ai-video/`)
 | [`h3md-director-multi-person-swap`](ai-video/h3md-director-multi-person-swap/SKILL.md) | Swap up to 5 people in any live-action video with MiniMax H3 in ComfyUI: SAM3.1 tracks people by identity, Qwen Image 2.1 builds a keyframe plan at every crossing, the Director renders with the Remake LoRA. 0.6 update: rebuilt keyframes with a pre-scan drag-line identity check, 19 to 10 keyframes on a 38 s five-person clip, single-keyframe redo, ~1 min render per 1 s video on an RTX 5090. |
 | [`h3-facerefine-plus`](ai-video/h3-facerefine-plus/SKILL.md) | Refine faces in MiniMax H3 video with ComfyUI-H3-FaceRefine-Plus v0.2.0: one Mode dropdown picks the V1 or V2 recipe, heavy steps run on the GPU for a 2.7x speedup, default strength 0.30. |
@@ -230,6 +233,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`layershop-background-removal-sam-rmbg`](materials-shaders/layershop-background-removal-sam-rmbg/SKILL.md) | Remove backgrounds in LayerShop, the Photoshop-style ComfyUI editor: SAM 3.1 finds the object, BiRefNet, RMBG 3.0, or Lucida cuts the edge by content type, result stays a paintable mask or new layer. DEPTH-LIMITED. |
 | [`bevy-wgsl-aurora-curtain-raymarch`](materials-shaders/bevy-wgsl-aurora-curtain-raymarch/SKILL.md) | Place an aurora by the latitude of the curtain each pixel looks at in Bevy/WGSL: raymarched curtains at 3 km per degree, real 64/54/50-degree oval edges, distance dimming and reddening, cheapest-first gates before the march. |
 
+| [`hand-painted-miniature-texture-projection`](materials-shaders/hand-painted-miniature-texture-projection/SKILL.md) | Texture a character from real paint: sculpt, 3D-print, hand-paint, photograph, project back onto the mesh, Kuwahara blend, and drive A-E-I-O-U shape keys from your own voice with Sound to Samples. |
 ## Engine and runtime (`engine-runtime/`)
 | [`karles22-cycles-houdini-solaris`](engine-runtime/karles22-cycles-houdini-solaris/SKILL.md) | Render Blender Cycles inside Houdini 22 Solaris with the karles22 Hydra 2 delegate: one Render Settings node, MaterialX native, even per-pixel sampling, photon caustics, and one-click in-render post FX. |
 | [`godot-steam-deck-frame-budget-perf`](engine-runtime/godot-steam-deck-frame-budget-perf/SKILL.md) | Make a Godot game run smoothly on the Steam Deck: spare frame budget builds the next procedural city, GDExtension C++ rewrites, 3 ms destruction budget, per-frame telemetry. |
@@ -307,6 +311,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`leveldot-godot-hotspot-texturing`](engine-runtime/leveldot-godot-hotspot-texturing/SKILL.md) | Model and texture a Godot level in Leveldot, a standalone Godot-made level editor: extrude and hotspot-texture with no manual UV mapping, then export into Godot and walk the level. DEPTH-LIMITED: frames only, no transcript. |
 | [`godot-48-trail3d-fogvolume-dust`](engine-runtime/godot-48-trail3d-fogvolume-dust/SKILL.md) | Godot 4.8 RC1 Trail3D sword trail and FogVolume dust burst: swing-plane alignment, volume_size 160, volume_depth 128, reprojection 0.6, local warm emission fix. |
 
+| [`unity-urp-2d-water-line-shader`](engine-runtime/unity-urp-2d-water-line-shader/SKILL.md) | 2D water shader in Unity URP: per-frame water line and wetness per leg, hide below the line, wobble the edge, snap to the pixel grid. |
 ## Automation and bridges (`automation/`)
 
 | Skill | What it teaches |
@@ -354,6 +359,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 
 | [`claude-code-agent-office-threejs`](automation/claude-code-agent-office-threejs/SKILL.md) | Turn Claude Code session logs into a live three.js office: sessions as team leads, sub-agents as characters at role-based desks, A* pathfinding, canvas-texture monitors, LED status encoding, low-power throttle so it can stay open all day. |
 | [`claude-fable-headless-self-check-game-loop`](automation/claude-fable-headless-self-check-game-loop/SKILL.md) | Build a browser game with Claude Fable 5.2 in Claude Code: one small change per build, headless same-shot screenshots plus frame-time self-check, human judges feel and sound. |
+| [`blender-batch-renamer-naming-cleanup`](automation/blender-batch-renamer-naming-cleanup/SKILL.md) | Clean Blender names with the built-in Batch Renamer: Ctrl+F2, scope and data type, find and replace, set name, strip characters, change case, chained into one naming rule. |
 ## No-tooling examples (`no-tooling/`)
 
 | Skill | What it teaches |
