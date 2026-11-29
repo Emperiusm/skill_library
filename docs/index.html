@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>skill_library: game tooling skills for AI agents</title>
-<meta name="description" content="312 executable game-tooling skills learned from real workflow videos, updated daily. Installs into Claude Code, Codex, Cursor, and any Agent Skills reader.">
+<meta name="description" content="318 executable game-tooling skills learned from real workflow videos, updated daily. Installs into Claude Code, Codex, Cursor, and any Agent Skills reader.">
 <style>
   :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --dim:#8b949e; --accent:#58a6ff; }
   * { box-sizing: border-box; }
@@ -31,14 +31,14 @@
 <body>
 <main>
   <h1>skill_library</h1>
-  <p class="sub">312 executable game-tooling skills, learned from real workflow videos by a daily scout, plus imported engine skills. Every skill is a plain SKILL.md an agent can execute end to end.</p>
+  <p class="sub">318 executable game-tooling skills, learned from real workflow videos by a daily scout, plus imported engine skills. Every skill is a plain SKILL.md an agent can execute end to end.</p>
   <div class="install">
     <code>npx skills add Emperiusm/skill_library
 claude plugin marketplace add Emperiusm/skill_library
 claude plugin install skill-library@skill-library</code>
   </div>
-  <input id="search" type="search" placeholder="Search 312 skills (try: godot, keying, crowd, publish)" aria-label="Search skills">
-<section><h2>Engine and runtime <span class="count">71</span></h2>
+  <input id="search" type="search" placeholder="Search 318 skills (try: godot, keying, crowd, publish)" aria-label="Search skills">
+<section><h2>Engine and runtime <span class="count">72</span></h2>
 <div class="grid">
 <article class="card" data-search="ai-3d-engine-export hand an ai asset to unity, unreal, or blender without losing scale, materials, or pivots: shared export gates plus per-target settings tables and a fresh-scene re-import proof. trigger when exporting an ai asset into an...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/ai-3d-engine-export/SKILL.md">ai-3d-engine-export</a></h3>
@@ -308,6 +308,10 @@ claude plugin install skill-library@skill-library</code>
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/unity-sdf-ui-shader-batching/SKILL.md">unity-sdf-ui-shader-batching</a></h3>
   <p>Build Unity UI images with rounded corners, soft shadows, and shine in a single shader without breaking batching: rounded-box SDF on one quad, per-corner radii packed into UV channels, mesh grown by shadow bounds in...</p>
 </article>
+<article class="card" data-search="unity-urp-2d-water-line-shader build a 2d water shader in unity urp the way altruisticfox6486 tests it for a giant mech entrance: a small script tells each leg&#x27;s shader every frame where the water line is and how wet the leg is, the shader hides...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/unity-urp-2d-water-line-shader/SKILL.md">unity-urp-2d-water-line-shader</a></h3>
+  <p>Build a 2D water shader in Unity URP the way AltruisticFox6486 tests it for a giant mech entrance: a small script tells each leg&#x27;s shader every frame where the water line is and how wet the leg is, the shader hides...</p>
+</article>
 <article class="card" data-search="voxel-hierarchy-aggregate-forest-rendering design reference for voxel-hierarchy aggregate forest rendering after toni macaroni&#x27;s chlorophyll engine: the screen-footprint threshold, tile voxel-hierarchy traversal, whole-tile aggregates, unique streaming proxy...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/voxel-hierarchy-aggregate-forest-rendering/SKILL.md">voxel-hierarchy-aggregate-forest-rendering</a></h3>
   <p>Design reference for voxel-hierarchy aggregate forest rendering after Toni Macaroni&#x27;s Chlorophyll Engine: the screen-footprint threshold, tile voxel-hierarchy traversal, whole-tile aggregates, unique streaming proxy...</p>
@@ -325,7 +329,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Build and edit 3D meshes directly inside the Godot editor with Xogot Modeler (first public beta, Godot Asset Store): block out levels with basic shapes, edit vertices, edges, and faces, extrude and bevel, draw curved...</p>
 </article>
 </div></section>
-<section><h2>Procedural generation and worlds <span class="count">55</span></h2>
+<section><h2>Procedural generation and worlds <span class="count">57</span></h2>
 <div class="grid">
 <article class="card" data-search="agentic-terrain-pipeline build game terrain inside unreal as an editable node graph with an ai agent driving it: erosion chains, sub-0.1s preview, auto-mask material layers, real-survey import matched to the centimeter, 4k to 16k builds, and...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/agentic-terrain-pipeline/SKILL.md">agentic-terrain-pipeline</a></h3>
@@ -451,6 +455,10 @@ claude plugin install skill-library@skill-library</code>
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/parametric-ship-generator-isometric/SKILL.md">parametric-ship-generator-isometric</a></h3>
   <p>Generate sci-fi ships (and stations, megacities) as parametric 3D geometry drawn isometrically onto a 2D canvas in plain JavaScript: grid-snapped hull segments, taper profiles, fit rules for engines/noses/wings...</p>
 </article>
+<article class="card" data-search="parsegen-recursive-descent-room-generation generate procedural rooms with parsegen the way dev-rygy builds the labyrinth: pre-place blueprint 1x1 cells that mark where rooms will go, using delaunay triangulation, pathfinding, and drunkard&#x27;s walk patterns defined...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/parsegen-recursive-descent-room-generation/SKILL.md">parsegen-recursive-descent-room-generation</a></h3>
+  <p>Generate procedural rooms with ParseGen the way dev-rygy builds The Labyrinth: pre-place Blueprint 1x1 cells that mark where rooms will go, using Delaunay Triangulation, pathfinding, and Drunkard&#x27;s Walk patterns defined...</p>
+</article>
 <article class="card" data-search="per-frame-planet-geometry-clipmap render a 1:1 earth-scale planet from orbit to ground in one frame: compute shader rebuilds nested geometry-clipmap rings from a libnoise complex-planet stack ported to hlsl, no tiles, no streaming, camera in doubles...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/per-frame-planet-geometry-clipmap/SKILL.md">per-frame-planet-geometry-clipmap</a></h3>
   <p>Render a 1:1 Earth-scale planet from orbit to ground in one frame: compute shader rebuilds nested geometry-clipmap rings from a libnoise complex-planet stack ported to HLSL, no tiles, no streaming, camera in doubles...</p>
@@ -530,6 +538,10 @@ claude plugin install skill-library@skill-library</code>
 <article class="card" data-search="unity-planet-database-burst-terrain build a procedural planet in unity with a lat/lon planet database queried by a burst cpu mesh generator, starting from an icosahedron subdivided around the camera. trigger when a planet must be flyable from orbit to the...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/unity-planet-database-burst-terrain/SKILL.md">unity-planet-database-burst-terrain</a></h3>
   <p>Build a procedural planet in Unity with a lat/lon planet database queried by a Burst CPU mesh generator, starting from an icosahedron subdivided around the camera. Trigger when a planet must be flyable from orbit to the...</p>
+</article>
+<article class="card" data-search="unity-terragen-unified-planet-renderer build a unified planet renderer in unity the terragen way: write terrain, ocean, clouds, and atmosphere as one codebase so they share depth, clip planes, and lighting; solve the orbit-to-ground descent with double...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/unity-terragen-unified-planet-renderer/SKILL.md">unity-terragen-unified-planet-renderer</a></h3>
+  <p>Build a unified planet renderer in Unity the TerraGen way: write terrain, ocean, clouds, and atmosphere as one codebase so they share depth, clip planes, and lighting; solve the orbit-to-ground descent with double...</p>
 </article>
 <article class="card" data-search="unity-urp-procedural-planet-near-surface render a procedural planet at near-surface detail in unity urp with custom shaders and walking: target 60fps on an rtx 3070 at 1440p native, name grass and water as the budget breakers, build clouds from a reference...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/unity-urp-procedural-planet-near-surface/SKILL.md">unity-urp-procedural-planet-near-surface</a></h3>
@@ -747,7 +759,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Clone a voice locally with ZONOS3-Mini (Zyphra, ~800M params, 43 languages, Apache 2.0) in ComfyUI or Promptus: 8-round blind comparison vs ElevenLabs v4, voice-profile vs raw-clip cloning, 25-slider voice design...</p>
 </article>
 </div></section>
-<section><h2>Automation and pipelines <span class="count">42</span></h2>
+<section><h2>Automation and pipelines <span class="count">43</span></h2>
 <div class="grid">
 <article class="card" data-search="agentic-blender-asset-pipeline drive blender as an agent subroutine to build game-ready 3d assets: screenshot-measure-execute-assess loop via blender mcp, per-asset assessment.md files, non-destructive fit studies, human-in-the-loop mechanical...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/agentic-blender-asset-pipeline/SKILL.md">agentic-blender-asset-pipeline</a></h3>
@@ -796,6 +808,10 @@ claude plugin install skill-library@skill-library</code>
 <article class="card" data-search="automationforge-hub-setup install the automationforge hub and get its plugins running in unreal engine 5.8: engine-version-first check, account sign-in, stable versus nightly channels, and the install-versus-activation distinction. trigger when...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/automationforge-hub-setup/SKILL.md">automationforge-hub-setup</a></h3>
   <p>Install the AutomationForge Hub and get its plugins running in Unreal Engine 5.8: engine-version-first check, account sign-in, stable versus nightly channels, and the install-versus-activation distinction. Trigger when...</p>
+</article>
+<article class="card" data-search="blender-batch-renamer-naming-cleanup clean up blender names with the built-in batch renamer exactly as ryan king art demonstrates: press ctrl+f2, pick selected or all scope and the data type (objects, collections, materials), then apply find and replace...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/blender-batch-renamer-naming-cleanup/SKILL.md">blender-batch-renamer-naming-cleanup</a></h3>
+  <p>Clean up Blender names with the built-in Batch Renamer exactly as Ryan King Art demonstrates: press Ctrl+F2, pick Selected or All scope and the data type (objects, collections, materials), then apply find and replace...</p>
 </article>
 <article class="card" data-search="blender-nodemode do everything blender does through a houdini-style node graph with nodemode: isotropic remesh, still bake, cloth solving with explicit solver parameters, portal data routing, noise-driven surface deformation, and...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/blender-nodemode/SKILL.md">blender-nodemode</a></h3>
@@ -918,6 +934,121 @@ claude plugin install skill-library@skill-library</code>
   <p>Turn one Reddit post or YouTube video into a publishable skill for this library: summarize the source, extract the workflow at full depth, refine it with cited AAA studio practice and agent-automation upgrades, validate...</p>
 </article>
 </div></section>
+<section><h2>Characters and rigging <span class="count">28</span></h2>
+<div class="grid">
+<article class="card" data-search="ai-3d-character-pipeline take an ai character from clean a-pose reference through modular parts, rigging, skins, and animation prep to an engine proof, with a movement test that decides retopology versus regeneration. trigger when making ai...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/ai-3d-character-pipeline/SKILL.md">ai-3d-character-pipeline</a></h3>
+  <p>Take an AI character from clean A-pose reference through modular parts, rigging, skins, and animation prep to an engine proof, with a movement test that decides retopology versus regeneration. Trigger when making AI...</p>
+</article>
+<article class="card" data-search="anime-character-lookdev-grease-pencil take an illustrated character into 3d and keep the illustrated feeling: maya blocking, zbrush detail, blender lookdev, substance painter textures, grease pencil outlines with noise, eevee render. trigger when a...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/anime-character-lookdev-grease-pencil/SKILL.md">anime-character-lookdev-grease-pencil</a></h3>
+  <p>Take an illustrated character into 3D and keep the illustrated feeling: Maya blocking, ZBrush detail, Blender lookdev, Substance Painter textures, Grease Pencil outlines with noise, Eevee render. Trigger when a...</p>
+</article>
+<article class="card" data-search="blender-character-sculpt-reference sculpt a character in blender against a reference image: block the head from one sphere in profile with grab and dyntopo, sculpt the robe with clay strips at 70 px and 0.500 strength, dress it with procedural fabric...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/blender-character-sculpt-reference/SKILL.md">blender-character-sculpt-reference</a></h3>
+  <p>Sculpt a character in Blender against a reference image: block the head from one sphere in profile with Grab and Dyntopo, sculpt the robe with Clay Strips at 70 px and 0.500 strength, dress it with procedural fabric...</p>
+</article>
+<article class="card" data-search="blender-fake-sim-rigging rig soft-body secondary motion with blender constraints instead of a simulation: stretch to + track to guide bones drive jiggle without cloth sim or blend shapes. trigger when a rig needs cheap secondary motion for...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/blender-fake-sim-rigging/SKILL.md">blender-fake-sim-rigging</a></h3>
+  <p>Rig soft-body secondary motion with Blender constraints instead of a simulation: Stretch To + Track To guide bones drive jiggle without cloth sim or blend shapes. Trigger when a rig needs cheap secondary motion for...</p>
+</article>
+<article class="card" data-search="character-animation-pipeline-rig-mocap take a character from model to game-ready animation: build the joint-and-control rig with painted skin weights, break motion into interruptible layered clips, capture performance with a mocap suit or video, then clean...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/character-animation-pipeline-rig-mocap/SKILL.md">character-animation-pipeline-rig-mocap</a></h3>
+  <p>Take a character from model to game-ready animation: build the joint-and-control rig with painted skin weights, break motion into interruptible layered clips, capture performance with a mocap suit or video, then clean...</p>
+</article>
+<article class="card" data-search="character-backpack-production-pipeline take a character backpack from zbrush blockout through marvelous designer cloth simulation, blender retopology, maya uv unwrap, marmoset toolbag baking, and substance painter texturing to unreal engine look dev: one...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/character-backpack-production-pipeline/SKILL.md">character-backpack-production-pipeline</a></h3>
+  <p>Take a character backpack from ZBrush blockout through Marvelous Designer cloth simulation, Blender retopology, Maya UV unwrap, Marmoset Toolbag baking, and Substance Painter texturing to Unreal Engine look dev: one...</p>
+</article>
+<article class="card" data-search="comfyui-trellis2-character-pipeline generate a game character from one reference image with claude driving comfyui&#x27;s native trellis.2 pipeline: a pose-locked a-pose or t-pose reference with spread fingers, watertight shell check, blender retopology and...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/comfyui-trellis2-character-pipeline/SKILL.md">comfyui-trellis2-character-pipeline</a></h3>
+  <p>Generate a game character from one reference image with Claude driving ComfyUI&#x27;s native TRELLIS.2 pipeline: a pose-locked A-pose or T-pose reference with spread fingers, watertight shell check, Blender retopology and...</p>
+</article>
+<article class="card" data-search="comfyui-yedp-face3d-face-reconstruction reconstruct one editable 3d face from one image with the yedp-face3d comfyui node, edit facial shape, expressions, eyes, and mouth, track and animate it with video motion capture including blendshape animation and glb...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/comfyui-yedp-face3d-face-reconstruction/SKILL.md">comfyui-yedp-face3d-face-reconstruction</a></h3>
+  <p>Reconstruct one editable 3D face from one image with the Yedp-Face3D ComfyUI node, edit facial shape, expressions, eyes, and mouth, track and animate it with video motion capture including blendshape animation and GLB...</p>
+</article>
+<article class="card" data-search="facial-animation-blendshape-mocap build facial animation from blendshapes to motion capture: sculpt expressions or muscle-group shapes, link them to a control rig, keyframe dialogue against the voiceover first, then graduate to iphone, camera-plus-ml...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/facial-animation-blendshape-mocap/SKILL.md">facial-animation-blendshape-mocap</a></h3>
+  <p>Build facial animation from blendshapes to motion capture: sculpt expressions or muscle-group shapes, link them to a control rig, keyframe dialogue against the voiceover first, then graduate to iPhone, camera-plus-ML...</p>
+</article>
+<article class="card" data-search="flesh-dynamics-godot-soft-body-paint add runtime soft-body flesh physics to an animated godot character with flesh dynamics: paint which parts of the mesh are soft, let them jiggle, squash against colliders, and push rigid bodies back, ship one godot-cpp...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/flesh-dynamics-godot-soft-body-paint/SKILL.md">flesh-dynamics-godot-soft-body-paint</a></h3>
+  <p>Add runtime soft-body flesh physics to an animated Godot character with Flesh Dynamics: paint which parts of the mesh are soft, let them jiggle, squash against colliders, and push rigid bodies back, ship one godot-cpp...</p>
+</article>
+<article class="card" data-search="godot-runtime-procedural-creatures generate creatures at runtime in godot 4 with gdscript: build the skeleton and a single skin mesh from the creature design, animate with ik foot planting and body lean, drive behaviour with a daily schedule. no pre-made...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/godot-runtime-procedural-creatures/SKILL.md">godot-runtime-procedural-creatures</a></h3>
+  <p>Generate creatures at runtime in Godot 4 with GDScript: build the skeleton and a single skin mesh from the creature design, animate with IK foot planting and body lean, drive behaviour with a daily schedule. No pre-made...</p>
+</article>
+<article class="card" data-search="godot-stylized-character-shader build a stylized anime character shader in godot 4: hand-paint the textures first, simplify light into base, shadows, ambient occlusion and highlights, modify mesh normals for faces, keep shadow softness adjustable...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/godot-stylized-character-shader/SKILL.md">godot-stylized-character-shader</a></h3>
+  <p>Build a stylized anime character shader in Godot 4: hand-paint the textures first, simplify light into base, shadows, ambient occlusion and highlights, modify mesh normals for faces, keep shadow softness adjustable...</p>
+</article>
+<article class="card" data-search="jibjab-blender-rigs use the jibjab blender rigs in blender 5.2.5 or later: one .blend file with seven rigged characters (including a faceless rig for custom faces), hand control via drivers, ik arms and legs, jaw-bone toggles for character...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/jibjab-blender-rigs/SKILL.md">jibjab-blender-rigs</a></h3>
+  <p>Use the JibJab Blender rigs in Blender 5.2.5 or later: one .blend file with seven rigged characters (including a Faceless rig for custom faces), hand control via drivers, IK arms and legs, jaw-bone toggles for character...</p>
+</article>
+<article class="card" data-search="keenface-metahuman-heads turn reference photos into production-ready 3d heads with native metahuman topology, clean bald base mesh, and full pbr maps (base color, normal, roughness, specular) using keenface. trigger when a character pipeline...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/keenface-metahuman-heads/SKILL.md">keenface-metahuman-heads</a></h3>
+  <p>Turn reference photos into production-ready 3D heads with native MetaHuman topology, clean bald base mesh, and full PBR maps (Base Color, Normal, Roughness, Specular) using KeenFace. Trigger when a character pipeline...</p>
+</article>
+<article class="card" data-search="layered-vellum-proxy-colliders layer hair simulations on top of cloth simulations in houdini vellum without intersection or tangling: simulate the cloth first, then give the hair layer simplified vdb-proxy colliders. trigger when stacking sim layers...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/layered-vellum-proxy-colliders/SKILL.md">layered-vellum-proxy-colliders</a></h3>
+  <p>Layer hair simulations on top of cloth simulations in Houdini Vellum without intersection or tangling: simulate the cloth first, then give the hair layer simplified VDB-proxy colliders. Trigger when stacking sim layers...</p>
+</article>
+<article class="card" data-search="midi-driven-robot-hands-fingering animate robotic piano hands from any midi file in three.js: precalculate fingering for every note, drop impossible notes before the performance starts, special-case thumb tucking on overlapping notes, and render with...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/midi-driven-robot-hands-fingering/SKILL.md">midi-driven-robot-hands-fingering</a></h3>
+  <p>Animate robotic piano hands from any MIDI file in three.js: precalculate fingering for every note, drop impossible notes before the performance starts, special-case thumb tucking on overlapping notes, and render with...</p>
+</article>
+<article class="card" data-search="minimax-h3-refmod-identity-comfyui generate images of your own character with minimax h3 in comfyui without lora training: bake identity into a refmod file from 8 photos with refmod custom nodes, then prompt scenes, outfits, poses, and environments. 8...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/minimax-h3-refmod-identity-comfyui/SKILL.md">minimax-h3-refmod-identity-comfyui</a></h3>
+  <p>Generate images of your own character with MiniMax H3 in ComfyUI without LoRA training: bake identity into a RefMod file from 8 photos with RefMod custom nodes, then prompt scenes, outfits, poses, and environments. 8...</p>
+</article>
+<article class="card" data-search="minimax-h3-refmod-voice-lowvram generate minimax h3 video with a consistent character and voice in comfyui on a 6 gb gpu: bake face and voice into reusable refmod files (no lora training), build the dataset from scratch with qwen image 2.1, and run...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/minimax-h3-refmod-voice-lowvram/SKILL.md">minimax-h3-refmod-voice-lowvram</a></h3>
+  <p>Generate MiniMax H3 video with a consistent character AND voice in ComfyUI on a 6 GB GPU: bake face and voice into reusable RefMod files (no LoRA training), build the dataset from scratch with Qwen Image 2.1, and run...</p>
+</article>
+<article class="card" data-search="omnichar-portable-characters ship consistent ai characters across image and video models with the portable .char format: encode face/body/wardrobe references once with the comfyui-omnichar custom nodes, then decode the same file into minimax h3...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/omnichar-portable-characters/SKILL.md">omnichar-portable-characters</a></h3>
+  <p>Ship consistent AI characters across image and video models with the portable .char format: encode face/body/wardrobe references once with the ComfyUI-Omnichar custom nodes, then decode the same file into Minimax H3...</p>
+</article>
+<article class="card" data-search="reallusion-rigger-apex-rig turn a character creator 5 / iclone 8 character into a shaded, animatable, render-ready solaris character in houdini 22+ with one click: usd/fbx import, karma cpu/xpu materials in lops, expression wrinkles, and a full...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/reallusion-rigger-apex-rig/SKILL.md">reallusion-rigger-apex-rig</a></h3>
+  <p>Turn a Character Creator 5 / iClone 8 character into a shaded, animatable, render-ready Solaris character in Houdini 22+ with one click: USD/FBX import, Karma CPU/XPU materials in LOPs, expression wrinkles, and a full...</p>
+</article>
+<article class="card" data-search="revive-ancient-model revive a legacy 3d model: retexture, rig, animate, let the original forms carry it. trigger when refurbishing old assets.">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/revive-ancient-model/SKILL.md">revive-ancient-model</a></h3>
+  <p>Revive a legacy 3D model: retexture, rig, animate, let the original forms carry it. Trigger when refurbishing old assets.</p>
+</article>
+<article class="card" data-search="rigged-vehicle-asset-pack-blender-unreal ship a game-ready rigged vehicle asset the indian truck way: model in blender to a stated polygon budget, texture in substance painter with five pbr slots at 2k, rig and weight-paint with constraints that drive shaft...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/rigged-vehicle-asset-pack-blender-unreal/SKILL.md">rigged-vehicle-asset-pack-blender-unreal</a></h3>
+  <p>Ship a game-ready rigged vehicle asset the Indian Truck way: model in Blender to a stated polygon budget, texture in Substance Painter with five PBR slots at 2K, rig and weight-paint with constraints that drive shaft...</p>
+</article>
+<article class="card" data-search="self-recorded-mocap-blender-retarget turn a phone video of yourself into game animation: record the move, run it through a single-camera video mocap tool, retarget the result onto your game rig in blender, fix the feet and root motion the raw capture gets...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/self-recorded-mocap-blender-retarget/SKILL.md">self-recorded-mocap-blender-retarget</a></h3>
+  <p>Turn a phone video of yourself into game animation: record the move, run it through a single-camera video mocap tool, retarget the result onto your game rig in Blender, fix the feet and root motion the raw capture gets...</p>
+</article>
+<article class="card" data-search="soft-body-sewing-garment-glb design garments from sewing patterns in the browser, simulate them as soft bodies on an animated mannequin, and export free glb plus textures: set particle resolution before simulating, bake with subdivision and...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/soft-body-sewing-garment-glb/SKILL.md">soft-body-sewing-garment-glb</a></h3>
+  <p>Design garments from sewing patterns in the browser, simulate them as soft bodies on an animated mannequin, and export free GLB plus textures: set particle resolution before simulating, bake with subdivision and...</p>
+</article>
+<article class="card" data-search="stair-animation-hidden-ramps-ik ship believable stair climbing without dedicated stair animations: hide a ramp under the stairs as the character collider, place it to match the game&#x27;s look, understand why capsule-vs-step causes jitter, and plant feet...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/stair-animation-hidden-ramps-ik/SKILL.md">stair-animation-hidden-ramps-ik</a></h3>
+  <p>Ship believable stair climbing without dedicated stair animations: hide a ramp under the stairs as the character collider, place it to match the game&#x27;s look, understand why capsule-vs-step causes jitter, and plant feet...</p>
+</article>
+<article class="card" data-search="substance-painter-characters texture game characters in substance painter: bake mesh maps, build materials in layers, keep the stack editable. trigger when building a character texturing pipeline.">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/substance-painter-characters/SKILL.md">substance-painter-characters</a></h3>
+  <p>Texture game characters in Substance Painter: bake mesh maps, build materials in layers, keep the stack editable. Trigger when building a character texturing pipeline.</p>
+</article>
+<article class="card" data-search="unreal-jiggle-physics-spring add jiggle physics to character joints in unreal with animation blueprint spring controllers: identify the joints, add a spring controller per joint, tune stiffness and damping, and budget the cpu cost honestly. trigger...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/unreal-jiggle-physics-spring/SKILL.md">unreal-jiggle-physics-spring</a></h3>
+  <p>Add jiggle physics to character joints in Unreal with Animation Blueprint spring controllers: identify the joints, add a spring controller per joint, tune stiffness and damping, and budget the CPU cost honestly. Trigger...</p>
+</article>
+<article class="card" data-search="zbrush-dynamesh-extract-decimate sculpt a character with zero booleans: one dynamesh for the whole body, extract pieces out of it, harden edges with remesh/extrude/subdivide, alphas for micro-detail, decimation master from 250m to 10m polys, marmoset...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/zbrush-dynamesh-extract-decimate/SKILL.md">zbrush-dynamesh-extract-decimate</a></h3>
+  <p>Sculpt a character with zero booleans: one Dynamesh for the whole body, extract pieces out of it, harden edges with remesh/extrude/subdivide, alphas for micro-detail, Decimation Master from 250M to 10M polys, Marmoset...</p>
+</article>
+</div></section>
 <section><h2>Simulation and VFX <span class="count">28</span></h2>
 <div class="grid">
 <article class="card" data-search="armor-simulation-mode simulate armor impacts with sph fracture and contact modeling. trigger when adding destruction sims to games.">
@@ -1033,118 +1164,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Build physically based lens flare in Houdini Copernicus with Zenith: ray-trace a real lens prescription (built-in 28/50/135/300mm lenses or your own .zmx Zemax file) instead of painting sprites, drive flare from...</p>
 </article>
 </div></section>
-<section><h2>Characters and rigging <span class="count">27</span></h2>
-<div class="grid">
-<article class="card" data-search="ai-3d-character-pipeline take an ai character from clean a-pose reference through modular parts, rigging, skins, and animation prep to an engine proof, with a movement test that decides retopology versus regeneration. trigger when making ai...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/ai-3d-character-pipeline/SKILL.md">ai-3d-character-pipeline</a></h3>
-  <p>Take an AI character from clean A-pose reference through modular parts, rigging, skins, and animation prep to an engine proof, with a movement test that decides retopology versus regeneration. Trigger when making AI...</p>
-</article>
-<article class="card" data-search="anime-character-lookdev-grease-pencil take an illustrated character into 3d and keep the illustrated feeling: maya blocking, zbrush detail, blender lookdev, substance painter textures, grease pencil outlines with noise, eevee render. trigger when a...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/anime-character-lookdev-grease-pencil/SKILL.md">anime-character-lookdev-grease-pencil</a></h3>
-  <p>Take an illustrated character into 3D and keep the illustrated feeling: Maya blocking, ZBrush detail, Blender lookdev, Substance Painter textures, Grease Pencil outlines with noise, Eevee render. Trigger when a...</p>
-</article>
-<article class="card" data-search="blender-character-sculpt-reference sculpt a character in blender against a reference image: block the head from one sphere in profile with grab and dyntopo, sculpt the robe with clay strips at 70 px and 0.500 strength, dress it with procedural fabric...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/blender-character-sculpt-reference/SKILL.md">blender-character-sculpt-reference</a></h3>
-  <p>Sculpt a character in Blender against a reference image: block the head from one sphere in profile with Grab and Dyntopo, sculpt the robe with Clay Strips at 70 px and 0.500 strength, dress it with procedural fabric...</p>
-</article>
-<article class="card" data-search="blender-fake-sim-rigging rig soft-body secondary motion with blender constraints instead of a simulation: stretch to + track to guide bones drive jiggle without cloth sim or blend shapes. trigger when a rig needs cheap secondary motion for...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/blender-fake-sim-rigging/SKILL.md">blender-fake-sim-rigging</a></h3>
-  <p>Rig soft-body secondary motion with Blender constraints instead of a simulation: Stretch To + Track To guide bones drive jiggle without cloth sim or blend shapes. Trigger when a rig needs cheap secondary motion for...</p>
-</article>
-<article class="card" data-search="character-animation-pipeline-rig-mocap take a character from model to game-ready animation: build the joint-and-control rig with painted skin weights, break motion into interruptible layered clips, capture performance with a mocap suit or video, then clean...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/character-animation-pipeline-rig-mocap/SKILL.md">character-animation-pipeline-rig-mocap</a></h3>
-  <p>Take a character from model to game-ready animation: build the joint-and-control rig with painted skin weights, break motion into interruptible layered clips, capture performance with a mocap suit or video, then clean...</p>
-</article>
-<article class="card" data-search="character-backpack-production-pipeline take a character backpack from zbrush blockout through marvelous designer cloth simulation, blender retopology, maya uv unwrap, marmoset toolbag baking, and substance painter texturing to unreal engine look dev: one...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/character-backpack-production-pipeline/SKILL.md">character-backpack-production-pipeline</a></h3>
-  <p>Take a character backpack from ZBrush blockout through Marvelous Designer cloth simulation, Blender retopology, Maya UV unwrap, Marmoset Toolbag baking, and Substance Painter texturing to Unreal Engine look dev: one...</p>
-</article>
-<article class="card" data-search="comfyui-trellis2-character-pipeline generate a game character from one reference image with claude driving comfyui&#x27;s native trellis.2 pipeline: a pose-locked a-pose or t-pose reference with spread fingers, watertight shell check, blender retopology and...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/comfyui-trellis2-character-pipeline/SKILL.md">comfyui-trellis2-character-pipeline</a></h3>
-  <p>Generate a game character from one reference image with Claude driving ComfyUI&#x27;s native TRELLIS.2 pipeline: a pose-locked A-pose or T-pose reference with spread fingers, watertight shell check, Blender retopology and...</p>
-</article>
-<article class="card" data-search="comfyui-yedp-face3d-face-reconstruction reconstruct one editable 3d face from one image with the yedp-face3d comfyui node, edit facial shape, expressions, eyes, and mouth, track and animate it with video motion capture including blendshape animation and glb...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/comfyui-yedp-face3d-face-reconstruction/SKILL.md">comfyui-yedp-face3d-face-reconstruction</a></h3>
-  <p>Reconstruct one editable 3D face from one image with the Yedp-Face3D ComfyUI node, edit facial shape, expressions, eyes, and mouth, track and animate it with video motion capture including blendshape animation and GLB...</p>
-</article>
-<article class="card" data-search="facial-animation-blendshape-mocap build facial animation from blendshapes to motion capture: sculpt expressions or muscle-group shapes, link them to a control rig, keyframe dialogue against the voiceover first, then graduate to iphone, camera-plus-ml...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/facial-animation-blendshape-mocap/SKILL.md">facial-animation-blendshape-mocap</a></h3>
-  <p>Build facial animation from blendshapes to motion capture: sculpt expressions or muscle-group shapes, link them to a control rig, keyframe dialogue against the voiceover first, then graduate to iPhone, camera-plus-ML...</p>
-</article>
-<article class="card" data-search="flesh-dynamics-godot-soft-body-paint add runtime soft-body flesh physics to an animated godot character with flesh dynamics: paint which parts of the mesh are soft, let them jiggle, squash against colliders, and push rigid bodies back, ship one godot-cpp...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/flesh-dynamics-godot-soft-body-paint/SKILL.md">flesh-dynamics-godot-soft-body-paint</a></h3>
-  <p>Add runtime soft-body flesh physics to an animated Godot character with Flesh Dynamics: paint which parts of the mesh are soft, let them jiggle, squash against colliders, and push rigid bodies back, ship one godot-cpp...</p>
-</article>
-<article class="card" data-search="godot-runtime-procedural-creatures generate creatures at runtime in godot 4 with gdscript: build the skeleton and a single skin mesh from the creature design, animate with ik foot planting and body lean, drive behaviour with a daily schedule. no pre-made...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/godot-runtime-procedural-creatures/SKILL.md">godot-runtime-procedural-creatures</a></h3>
-  <p>Generate creatures at runtime in Godot 4 with GDScript: build the skeleton and a single skin mesh from the creature design, animate with IK foot planting and body lean, drive behaviour with a daily schedule. No pre-made...</p>
-</article>
-<article class="card" data-search="godot-stylized-character-shader build a stylized anime character shader in godot 4: hand-paint the textures first, simplify light into base, shadows, ambient occlusion and highlights, modify mesh normals for faces, keep shadow softness adjustable...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/godot-stylized-character-shader/SKILL.md">godot-stylized-character-shader</a></h3>
-  <p>Build a stylized anime character shader in Godot 4: hand-paint the textures first, simplify light into base, shadows, ambient occlusion and highlights, modify mesh normals for faces, keep shadow softness adjustable...</p>
-</article>
-<article class="card" data-search="jibjab-blender-rigs use the jibjab blender rigs in blender 5.2.5 or later: one .blend file with seven rigged characters (including a faceless rig for custom faces), hand control via drivers, ik arms and legs, jaw-bone toggles for character...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/jibjab-blender-rigs/SKILL.md">jibjab-blender-rigs</a></h3>
-  <p>Use the JibJab Blender rigs in Blender 5.2.5 or later: one .blend file with seven rigged characters (including a Faceless rig for custom faces), hand control via drivers, IK arms and legs, jaw-bone toggles for character...</p>
-</article>
-<article class="card" data-search="keenface-metahuman-heads turn reference photos into production-ready 3d heads with native metahuman topology, clean bald base mesh, and full pbr maps (base color, normal, roughness, specular) using keenface. trigger when a character pipeline...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/keenface-metahuman-heads/SKILL.md">keenface-metahuman-heads</a></h3>
-  <p>Turn reference photos into production-ready 3D heads with native MetaHuman topology, clean bald base mesh, and full PBR maps (Base Color, Normal, Roughness, Specular) using KeenFace. Trigger when a character pipeline...</p>
-</article>
-<article class="card" data-search="layered-vellum-proxy-colliders layer hair simulations on top of cloth simulations in houdini vellum without intersection or tangling: simulate the cloth first, then give the hair layer simplified vdb-proxy colliders. trigger when stacking sim layers...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/layered-vellum-proxy-colliders/SKILL.md">layered-vellum-proxy-colliders</a></h3>
-  <p>Layer hair simulations on top of cloth simulations in Houdini Vellum without intersection or tangling: simulate the cloth first, then give the hair layer simplified VDB-proxy colliders. Trigger when stacking sim layers...</p>
-</article>
-<article class="card" data-search="midi-driven-robot-hands-fingering animate robotic piano hands from any midi file in three.js: precalculate fingering for every note, drop impossible notes before the performance starts, special-case thumb tucking on overlapping notes, and render with...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/midi-driven-robot-hands-fingering/SKILL.md">midi-driven-robot-hands-fingering</a></h3>
-  <p>Animate robotic piano hands from any MIDI file in three.js: precalculate fingering for every note, drop impossible notes before the performance starts, special-case thumb tucking on overlapping notes, and render with...</p>
-</article>
-<article class="card" data-search="minimax-h3-refmod-identity-comfyui generate images of your own character with minimax h3 in comfyui without lora training: bake identity into a refmod file from 8 photos with refmod custom nodes, then prompt scenes, outfits, poses, and environments. 8...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/minimax-h3-refmod-identity-comfyui/SKILL.md">minimax-h3-refmod-identity-comfyui</a></h3>
-  <p>Generate images of your own character with MiniMax H3 in ComfyUI without LoRA training: bake identity into a RefMod file from 8 photos with RefMod custom nodes, then prompt scenes, outfits, poses, and environments. 8...</p>
-</article>
-<article class="card" data-search="minimax-h3-refmod-voice-lowvram generate minimax h3 video with a consistent character and voice in comfyui on a 6 gb gpu: bake face and voice into reusable refmod files (no lora training), build the dataset from scratch with qwen image 2.1, and run...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/minimax-h3-refmod-voice-lowvram/SKILL.md">minimax-h3-refmod-voice-lowvram</a></h3>
-  <p>Generate MiniMax H3 video with a consistent character AND voice in ComfyUI on a 6 GB GPU: bake face and voice into reusable RefMod files (no LoRA training), build the dataset from scratch with Qwen Image 2.1, and run...</p>
-</article>
-<article class="card" data-search="omnichar-portable-characters ship consistent ai characters across image and video models with the portable .char format: encode face/body/wardrobe references once with the comfyui-omnichar custom nodes, then decode the same file into minimax h3...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/omnichar-portable-characters/SKILL.md">omnichar-portable-characters</a></h3>
-  <p>Ship consistent AI characters across image and video models with the portable .char format: encode face/body/wardrobe references once with the ComfyUI-Omnichar custom nodes, then decode the same file into Minimax H3...</p>
-</article>
-<article class="card" data-search="reallusion-rigger-apex-rig turn a character creator 5 / iclone 8 character into a shaded, animatable, render-ready solaris character in houdini 22+ with one click: usd/fbx import, karma cpu/xpu materials in lops, expression wrinkles, and a full...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/reallusion-rigger-apex-rig/SKILL.md">reallusion-rigger-apex-rig</a></h3>
-  <p>Turn a Character Creator 5 / iClone 8 character into a shaded, animatable, render-ready Solaris character in Houdini 22+ with one click: USD/FBX import, Karma CPU/XPU materials in LOPs, expression wrinkles, and a full...</p>
-</article>
-<article class="card" data-search="revive-ancient-model revive a legacy 3d model: retexture, rig, animate, let the original forms carry it. trigger when refurbishing old assets.">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/revive-ancient-model/SKILL.md">revive-ancient-model</a></h3>
-  <p>Revive a legacy 3D model: retexture, rig, animate, let the original forms carry it. Trigger when refurbishing old assets.</p>
-</article>
-<article class="card" data-search="self-recorded-mocap-blender-retarget turn a phone video of yourself into game animation: record the move, run it through a single-camera video mocap tool, retarget the result onto your game rig in blender, fix the feet and root motion the raw capture gets...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/self-recorded-mocap-blender-retarget/SKILL.md">self-recorded-mocap-blender-retarget</a></h3>
-  <p>Turn a phone video of yourself into game animation: record the move, run it through a single-camera video mocap tool, retarget the result onto your game rig in Blender, fix the feet and root motion the raw capture gets...</p>
-</article>
-<article class="card" data-search="soft-body-sewing-garment-glb design garments from sewing patterns in the browser, simulate them as soft bodies on an animated mannequin, and export free glb plus textures: set particle resolution before simulating, bake with subdivision and...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/soft-body-sewing-garment-glb/SKILL.md">soft-body-sewing-garment-glb</a></h3>
-  <p>Design garments from sewing patterns in the browser, simulate them as soft bodies on an animated mannequin, and export free GLB plus textures: set particle resolution before simulating, bake with subdivision and...</p>
-</article>
-<article class="card" data-search="stair-animation-hidden-ramps-ik ship believable stair climbing without dedicated stair animations: hide a ramp under the stairs as the character collider, place it to match the game&#x27;s look, understand why capsule-vs-step causes jitter, and plant feet...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/stair-animation-hidden-ramps-ik/SKILL.md">stair-animation-hidden-ramps-ik</a></h3>
-  <p>Ship believable stair climbing without dedicated stair animations: hide a ramp under the stairs as the character collider, place it to match the game&#x27;s look, understand why capsule-vs-step causes jitter, and plant feet...</p>
-</article>
-<article class="card" data-search="substance-painter-characters texture game characters in substance painter: bake mesh maps, build materials in layers, keep the stack editable. trigger when building a character texturing pipeline.">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/substance-painter-characters/SKILL.md">substance-painter-characters</a></h3>
-  <p>Texture game characters in Substance Painter: bake mesh maps, build materials in layers, keep the stack editable. Trigger when building a character texturing pipeline.</p>
-</article>
-<article class="card" data-search="unreal-jiggle-physics-spring add jiggle physics to character joints in unreal with animation blueprint spring controllers: identify the joints, add a spring controller per joint, tune stiffness and damping, and budget the cpu cost honestly. trigger...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/unreal-jiggle-physics-spring/SKILL.md">unreal-jiggle-physics-spring</a></h3>
-  <p>Add jiggle physics to character joints in Unreal with Animation Blueprint spring controllers: identify the joints, add a spring controller per joint, tune stiffness and damping, and budget the CPU cost honestly. Trigger...</p>
-</article>
-<article class="card" data-search="zbrush-dynamesh-extract-decimate sculpt a character with zero booleans: one dynamesh for the whole body, extract pieces out of it, harden edges with remesh/extrude/subdivide, alphas for micro-detail, decimation master from 250m to 10m polys, marmoset...">
-  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/zbrush-dynamesh-extract-decimate/SKILL.md">zbrush-dynamesh-extract-decimate</a></h3>
-  <p>Sculpt a character with zero booleans: one Dynamesh for the whole body, extract pieces out of it, harden edges with remesh/extrude/subdivide, alphas for micro-detail, Decimation Master from 250M to 10M polys, Marmoset...</p>
-</article>
-</div></section>
-<section><h2>Materials and shaders <span class="count">25</span></h2>
+<section><h2>Materials and shaders <span class="count">26</span></h2>
 <div class="grid">
 <article class="card" data-search="ai-3d-pbr-materials-textures author and verify pbr materials for ai assets: channel meanings and color spaces, material-first texture prompting, normal map generation versus checking, the two-light and moving-light tests, and the 2k-master rule...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/ai-3d-pbr-materials-textures/SKILL.md">ai-3d-pbr-materials-textures</a></h3>
@@ -1181,6 +1201,10 @@ claude plugin install skill-library@skill-library</code>
 <article class="card" data-search="godot-window-raindrop-shader make rain read as weather in a godot window shader: per-drop heightmaps (tallest at center) driving light by slope, bounce lighting plus emissive material, and per-pane torus sampling so no two panes rain in sync...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/godot-window-raindrop-shader/SKILL.md">godot-window-raindrop-shader</a></h3>
   <p>Make rain read as weather in a Godot window shader: per-drop heightmaps (tallest at center) driving light by slope, bounce lighting plus emissive material, and per-pane torus sampling so no two panes rain in sync...</p>
+</article>
+<article class="card" data-search="hand-painted-miniature-texture-projection texture a blender character the physical way athanorlayers shows for gunthor the barbarian: sculpt from scratch, 3d-print the model, hand-paint the miniature, photograph it, project the photos back onto the mesh, blend...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/hand-painted-miniature-texture-projection/SKILL.md">hand-painted-miniature-texture-projection</a></h3>
+  <p>Texture a Blender character the physical way AthanorLayers shows for Gunthor the barbarian: sculpt from scratch, 3D-print the model, hand-paint the miniature, photograph it, project the photos back onto the mesh, blend...</p>
 </article>
 <article class="card" data-search="handdrawn-foliage-alpha-cards hand-draw game foliage as alpha cards: one texture, low face count, default hard-edge brush in photoshop, masked-opacity material in-engine for crisp hard leaf edges. no separate leaf geometry unless you simulate real...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/handdrawn-foliage-alpha-cards/SKILL.md">handdrawn-foliage-alpha-cards</a></h3>
@@ -1313,7 +1337,7 @@ claude plugin install skill-library@skill-library</code>
   <p>NO-TOOLING: beginner modeling Q&amp;A with no extractable workflow. Kept as a negative example of what the scout skips. No trigger.</p>
 </article>
 </div></section>
-  <footer>Generated 2026-11-28 from the <a href="https://github.com/Emperiusm/skill_library">skill_library repository</a>. New skills land with every daily scout run. Imported skills are credited in THIRD-PARTY-NOTICES.md in the repo.</footer>
+  <footer>Generated 2026-11-29 from the <a href="https://github.com/Emperiusm/skill_library">skill_library repository</a>. New skills land with every daily scout run. Imported skills are credited in THIRD-PARTY-NOTICES.md in the repo.</footer>
 </main>
 <script>
   const box = document.getElementById('search');
