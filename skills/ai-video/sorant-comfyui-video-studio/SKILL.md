@@ -1,0 +1,90 @@
+---
+name: sorant-comfyui-video-studio
+description: "Build Sora-style video on your own GPU with Soran't, a Next.js frontend over a local ComfyUI instance (MIT): text/image/reference-to-video, MiniMax H3 character swaps with SAM 3.1 tracking and per-shot choices at cuts, remixes to 8 minutes chained in ~13s windows, consistent voices across scenes, MiniMax Music 3 beat-matched videos, upscales to 1080p/4K. Trigger when a video studio must run locally with no subscription or per-second billing. PARTIAL: author post text and comments only; no workflow files or node settings."
+---
+
+# Soran't: Local ComfyUI Video Studio
+
+## Purpose
+
+This skill reconstructs the exact workflow the developer discloses, step by step, so another agent can follow the same process. Every phase has three parts: **Do** (the action), **Check** (how the human verifies it), and **Why** (the principle). The project's core method is: keep every model and render on the user's own GPU behind one Next.js frontend, so Sora-style video creation costs GPU time instead of a subscription, credits, or sending footage to a hosted service.
+
+## Source
+
+- Post: "I built a free, open-source video studio on top of ComfyUI — character swaps, cameos, remixes, and music videos, on your own GPU" by reticulated_net (the developer) — https://www.reddit.com/r/comfyui/comments/1y81h3z/ (score 51, 14 comments retrieved, none adding workflow detail). Video: https://v.redd.it/omqifng89g4i1. Scout audit 2026-11-30, audit 2.
+- Repo: https://github.com/pwillia7/sorant (MIT licensed; model weights carry their own licences). Linked demo clips (a character-swap clip and a Paddington Bear swap into The Terminal) were not retrieved in this run; no swap quality is claimed firsthand here.
+
+## Tools used
+
+Next.js frontend over the user's own ComfyUI instance; ComfyUI 0.45+ (tested 0.46); MiniMax H3 with SAM 3.1 tracking; MiniMax Music 3; Node 20.9+/pnpm. No ComfyUI custom-node list is given beyond the H3/SAM/Music components named in the post. Do not claim node names that are not stated.
+
+## Phase 1: Install locally, with an agent-assisted setup
+
+**Do**
+1. Install on an NVIDIA GPU machine with 64 GB system RAM, ComfyUI 0.45+ (tested 0.46), and Node 20.9+/pnpm. The author: "Setup is more involved than a hosted service — there's a coding-agent-assisted install (docs/agent-setup.md) that does most of it."
+2. Budget disk: 43 GB for Text to Video alone, 104.7 GB for every workflow.
+3. Check the model weights' own licences before redistributing anything made with them; the code is MIT, the weights carry their own licences.
+
+**Check**
+- The install question the author most wants answered is what breaks on the reader's card: "If you try it, I'd especially like to hear what breaks on your card — that's the feedback that actually improves the setup."
+
+**Why**
+The honest-requirements section is the post's core argument: the price of "no subscription, no credits, no hosted service" is a real local install with real disk and VRAM costs, stated up front instead of discovered mid-render. An agent-assisted install is the mitigation for that cost, not a claim that setup is easy.
+
+## Phase 2: Size the workflow to the VRAM tier
+
+**Do**
+1. Run everything at full size on 24 GB VRAM (tested on the author's RTX 3090).
+2. At 16 GB, run every workflow at the default 0.5 MP frame size.
+3. At 12 GB, work at small sizes. The author does not state which sizes.
+
+**Check**
+- The tier is the check: if a workflow fails, drop a tier before blaming the workflow. No per-workflow VRAM table is given.
+
+**Why**
+One workflow with three documented size tiers is more honest than one recommended card. The tier table turns "will it run on my GPU" into a lookup instead of a forum question.
+
+## Phase 3: Swap a character with H3 + SAM 3.1 tracking, per shot
+
+**Do**
+1. Give a reference (pictures, song, voice, or clip) for Reference to Video. The studio also does Text to Video and Image to Video.
+2. Run the character swap on MiniMax H3 with SAM 3.1 tracking. The demo clip in the post is one character swap, original and swapped side by side.
+3. Make per-shot choices at camera cuts, and regenerate individual segments rather than the whole clip.
+4. Accept the speed: "about 13 minutes per 5-second segment at 1 MP on my RTX 3090, so it's not fast, but there's no per-second billing." The author contrasts this with ComfyUI's own H3 nodes, which "charge per second now; here the only cost is your GPU time."
+
+**Check**
+- The swap must hold across camera cuts, which is why choices are per shot and regeneration is per segment. The post's own demo clip barely shows the swapped character (the author corrects this in a comment and links a second clip, Paddington Bear swapped into the customs desk scene from The Terminal, "on screen the whole time"). The linked clips were not retrieved, so no swap quality was read firsthand.
+
+**Why**
+Tracking plus per-shot choice is what makes a swap survive a cut: the tracker follows the character, and the human re-decides at each cut instead of letting one bad segment poison the clip. Segment regeneration is the same principle as the install honesty: pay in time, in small pieces, instead of paying per second or re-rendering everything.
+
+## Phase 4: Remix long, keep voices consistent, match music to the beat
+
+**Do**
+1. Remix clips up to 8 minutes, chained in "~13s windows" (author's words).
+2. Build multi-scene videos with consistent voices across scenes (mechanism not stated).
+3. Generate music with MiniMax Music 3 and make beat-matched music videos.
+4. Generate and edit images, and upscale to 1080p/4K (upscaler not named).
+
+**Check**
+- No check is stated for voice consistency, music matching, or upscale quality. A commenter asks what Remix mode is and how far a video can be remixed; no answer from the author is in the retrieved comments.
+
+**Why**
+Chaining short windows is how an 8-minute clip is built from a model that renders in seconds-long segments: the window is the unit, and consistency (voices, character, music beat) is the property that has to survive across windows. The post states the properties, not the mechanisms that guarantee them.
+
+## Failure modes
+
+- **Wrong VRAM tier.** Running full size on a 16 GB or 12 GB card fails or crawls. Fix: drop to the documented tier (0.5 MP at 16 GB, small sizes at 12 GB) before changing anything else.
+- **Install breakage on untested cards.** Setup is the known hard part. Fix: report exactly what breaks on the card, per the author's request; the agent-assisted install covers most of it, not all of it.
+- **Weak demo clip.** The attached clip barely shows the swapped character. Fix (author's own): link a clip where the swapped character is on screen the whole time, and say plainly that the first clip was the wrong one.
+- **Licence surprise.** Code is MIT; weights are not. Fix: check each weight's licence before redistributing anything made with it.
+
+## The human method, distilled
+
+1. **State the honest requirements first.** VRAM tiers, RAM, disk, versions, and licence caveats come before the feature list's payoff, because they are "the part that matters" (author's words).
+2. **Price in GPU time, not in credits.** Every speed admission (13 minutes per 5-second segment) is paired with the cost it replaces (per-second billing).
+3. **Regenerate the segment, not the clip.** Per-shot choices at cuts and individual segment regeneration keep one failure small.
+4. **Correct the demo in public.** When the attached clip barely shows the swap, the author says so and links a better one, rather than letting the weak demo stand.
+5. **Ask for breakage reports, not praise.** The feedback requested is what breaks on other cards, because that is what improves the setup.
+
+**Depth status:** PARTIAL. The feature set, the VRAM/disk/RAM tiers, the swap stack (MiniMax H3 + SAM 3.1), the segment timing, and the install path are all stated exactly by the author. No node list, workflow file, tracking parameters, voice-consistency mechanism, music parameters, or upscale settings are stated, and the comments add no workflow detail. What would reach FULL: the repo's workflow definitions and the agent-setup doc, plus the linked demo clips watched firsthand. Do not invent node names, settings, or quality claims: none is stated.
