@@ -169,8 +169,9 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`h3md-expression-studio-minimax-h3`](ai-video/h3md-expression-studio-minimax-h3/SKILL.md) | Control expressions in MiniMax H3 video with the H3MD Expression Studio: 25 built-in expressions or live sliders, Expression Only or RefMod reference clips the H3MD Director follows. DEPTH-LIMITED: post text only. |
 
 | [`sorant-comfyui-video-studio`](ai-video/sorant-comfyui-video-studio/SKILL.md) | Build Sora-style video on your own GPU with Soran't, a Next.js frontend over local ComfyUI (MIT): MiniMax H3 character swaps with SAM 3.1 tracking, remixes to 8 minutes, consistent voices, MiniMax Music 3 videos, VRAM tiers 24/16/12 GB. PARTIAL: post and comments only. |
-| [`paint-a-plate-comfyui-vfx`](ai-video/paint-a-plate-comfyui-vfx/SKILL.md) | Paint on the first frame of a VFX plate and let ComfyUI do the rest (AINVFX, Apache 2.0): 16 GB VRAM fit, every step exported as a chained ComfyUI graph, Finish SDR-to-HDR plus SeedVR2 upscale, named 4K limits. PARTIAL: post and comments only; deep dive bot-walled. |
+| [`paint-a-plate-comfyui-vfx`](ai-video/paint-a-plate-comfyui-vfx/SKILL.md) | Paint on the first frame of a VFX plate and let ComfyUI do the rest (AINVFX, Apache 2.0): 16 GB VRAM fit, every step exported as a chained ComfyUI graph, Finish SDR-to-HDR plus SeedVR2 upscale, named 4K limits. PARTIAL: post and comments plus 12 deep-dive frames read directly 2026-12-01; no transcript. |
 | [`minimax-h3-pi-h3-4step`](ai-video/minimax-h3-pi-h3-4step/SKILL.md) | Run MiniMax H3 with the PI-H3 LoRA adapter at 4 steps in ComfyUI on 6 GB VRAM: final step predicts pixels, skipping the video VAE decoder. Same-prompt comparison vs HyperFlow 6-step: 9 vs 8 minutes, better motion/text/faces/speech/sharpness. PARTIAL: post and comments only; settings supporter-gated. |
+| [`minimax-h3-i2v-template-start-end-images`](ai-video/minimax-h3-i2v-template-start-end-images/SKILL.md) | Make a product commercial with MiniMax H3 image-to-video in local ComfyUI using the template workflow video_minimax_h3_i2v: pin the product with start and end images, direct 3 shots with one ChatGPT-written prompt, check named details against the real product. PARTIAL: no steps, resolution, VRAM, or seed stated. |
 ## Simulation and VFX (`simulation-vfx/`)
 | [`deterministic-sim-reversal-glass-word`](simulation-vfx/deterministic-sim-reversal-glass-word/SKILL.md) | Make a collapsing glass shelf spell out a word in Unity: run the sim once, color shards by final position, replay the baked sim so the word appears as the pile settles. |
 
@@ -238,6 +239,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`bevy-wgsl-aurora-curtain-raymarch`](materials-shaders/bevy-wgsl-aurora-curtain-raymarch/SKILL.md) | Place an aurora by the latitude of the curtain each pixel looks at in Bevy/WGSL: raymarched curtains at 3 km per degree, real 64/54/50-degree oval edges, distance dimming and reddening, cheapest-first gates before the march. |
 
 | [`hand-painted-miniature-texture-projection`](materials-shaders/hand-painted-miniature-texture-projection/SKILL.md) | Texture a character from real paint: sculpt, 3D-print, hand-paint, photograph, project back onto the mesh, Kuwahara blend, and drive A-E-I-O-U shape keys from your own voice with Sound to Samples. |
+| [`fractal-kaleidoscope-raylib-glsl`](materials-shaders/fractal-kaleidoscope-raylib-glsl/SKILL.md) | Build a fractal kaleidoscope shader in Raylib with C and GLSL: 3 polar slices, sin(x)*sin(y) pattern, cosine palette, time animation. FULL: exact shader code stated in the source post. |
 ## Engine and runtime (`engine-runtime/`)
 | [`karles22-cycles-houdini-solaris`](engine-runtime/karles22-cycles-houdini-solaris/SKILL.md) | Render Blender Cycles inside Houdini 22 Solaris with the karles22 Hydra 2 delegate: one Render Settings node, MaterialX native, even per-pixel sampling, photon caustics, and one-click in-render post FX. |
 | [`godot-steam-deck-frame-budget-perf`](engine-runtime/godot-steam-deck-frame-budget-perf/SKILL.md) | Make a Godot game run smoothly on the Steam Deck: spare frame budget builds the next procedural city, GDExtension C++ rewrites, 3 ms destruction budget, per-frame telemetry. |
@@ -316,6 +318,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`godot-48-trail3d-fogvolume-dust`](engine-runtime/godot-48-trail3d-fogvolume-dust/SKILL.md) | Godot 4.8 RC1 Trail3D sword trail and FogVolume dust burst: swing-plane alignment, volume_size 160, volume_depth 128, reprojection 0.6, local warm emission fix. |
 
 | [`unity-urp-2d-water-line-shader`](engine-runtime/unity-urp-2d-water-line-shader/SKILL.md) | 2D water shader in Unity URP: per-frame water line and wetness per leg, hide below the line, wobble the edge, snap to the pixel grid. |
+| [`threenative-vibe-code-threejs-engine`](engine-runtime/threenative-vibe-code-threejs-engine/SKILL.md) | Vibe-code 3D games on ThreeNative (free, MIT): normal Three.js against an owned C++ engine, 27 validated genre kits, licence-enforcing asset MCPs, fail-closed CLI playtests before saying done. FULL on post-text evidence. |
 ## Automation and bridges (`automation/`)
 
 | Skill | What it teaches |
