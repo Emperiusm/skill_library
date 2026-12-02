@@ -1,6 +1,6 @@
 ---
 name: soft-body-sewing-garment-glb
-description: "Design garments from sewing patterns in the browser, simulate them as soft bodies on an animated mannequin, and export free GLB plus textures: set particle resolution before simulating, bake with subdivision and smoothing modifiers, retopo down for low-poly targets, and fit to a Mixamo rig for skinned export. Trigger when a game needs character clothing without a DCC cloth sim."
+description: "Design garments from sewing patterns in the browser, simulate them as soft bodies on an animated mannequin, and export free GLB plus textures: set particle resolution before simulating, bake with subdivision and smoothing modifiers, retopo down for low-poly targets, and fit to a Mixamo rig for skinned export. 2026-12-02 update: multi-layer simulation, custom character uploads, skinned meshes, low-poly exports, and normal-map baking are now stated as implemented, with a ChatGPT MCP that creates sewing patterns and generates textures from body measurements, and a WordPress plugin for shop embedding. Trigger when a game needs character clothing without a DCC cloth sim."
 ---
 
 # Soft-Body Sewing Tool: Garment Design to GLB Export
@@ -25,10 +25,27 @@ This is a distinct tool from the Blender fake-sim rigging skill
 inside Blender; this one is a browser garment-design tool with a real soft-body
 sim and GLB export. Do not merge them.
 
+**2026-12-02 update:** the same author posted an update in r/threejs
+(https://www.reddit.com/r/threejs/comments/1ya4hrz/full_soft_body_simulation_with_sewing_free_glb/,
+post 1ya4hrz, score 141, 18 comments, all retrieved; 2026-12-02 scout run,
+audit 2). The four features requested after the first post are now stated as
+implemented: custom character uploads, low-poly exports, skinned meshes, and
+normal-map baking, plus multi-layer clothing simulation and a ChatGPT
+plugin/MCP. Phases 5 and 6 below record only that update; Phases 1-4 are
+unchanged except for the Phase 4 correction noting the skinned export is
+now stated as implemented.
+
 ## Tools used
 
 **alterproduct.com** (three.js plus babylon.js web app), **Mixamo** rig
 (author-side, for the planned skinned export). No sim parameters disclosed.
+
+**2026-12-02 update tools:** **ChatGPT plugin / MCP** (creates sewing
+patterns, generates textures), **WordPress plugin "Alter Product for
+WooCommerce"** (embeds 3D customizers, configurators, and 3D viewers with AR;
+integrates Printify / Printful print-on-demand). GLB/FBX exports are free,
+per the author. No sim parameters, particle counts, layer limits, or export
+poly counts are disclosed in the update either.
 
 ## Phase 1: Design the garment from sewing patterns
 
@@ -80,19 +97,22 @@ runs; it cannot be fixed after the fact.
 A baked drape is a static mesh; the modifiers and the retopo step are what
 make that static mesh usable at a game's poly budget.
 
-## Phase 4: Fit it to a rig (planned, commenter-driven)
+## Phase 4: Fit it to a rig (implemented in the 2026-12-02 update; planned at first post)
 
 **Do**
 1. Export as a static mesh (or animated pose via shape keys from the baked
    simulation) for now; the current export is "a static (or animated pose -
    shape keys animation from baked simulation) ready for blender auto rig"
-   (author).
-2. Next step, per the author: skinned export with weights copied from the
-   nearest body verts, so the garment "would let it go straight into an
-   animation, even if it loses the cloth motion" (commenter PurchaseCommercial34).
-   The author confirms: "I'm already using a Mixamo rig, so this sounds
-   doable. I'll look into importing Mixamo-rigged models and automatically
-   fitting the garments to them."
+   (author, first post).
+2. **Update, 2026-12-02:** skinned meshes are now stated as implemented,
+   with custom character uploads. The author states: "The character has a
+   skinned mesh with a selection of predefined animations, but the garment
+   physics are simulated in real time while the character moves. The
+   resulting cloth animation can then be baked into shape keys and exported
+   as a GLB file." No weight-transfer detail, bone list, or rig format
+   beyond this statement is given; the Mixamo weight-copy plan from the
+   first post is not confirmed as the shipped mechanism, so do not claim it
+   is.
 
 **Check**
 - A skinned export must follow the Mixamo rig's proportions; commenters ask
@@ -103,6 +123,77 @@ make that static mesh usable at a game's poly budget.
 A static garment is a prop; a skinned garment is a wearable. The rig is the
 interface, so the tool should fit to the rig instead of asking the user to
 re-rig the garment.
+
+## Phase 5 (2026-12-02 update): Simulate multi-layer clothing, export low-poly with baked normals
+
+**Do**
+1. Use the implemented multi-layer clothing simulation and custom character
+   uploads. The author states all four requested features are implemented:
+   "custom character uploads, low-poly exports, skinned meshes, normal map
+   baking, etc. I've implemented all of them!" and "I've also added
+   multi-layer clothing simulation."
+2. Export low-poly with normal-map baking, and GLB/FBX free: "The
+   simulation module and GLB/FBX exports are free."
+
+**Check**
+- The garment is simulated on the moving character (Phase 4 statement) and
+  the export carries the baked drape. No layer count, layer order, solver
+  setting, or low-poly target count is stated; do not claim any.
+
+**Why**
+Multi-layer simulation is what makes layered garments (an outer layer over
+an inner layer) behave as clothing instead of as one fused shell, and
+low-poly plus baked normals is the route to a game-usable mesh from a
+high-poly sim. The 2026-11-13 route (generate mid/high poly, bake normals,
+retopo down) is not contradicted by the update, but no retopo tool is named
+in it either.
+
+## Phase 6 (2026-12-02 update): Let an agent make patterns from body measurements
+
+**Do**
+1. Use the ChatGPT plugin / MCP, which "can create sewing patterns and
+   generate textures."
+2. Provide body measurements directly in ChatGPT and ask it to create
+   sewing patterns tailored to those dimensions. The author: "letting users
+   provide their body measurements directly in ChatGPT (thats why I prepared
+   MCP and apply for plugin) and ask it to create sewing patterns for
+   garments tailored to their dimensions. Astra is already doing a pretty
+   good job at this, and I've implemented some algorithms to simplify the
+   process." What Astra is (a model, a tool, a plugin) is not explained in
+   the post or comments; do not assume it.
+3. Keep the grounding the author states for the whole tool: "I've been
+   working with real-world dimensions (and sewing patterns) from the very
+   beginning, which makes the technology particularly suitable for
+   e-commerce applications."
+
+**Check**
+- The pattern is tailored to the stated measurements and the texture belongs
+  to its pattern piece. No measurement format, tolerance, or fit check is
+  stated.
+
+**Why**
+The MCP turns measurements into patterns; it does not replace the
+measurements. Real dimensions are the source of truth, and the agent is a
+way to reach a pattern from them faster, not a way to skip them.
+
+## Phase 7 (2026-12-02 update, separate track): Embed the tool in a shop
+
+**Do**
+1. Embed with the WordPress plugin "Alter Product for WooCommerce":
+   shop owners can "easily embed 3D customizers (where customers can apply
+   their own designs, e.g. for print-on-demand), product configurators, and
+   3D viewers all with AR support."
+2. Integrate print-on-demand through Printify or Printful, or handle
+   production in-house.
+
+**Check**
+- The embedded customizer, configurator, or viewer works on the shop's site
+  with AR support. No shop, theme, or browser test is stated.
+
+**Why**
+This track is not a game pipeline: it is the same garment technology sold as
+a shop feature. The real-dimensions grounding from Phase 6 is what the
+author says makes it suitable for e-commerce, where a wrong fit is a return.
 
 ## AAA studio practice
 
@@ -245,18 +336,26 @@ https://www.versluis.com/2024/09/how-to-import-clothing-from-marvelous-designer-
    at low poly.
 4. Fit the garment to the existing rig (Mixamo), because that is where the
    characters already live.
+5. (2026-12-02 update) Let the agent make patterns from real measurements,
+   and bake the live sim to shape keys on export, so the wearable survives
+   without the sim.
 
 ## Failure modes
 
 - **Simulating at low poly.** Low-poly sims look bad and cannot be fixed
   afterwards. Generate mid or high poly, then bake normals and retopo down.
-- **Expecting a skinned export today.** The skinned export is planned, not
-  shipped. What ships now is a static mesh (or shape-key pose) ready for
-  Blender auto-rig.
+- **Expecting a skinned export today.** (First post, superseded.)
+  The skinned export was planned, not shipped, in the first post. The
+  2026-12-02 update states skinned meshes are now implemented, with the
+  shape-key bake stated in Phase 4; no weight-transfer detail is given.
 - **Expecting sim parameters.** The author discloses no solver parameters,
-  particle counts, or timings. Treat the sim as a black box with one dial:
-  particle resolution.
+  particle counts, layer limits, or timings in either post. Treat the sim
+  as a black box with one dial: particle resolution.
+- **Expecting the MCP to replace measurements.** The MCP creates patterns
+  from body measurements the user provides. No measurement format or fit
+  check is stated, and "Astra" is named without explanation.
 
-**Depth status:** PARTIAL (full post text plus all 15 comments; the sim has no
-disclosed solver parameters, particle counts, or timings, and the video itself
-was not frame-reviewed).
+**Depth status:** PARTIAL (full post text plus all comments from both posts;
+the sim has no disclosed solver parameters, particle counts, layer limits,
+or timings, and neither video was frame-reviewed). Expanded 2026-12-02 with
+the author's update post; Phases 5-7 record only that update.
