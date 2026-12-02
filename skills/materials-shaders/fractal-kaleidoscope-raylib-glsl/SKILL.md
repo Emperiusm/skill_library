@@ -18,6 +18,21 @@ This skill reconstructs the exact shader stated in the source post, step by step
 
 Raylib, C, GLSL (`#version 330`). The full shader is stated in the post and reproduced below. No Raylib version, resolution handling, or frame-rate figure is stated.
 
+## AAA studio practice
+
+No AAA game-studio case for this exact kaleidoscope shader was found, and none is claimed. The practices below anchor the two techniques the shader is built from: the cosine palette, and code-driven procedural visuals in production.
+
+- **The palette is Inigo Quilez's cosine palette, verbatim.** Quilez's article gives the formula `color(t) = a + b * cos[2 * pi * (c * t + d)]`, the implementation `a + b*cos(6.283185*(c*t+d))`, and an examples table whose first row is exactly this shader's palette: a and b `0.5, 0.5, 0.5`, c `1.0, 1.0, 1.0`, d `0.00, 0.33, 0.67`. Quilez presents it as a cheap, coder-friendly way to colourize greyscale signals such as fractals, and notes that on the GPU computing a cosine is far faster than approximating it. If `c` must cycle exactly over the 0 to 1 interval, Quilez states `c` must be an integer number of halves. Source: https://iquilezles.org/articles/palettes/
+- **Code-driven procedural visuals in production.** Quilez built Wondermoss, Pixar's system for procedural terrains, vegetation, and foliage, used from Brave to Coco, and on Brave created, painted, shaded, and coded the forest's grass, moss, weeds, bushes, lichens, and tree canopies, winning a Visual Effects Society award for the created environment in Brave. The production lesson that transfers here is that the whole look lives in code and parameters, with no texture assets and no separate tool: changing a parameter changes the image, deterministically, and the parameter set is the asset. Source: https://iquilezles.org/personal/resume/
+- **The polar fold is the standard kaleidoscope construction.** A kaleidoscope shader tutorial states the same construction this shader uses: shift UVs so the origin is the centre, compute radius and angle, divide the angle by a segment angle of `2 * pi / segment count`, fold with modulo and mirror with absolute value, and convert back to UVs. This shader's `mod(angle, size)` plus `abs(internal_angle - size / 2.0)` is that fold, with 3 segments. Source: https://danielilett.com/2020-02-19-tut3-8-crazy-kaleidoscopes/
+
+**Agent automation (this shader only, no values invented)**
+
+1. Resolution contract: replace the hard-coded `/ 800` divisor with a `resolution` uniform (defaulting to 800 so the stated render is preserved), render at the target resolution and at 800, and record both renders. A render at a new resolution without a recorded divisor change is a failed run. This turns the labelled inference in Phase 1 into a checked parameter.
+2. Slice-count sweep: expose the slice count as a uniform, render at 3 slices (the stated value, the regression render), plus 4 and 6 slices, and save a contact sheet. Check mirror continuity at each slice boundary by comparing pixel values on either side of the boundary; a visible seam discontinuity fails the sweep.
+3. Palette sweep: render the Quilez first-row palette plus two other rows from the Quilez examples table, with `a`, `b`, `c`, `d` recorded per render, and check that `c` values that must cycle exactly use integer halves, per Quilez. Do not invent new palette coefficients and present them as Quilez's.
+4. Determinism check: render twice with the same `time` value and compare frames byte for byte. Same input must give the same frame; a difference means a hidden input (uninitialised uniform, frame-dependent state) is present and must be found before the shader is reused.
+
 ## The complete shader, as stated
 
 ```glsl

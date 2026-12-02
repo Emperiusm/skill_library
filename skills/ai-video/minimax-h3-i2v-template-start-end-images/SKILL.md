@@ -18,6 +18,21 @@ This skill reconstructs the exact workflow the author discloses, step by step, s
 
 ComfyUI (local run, per the author), template workflow `video_minimax_h3_i2v`, MiniMax H3 image-to-video. Start image and end image supplied by the author. Prompt written with ChatGPT, per the author. No ComfyUI version, steps, resolution, VRAM, seed, or sampler is stated; do not claim any.
 
+## AAA studio practice
+
+No named AAA studio case for MiniMax H3 itself was found, and none is claimed. The practices below come from the production first-frame/last-frame interfaces of the video models studios use for previz and product work, applied here to the MiniMax H3 workflow without importing their settings.
+
+- **Boundary frames are the keyframes.** Google Cloud documentation for Veo lists first-and-last-frame generation as a supported mode, with Veo 2.0 and Veo 3.1 models supporting it, and clips of 4, 6, or 8 seconds in 16:9 or 9:16 at up to 4K. The discipline is the same as traditional keyframing: the two stills fix the opening and closing composition, and the prompt describes only the motion between them. Source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/generate-videos-from-first-and-last-frames
+- **Multi-keyframe chains, not one long prompt.** ComfyUI documentation for Kling 4.0 image-to-video states it animates a sequence of keyframes: an optional first frame, up to eight middle frames, and an optional last frame, ten images in total, with per-shot prompts, where the clip takes the aspect ratio of the first keyframe and the duration is the sum of the shot durations. Applied here: split a multi-shot commercial into one keyframe pair per shot, and chain shots by reusing the previous shot's end image as the next shot's start image, so each shot lands where the next one begins. Source: https://docs.comfy.org/tutorials/partner-nodes/kling/kling-4-0
+- **The preserve instruction is not a fidelity check.** The button failure in Phase 1 is the evidence: an instruction plus two images did not preserve a small named detail. Production practice is to verify named details against the real product frame by frame, after generation, rather than trusting the conditioning. The agent-executable form of that check is below.
+
+**Agent automation (this skill only, no settings imported)**
+
+1. Write a `keyframe-manifest.json` before generating: start image path and SHA-256, end image path and SHA-256, aspect ratio, one entry per shot with its camera move and lighting, and the list of named product details to preserve (buttons, ports, logos, text, proportions). Refuse to generate until the manifest lists every named detail visible in the start image.
+2. Frame-pair contract check: verify the start and end images share aspect ratio and lighting direction, and that every named detail in the manifest appears in both images or is explicitly marked as entering or leaving frame in a named shot. Record any mismatch in the manifest before generation; do not silently generate across a mismatched pair.
+3. After generation, extract the first frame, one frame per shot boundary, and the last frame with `ffmpeg`, and score each named detail present or absent in a `fidelity-check.json`. A take fails if any named detail is absent or altered. The two-bar button failure in this skill is the regression case: a take that drops it is rejected, and the fix is a new take with that detail named in the prompt, not a claim that the preserve instruction held.
+4. Chain check: when shots are chained, verify by SHA-256 that the end image of shot N and the start image of shot N+1 are the same file, and log the chain in the manifest. A chain break is a failed run, not a cosmetic difference.
+
 ## Phase 1: Pin the product with a start image and an end image
 
 **Do**
