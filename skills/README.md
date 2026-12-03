@@ -20,6 +20,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`photogrammetry-realitycapture-game-assets`](capture/photogrammetry-realitycapture-game-assets/SKILL.md) | Turn real-world objects into game assets: shoot overlapping photos in manual mode, reconstruct in RealityCapture, clean up and bake color and normal maps. |
 | [`reference-image-test-gates`](capture/reference-image-test-gates/SKILL.md) | Gate a generated or rebuilt 3D model against its reference images before it enters the pipeline: orthographic silhouette renders from Blender, IoU and boundary-fit scores computed in plain Python, thresholds calibrated per project instead of copied, and a human-signed contact sheet. |
 
+| [`single-photo-objects-houdini-growth-sculpture`](capture/single-photo-objects-houdini-growth-sculpture/SKILL.md) | Grow a sculpture from 682 objects photographed once each: ML rebuilds from single photos, log-scale height mapping, about 30,000 instances scattered in photo-date order in Houdini, and a vertex-attribute VRAM workaround for Redshift. PARTIAL: post and comments, no model names or parameters. |
 ## Characters and rigging (`characters/`)
 
 | Skill | What it teaches |
@@ -54,6 +55,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`comfyui-yedp-face3d-face-reconstruction`](characters/comfyui-yedp-face3d-face-reconstruction/SKILL.md) | Reconstruct one editable 3D face from one image with Yedp-Face3D in ComfyUI, track and animate it, reuse expressions across shots via OpenPose plus ControlNet. |
 
 | [`rigged-vehicle-asset-pack-blender-unreal`](characters/rigged-vehicle-asset-pack-blender-unreal/SKILL.md) | Ship a rigged vehicle asset in Blender and Unreal: 45k-75k polygons, Substance Painter PBR slots at 2K, constraint-driven rig, four LODs on one rig, five package formats including a Chaos Vehicle project. |
+| [`tripo-smart-mesh-mannequin-character`](characters/tripo-smart-mesh-mannequin-character/SKILL.md) | Make a game character with Tripo from a ChatGPT turn sheet: Smart Mesh, Smart UV, Texture, and Rig for Unreal Mannequin all inside Tripo, UE5 import on default mannequin animations, about 16k tris, retopology owed. PARTIAL: post and comments, no settings. |
 ## Procedural generation and worlds (`procgen-worlds/`)
 
 | Skill | What it teaches |
@@ -114,6 +116,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`unity-terragen-unified-planet-renderer`](procgen-worlds/unity-terragen-unified-planet-renderer/SKILL.md) | Unified Unity planet renderer (TerraGen): one codebase for terrain, ocean, clouds, and atmosphere; double precision plus floating origin for the descent; Fresnel 2% ocean fix. |
 | [`parsegen-recursive-descent-room-generation`](procgen-worlds/parsegen-recursive-descent-room-generation/SKILL.md) | Generate rooms with ParseGen: Blueprint 1x1 placement cells, then a recursive-descent-style parser fits room shapes onto the patterns. |
 | [`godot-raymarched-planets-sdf`](procgen-worlds/godot-raymarched-planets-sdf/SKILL.md) | Render whole planets in Godot by ray marching SDFs in fragment shaders on box bounds: sphere-assisted surface marching, separate Rayleigh/Mie atmosphere shader, baked SDF better than stock 8-bit Godot noise, 0.75-1 ms unoptimized. PARTIAL: post text only. |
+| [`rust-wgpu-procedural-wildlands`](procgen-worlds/rust-wgpu-procedural-wildlands/SKILL.md) | Render procedural wildlands in Rust with wgpu and WGSL: hash-rebuilt grass with compute plus indirect draws, space-colonization trees with eight-view imposter LOD, fractured stones, and raymarched clouds cached into a tiled sky image. PARTIAL: post and comments, no code or timings. |
 ## AI video and film (`ai-video/`)
 | [`h3md-director-multi-person-swap`](ai-video/h3md-director-multi-person-swap/SKILL.md) | Swap up to 5 people in any live-action video with MiniMax H3 in ComfyUI: SAM3.1 tracks people by identity, Qwen Image 2.1 builds a keyframe plan at every crossing, the Director renders with the Remake LoRA. 0.6 update: rebuilt keyframes with a pre-scan drag-line identity check, 19 to 10 keyframes on a 38 s five-person clip, single-keyframe redo, ~1 min render per 1 s video on an RTX 5090. |
 | [`h3-facerefine-plus`](ai-video/h3-facerefine-plus/SKILL.md) | Refine faces in MiniMax H3 video with ComfyUI-H3-FaceRefine-Plus v0.2.0: one Mode dropdown picks the V1 or V2 recipe, heavy steps run on the GPU for a 2.7x speedup, default strength 0.30. |
@@ -210,6 +213,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`trochoidal-procedural-ocean-code-drawn`](procgen-worlds/trochoidal-procedural-ocean-code-drawn/SKILL.md) | Draw a procedural pixel-art ocean entirely in code at 320x180: trochoidal waves, shoaling, light-beam deflection, noise sea floor and clouds, weather as a global palette change, seed-generated boid fish. |
 | [`godot-precut-destruction-jolt-sleep`](simulation-vfx/godot-precut-destruction-jolt-sleep/SKILL.md) | Breakable Godot world with pre-cut destruction: Blender pre-cut pieces, Jolt physics, rubble sleeps on stop, local voice casting. |
 | [`nodemode-realistic-volume-clouds`](simulation-vfx/nodemode-realistic-volume-clouds/SKILL.md) | Build a realistic volume cloud in Blender Geometry Nodes with NodeMode: SDF-remeshed Voronoi blob, density-only smoke sim molded by a collider, rest-node freeze, low-resolution grid-to-points deformation, Principled Volume material in Cycles. FULL: captions and comments. |
+| [`openfoam-mach6-reentry-blender-emission`](simulation-vfx/openfoam-mach6-reentry-blender-emission/SKILL.md) | Visualize a Mach 6 capsule re-entry glow from OpenFOAM fields: 2D axisymmetric sim, 16-bit temperature and density export, temperature-driven emission and colour ramp in Blender, artistic colours with real shape and brightness. PARTIAL: post and one comment, realism disputed. |
 ## Materials and shaders (`materials-shaders/`)
 | [`morphing-bas-relief-baked-lighting`](materials-shaders/morphing-bas-relief-baked-lighting/SKILL.md) | Recreate the Immersive Garden morphing bas-relief effect in Three.js with TSL: bake 6 lighting/shadow levels into 2 textures in Blender, extrude by mouse, interpolate the baked shadows. |
 | [`surface3d-normal-map-sculpting`](materials-shaders/surface3d-normal-map-sculpting/SKILL.md) | Sculpt tufts and cloth detail straight into the normal map with surface3d, a free standalone app: no high-poly mesh, no bake step. |
@@ -322,6 +326,7 @@ Every directory here is one executable skill: a `SKILL.md` playbook that teaches
 | [`unity-urp-2d-water-line-shader`](engine-runtime/unity-urp-2d-water-line-shader/SKILL.md) | 2D water shader in Unity URP: per-frame water line and wetness per leg, hide below the line, wobble the edge, snap to the pixel grid. |
 | [`threenative-vibe-code-threejs-engine`](engine-runtime/threenative-vibe-code-threejs-engine/SKILL.md) | Vibe-code 3D games on ThreeNative (free, MIT): normal Three.js against an owned C++ engine, 27 validated genre kits, licence-enforcing asset MCPs, fail-closed CLI playtests before saying done. FULL on post-text evidence. |
 | [`godot-terrain3d-pixel-river`](engine-runtime/godot-terrain3d-pixel-river/SKILL.md) | Make a pixel-art river in Godot with Terrain3D: water-path add-on generation, PSX pixelation water shader, TerrainArea Paint-mode containment, and the three stated failure modes. PARTIAL: post and comments, no shader parameters. |
+| [`godot-gdextension-flow-field-crowd-sim`](engine-runtime/godot-gdextension-flow-field-crowd-sim/SKILL.md) | Run 200k enemies in Godot 4.7 with a deterministic C++ GDExtension crowd sim: fixed 60 ticks/s, 16 px spatial grid, 32 px flow field, GDScript bit-for-bit mirror with hash tests, MultiMesh render with shape LOD by zoom. PARTIAL: post and comments, no code. |
 ## Automation and bridges (`automation/`)
 
 | Skill | What it teaches |
