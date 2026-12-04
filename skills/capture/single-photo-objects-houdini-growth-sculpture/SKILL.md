@@ -60,6 +60,20 @@ Date order turns a pile of objects into a timeline: the sculpture's vertical axi
 **Why**
 Vertex attributes move the texture problem from texture memory to vertex data: albedo, metallic, and roughness travel with the mesh instead of as 700 separate textures. Proxies keep the render scene manageable. The trade is stated implicitly by the method itself: per-vertex colour cannot carry the same detail as a unique texture, and the post does not claim otherwise.
 
+## AAA studio practice
+
+- **Capture discipline is overlap and all angles, planned in advance.** DICE's photogrammetry talk for Star Wars Battlefront (GDC 2016, via 3dmag summary): overlap is "the single most important thing", shoot from all possible angles to prevent time-consuming retouching, plan a breakdown beforehand so the team knows which assets a session must capture, and still run scanned assets through the same phases as traditionally modeled assets, including mesh and texture cleanup. Source: https://www.3dmag.com/inspiration/3d-scanning-star-wars-battlefront/ . Applied here: one photo per object is below that bar by construction, so the missing quality gate in Phase 1 is the gap, not a detail. Every rebuild needs a keep/reject verdict before it enters the scatter, and the verdict is recorded, not eyeballed once and forgotten.
+- **Procedural scatter is an ecosystem of rules that react to the land, rebuilt as data changes.** Ubisoft Montreal's Far Cry 5 pipeline (Houdini and Houdini Engine): an ecosystem of procedural tools generating freshwater networks, cliffs and vegetation, with biome recipes that react to physical features of the land, grasses reflecting terrain humidity, and grass assets oriented on a wind vector map. Source: https://blog.playstation.com/2018/03/22/the-procedural-world-generation-of-far-cry-5/ . Applied here: the scatter is a rule system (log-scale height, strict date order, coral structure), so the rules, their inputs, and the date order must be data the agent can re-run, not hand placements. A changed height rule re-scatters the whole sculpture; a changed date re-orders it.
+- **Work in 16-bit through the texture cleanup, and let the engine light the scene.** DICE's Battlefront capture workflow: work in 16 bit while removing shadows from scanned textures, because the engine lights dynamically. Source: https://www.3dmag.com/inspiration/3d-scanning-star-wars-battlefront/ . Applied here: the 16-bit export in this workflow is not just a transfer format; it is the precision the cleanup and the ramp need. Record bit depth per exported field image and reject 8-bit exports at the gate.
+
+### Agent automation
+
+Write `rebuild-manifest.json`, one record per object, before scattering: source photo identifier, photo date, rebuild verdict (`keep` or `reject`, with a one-line reason for rejects), log-scale height value, instance index in date order, vertex-attribute coverage (albedo in vertex colour present, metallic/roughness second attribute present), and proxy flag. Agent-executable gates:
+- No object without a `keep` verdict enters the scatter; rejected objects are listed, counted, and reported as the success rate the post does not state.
+- Date-order check: instance indices must be non-decreasing in photo date; any out-of-order instance fails the gate.
+- Log-scale check: record the two anchor heights from the post (1 cm brooch, 508 m Taipei 101) and verify the mapping puts both in the same structure; the 50,800x ratio is arithmetic on the stated figures, labeled as computed, not a stated figure.
+- VRAM-fit check: count unique textures remaining after the vertex-attribute move and count objects whose albedo/metallic/roughness travel as vertex data; the gate passes only when every kept object is accounted for in one of the two routes. No VRAM figure is claimed, because none is stated.
+
 ## Failure modes
 
 - **No quality gate for single-photo rebuilds.** 682 objects, no success rate or rejection count stated. Do not present the rebuild step as validated.

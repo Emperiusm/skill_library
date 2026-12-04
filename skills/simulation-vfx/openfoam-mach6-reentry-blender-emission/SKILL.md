@@ -59,6 +59,21 @@ The glow is data, not paint: running the sim first is what makes the shape and b
 **Why**
 A simulation-driven glow is only as real as the simulation's physics, and the one technical comment in the thread questions exactly that. Recording the objection with its author, and the missing reply, keeps the workflow from overstating a 450-character post into a validated result.
 
+## Production practice (not AAA game-studio practice)
+
+No AAA game-studio source was found for OpenFOAM re-entry visualization; the practices below are CFD and scientific-visualization practice, labeled as such, and they strengthen verification without making the glow physically validated.
+
+- **Visualize fields in ParaView first, with a fixed custom range, and hunt for unphysical overshoots.** OpenFOAM and ParaView post-processing practice (ICFD seminar): ParaView is the main post-processing tool, fields are viewed on a slice with a fixed colour scale, and a temperature maximum exceeding the inlet temperature with no heat source is exposed by switching to cell-centre values without interpolation and manually fixing the colour scale range to [850, 950] K with Rescale to Custom Data Range; the overshoot concentrates where gradients are steepest and is traced to an unbounded discretization scheme. Source: https://imfd-stroemungsmechanik.github.io/introduction-into-cfd/6_exhaust_gas_recirculation/3_postprocessing.html . Applied here: before any Blender export, inspect temperature and density in ParaView with a recorded fixed range and a bounds check; an exported glow built on an overshooting field inherits the overshoot.
+- **Radiative heating claims need a radiation model coupled to the flow solver, validated against flight data.** NASA's Project FIRE II analysis (NTRS): the 11.4 km/s ballistic re-entry flight experiment provides radiative and total heating measurements, and CFD work that matched surface heat transfer coupled a Navier-Stokes solver (GIANTS) with a radiation code (NOVAR). Source: https://ntrs.nasa.gov/citations/20010082960 . Applied here, labeled as inference: a temperature field alone does not establish emissivity or visible glow. The manifest must record whether any radiation or emissivity model was used; if none is stated, the result stays a visualization, and the Phase 3 dispute stays open. No velocity comparison with Mach 6 is claimed, because the post gives no velocity or altitude.
+
+### Agent automation
+
+Write `field-manifest.json` before export: solver name (unknown in the evidence, field must say `unknown` until stated), Mach number (6, as stated), geometry (2D axisymmetric), export format (16-bit images, x along axis, r outward), field minima and maxima per exported image, fixed display range used for the ParaView check, bounds verdict (no unphysical overshoot, or overshoot recorded with location), radiation/emissivity model (`none stated` until stated), colour-ramp file and hash, and realism-dispute status (`open`). Gates:
+- Bounds gate: field max/min recorded from the exported images; any value outside the physical bounds of the case fails the export until explained.
+- Bit-depth gate: reject 8-bit exports; only 16-bit images pass, per Phase 2.
+- Accuracy gate: the words "physically accurate" or equivalent are blocked in any caption or report while the radiation/emissivity field is `none stated` or the dispute is `open`. The gate is a text check on the deliverable, labeled as agent design.
+- Provenance gate: solver, mesh, and boundary conditions stay `unknown` in the manifest until stated; the skill must not present the transfer pipeline as a runnable CFD case.
+
 ## Failure modes
 
 - **No solver or mesh detail.** No OpenFOAM solver name, mesh size, or boundary condition is stated. This skill records the transfer pipeline, not a runnable CFD case.

@@ -67,6 +67,20 @@ A benchmark without the hardware, the zoom, and the cap is a headline. The autho
 **Why**
 A flow field is optimal by construction, so every unit taking the same optimal line is the field working, not failing. The fix is to blur the field (interpolation) and break the perfection (per-unit offset), not to replace the field. Density-as-cost is the better-looking fix that the author deliberately rations, because at this scale the field recompute is the budget.
 
+## AAA studio practice
+
+- **Two cooperating systems: a cheap bulk crowd plus full AI that dips in and out.** Assassin's Creed Unity (Ubisoft, via TechRadar): a dedicated crowd realisation team, up to 5,000 AI in some missions and 10,000 for the beheading of the King, with two systems cooperating: the "bolt crowd", algorithms simulating how people move within a crowd (likened to flocking), and individual complex AI that dip into the bolt crowd and step back out into full AI. Source: https://www.techradar.com/news/gaming/inside-assassin-s-creed-unity-ubisoft-s-leap-of-faith-1268435/2 . Applied here: the flow field is the bulk system and separation is the local system; the fix in Phase 3 (bilinear interpolation plus per-unit offset) is a bulk-system blur, and it must not be asked to do the individual-AI job of steering around a specific obstacle.
+- **Recycle within hard budgets: 40 real AIs, 120 high-resolution models, 10,000 on screen.** Ubisoft's GDC 2015 talk "Massive Crowd on Assassin's Creed Unity: AI Recycling" (via Game Developer): a pooling system swapping low-res NPCs to high-res without the player noticing, a simplistic AI brain animating thousands, working within 40 real AIs and 120 high-resolution models to reach 10,000 crowd NPCs on screen at once. Source: https://www.gamedeveloper.com/programming/get-coding-advice-from-insomniac-riot-and-ubisoft-at-gdc-2015 . Applied here: budgets are stated before the count is celebrated. This skill already does that (25k game cap vs 200k probe); the automation below makes the budget a file, so a future count change cannot silently move the cap.
+- **Determinism is defended with per-tick identity and desync reports, not assumed.** Factorio (Wube Software, via the Factorio Wiki): deterministic lockstep sends only user inputs, every player must simulate every tick identically, and a desync disconnects the player to collect a desync report containing both the player's and the server's copy of the save game. Source: https://wiki.factorio.com/index.php?title=Desynchronization&oldid=168253 . Applied here: the GDScript mirror's hash tests are the same discipline at single-machine scale. A hash mismatch is a desync report, not a flaky test: keep both sides' state, find the first diverging tick, and do not re-run until the divergence is explained.
+
+### Agent automation
+
+Write `crowd-sim-manifest.json`: tick rate (60), grid cell (16 px), flow-field cell (32 px), enemy cap (game cap and probe cap separately), hardware profile per measurement, FPS by zoom band, flow-field bug status (`open`, with the proposed fix recorded as unimplemented), and mirror-hash status. Gates:
+- Mirror gate: run the hash test over a fixed scenario; any mismatch fails and the first diverging tick is recorded. No new mirror is accepted without a passing hash run.
+- Cap gate: the manifest carries both caps; any report quoting the 200k probe number must also carry the 25k game cap and the best-case hardware disclaimer, enforced by a template check on the report text (inference, labeled as agent design, not a stated practice).
+- Zoom gate: FPS recorded at zoomed-in, mid-zoom, and zoomed-out bands on the same build; a single zoom band never passes the perf check, because mid zoom is the stated worst case.
+- Flow-field fix gate: bilinear interpolation plus per-unit offset, when implemented, must be verified by a before/after capture of the gap line; the bug stays `open` until that capture exists.
+
 ## Failure modes
 
 - **The straight line through the gap.** Author-stated flow-field bug, unfixed in the post. The bilinear interpolation fix is a plan, not a result; do not present it as implemented.

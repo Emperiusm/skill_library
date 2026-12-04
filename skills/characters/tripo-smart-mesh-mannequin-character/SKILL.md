@@ -60,6 +60,19 @@ One tool for mesh, UV, texture, and rig removes the handoff where generated char
 **Why**
 Stock animations prove the rig works (the mannequin skeleton drives the character) while also proving the rig is generic: a character built for a game, moving with another character's walk, reads as borrowed. The author posts the result anyway because the method question ("how to make custom 3d characters") is what he is answering: "I thought I would post this because of all the questions around method to make custom 3d characters, well this one works."
 
+## AAA studio practice
+
+- **Generated faces are a starting pool, mixed and batch-processed, then checked in-engine at distance.** Guerrilla's Horizon Forbidden West faces (GDC 2022, via Game Developer): 168 high-quality heads in three years, using high-quality rigs and tools plus 3Lateral's Gene Splicer, which mixed pre-existing assets into new faces; batching tools were essential to absorb shader, texture, skinning and rig changes across more than a hundred heads; and the team regretted reviewing cinematic-quality rigs in Maya instead of checking content in-engine from various distances, where lower LODs are what players see. Source: https://www.gamedeveloper.com/marketing/creating-and-integrating-the-many-faces-of-horizon-forbidden-west . Applied here: the Tripo character is the starting pool of one, not a finished cast. The in-engine check at several distances is mandatory, and the stock-walk defect must be judged at gameplay distance, not in a close-up turntable.
+- **AI generation in AAA production is a staged, controllable pipeline whose output is prototyping or placeholder until promoted.** Ubisoft La Forge's CHORD/ComfyUI pipeline: three stages (texture generation, image-to-material estimation, upscaling), CHORD operating optimally at 1024 with 2x/4x upscaling to 2K/4K production assets, and ComfyUI chosen because a multi-stage prototype needs fine-grain control (ControlNets, image guidance, inpainting); output PBR sets integrate into DCC tools and engines for prototyping and placeholder assets. Source: https://blog.comfy.org/p/ubisoft-open-sources-the-chord-model . Applied here as an analogy, not a claim that Tripo uses CHORD: generation is stage one. Promotion to a shipped character needs the retopology, texture-resolution, and rig gates below, recorded per stage.
+- **Bake per LOD, or the lower LODs drift.** Guerrilla baked all maps for PS5 and found characters slightly too smooth on PS4 because lower LODs were misaligned; baking additional normal maps for lower LODs would have fixed it. Source: https://www.gamedeveloper.com/marketing/creating-and-integrating-the-many-faces-of-horizon-forbidden-west . Applied here: if the 16k-tri mesh ships at more than one LOD, each LOD needs its own bake and verification render; a single close-up approval does not cover the distant read.
+
+### Agent automation
+
+Write `character-manifest.json` before import: turn-sheet view count and layout (recorded, not assumed), Tripo job record (Smart Mesh, Smart UV, Texture, Rig for Unreal Mannequin), tri count (16k, as stated), quad-major verdict, texture resolution (unknown in the evidence, so the field must say `unknown` until measured), retopology status (`owed`, blocking), rig skeleton (`Unreal Mannequin`), and stock-animation defect record. Gates:
+- Retopology gate: `owed` blocks any "production asset" claim; the manifest must flip to `done` with the new tri count before that claim is made.
+- Distance gate: renders at near, mid, and far distance in-engine, with the walk defect judged at each; a pass at one distance does not pass the others (inference from Guerrilla's in-engine LOD lesson, labeled as such).
+- Bake gate: one verification render per LOD shipped; missing LOD renders fail the gate.
+
 ## Failure modes
 
 - **The stock walk reads as stock.** Author-stated. Do not present default mannequin animations as a finished character animation.
