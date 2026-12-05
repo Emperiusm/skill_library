@@ -63,6 +63,22 @@ One texture, one pass, ping-ponged: the previous frame's paint is the next frame
 **Why**
 Color is both the weapon and the paint: mixing colors to get a new weapon is the same act as mixing paint to get a new color, so the combat system teaches the art premise instead of sitting beside it.
 
+## AAA studio practice
+
+Rare is the AAA anchor. The NVIDIA document is a vendor sample, labeled as such; it is not a shipped title, and no shipped-title claim is made from it.
+
+- **Sim state lives in a texture, and the previous frame is the next frame's input (Rare, Sea of Thieves, SIGGRAPH 2018).** Rare's abstract names "baking simulation data to textures and real-time surface fluid simulations to model incidental water behaviour on the GPU." For shallow water, Rare used "a GPU water surface simulation," and projected the depth buffer into the texture space of that simulation so a character in a stream got foam interacting at the feet. Source: https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf
+- **Feedback is the accumulation mechanism (Rare, Sea of Thieves).** Rare generated foam at wave peaks and around intersecting objects, then "progressively blur the result of the foam buffer with feedback to simulate the foam dispersing and to give us a softer mask." The paint texture here works the same way: history accumulates because the last frame feeds the next, and a comb sweep must visibly drag paint laid down earlier in the run. If the paint does not carry history, the ebru premise is broken, however good a single frame looks.
+- **Two render targets, ping-ponged (NVIDIA Water Interaction sample, vendor sample, not a shipped game).** The sample stores the physical state in a single texture, one texel per simulation point, and uses "two texture render targets used in a ping-pong fashion, where the previous frame's texture result is used to render to the other texture render target. In this way, rendering back and forth between textures produces an endless non-repeating simulation of rippling water." Displacements rendered into the simulation "will spread out into naturalistic ripples and waves." Source: https://developer.download.nvidia.com/SDK/9.5/Samples/DEMOS/Direct3D9/src/WaterInteraction/docs/WaterInteraction.pdf
+- **What this changes here (inference, labeled).** The two SubViewports are the ping-pong pair, and their swap order is load-bearing, not an implementation detail. Every combat action is a displacement written into the shared texture at its position in the water, not a screen-space overlay pasted on top. No second paint-state texture may be introduced outside the pair without breaking the one-surface rule in Phase 2. No texture resolution, frame figure, or shader parameter is stated in the source for this skill, and none is added here.
+
+Write `ebru-manifest.json`, one record per build, before playtesting. Fields: the paint texture identifier, the two SubViewport names as they appear in the project, the weapon-to-paint mapping for all nine weapons as authored in Phase 3, and the end-of-run print record. Agent-executable gates:
+
+- **Swap gate.** Inspect the SubViewport setup in the project and record that the two viewports alternate as read and write targets each frame. Fail if a frame renders a texture into itself, or if only one viewport is present; one viewport cannot ping-pong.
+- **Single-surface gate.** Search the project for paint-state textures. Fail if any texture other than the one paint texture in the pair carries paint state. A second surface is a second painting, not an optimization.
+- **History gate.** Capture the paint texture early in a run and again late in the same run, after a comb sweep crosses paint laid down earlier. Record both captures in the manifest. Fail if the late capture shows no dragged earlier paint; the sweep must move history, not just draw a new mark.
+- **Print gate.** At the end of a run, the print artifact exists and matches the final paint texture, and the gallery entry and the note on the back of the paper are recorded. A run with no print artifact has produced no painting, win or lose, and fails the Phase 1 check.
+
 ## The human method, distilled
 
 1. **One surface, one pass.** The whole game writes into one paint texture, warped in one shader pass between two SubViewports.
