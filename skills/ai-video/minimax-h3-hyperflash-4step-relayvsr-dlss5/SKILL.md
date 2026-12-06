@@ -82,6 +82,21 @@ Generating at 0.3 MP makes 15 seconds affordable on 6 GB; enhancement makes 0.3 
 **Why**
 A long video is several shots with one continuity problem, and one undifferentiated prompt cannot carry shot-by-shot action. Segmenting the prompt by time, with character, action, and style up front and sound per segment, gives the context window something concrete to bind each segment to.
 
+## AAA studio practice
+
+- **NVIDIA DLSS in shipped games.** DLSS is in over 330 released games and apps. DLSS 3.5, with Ray Reconstruction, debuted in Alan Wake 2, Cyberpunk 2077, Cyberpunk 2077: Phantom Liberty, and Portal with RTX, replacing hand-tuned denoisers with a supercomputer-trained AI network that generates higher-quality pixels between sampled rays. DLSS 4 added Multi Frame Generation for RTX 50 series, and DLSS 5, which went live in NBA 2K27 in September 2026, is not an upscaler at all: it redraws lighting and material detail on frames the game already rendered, and runs alongside DLSS Super Resolution, which still does the upscaling. (https://www.nvidia.com/en-in/geforce/news/alan-wake-2-cyberpunk-2077-phantom-liberty-dlss-3-5/ ; https://respawno.com/ai-gaming-news/ai-upscaling-news)
+  The direct parallel to this skill: the generate-small-then-enhance split is the same architecture AAA games ship. The diffusion pass is the render pass (kept small and cheap), and DLSS5 plus RelayVSR is the neural reconstruction pass (kept large). The DLSS 5 distinction matters for this workflow too: enhancement that redraws detail is a different job from enhancement that adds pixels, and the two should be measured separately.
+- **NVIDIA TensorRT Model Optimizer: INT8 and FP8 quantization in production.** Model Optimizer's post-training quantization (INT8 SmoothQuant, INT4 AWQ, FP8) is the production path for shrinking diffusion and LLM inference: the leading 8-bit quantization has been used under the hood of TensorRT's diffusion deployment pipeline and Stable Diffusion XL NIM, and in MLPerf Inference v4.0 it set the bar for Stable Diffusion XL performance. FP8 gives a 1.45x speedup on RTX 6000 Ada and 1.35x on L40S, and calibration for diffusion models usually takes just a few minutes. (https://developer.nvidia.com/blog/?p=81860)
+  The lesson for this skill: INT8 is not a hack for small cards, it is the shipped production quantization, with calibration as the discipline. The HyperFlow Flash INT8 model plus GGUF/INT8 encoders is the same lever at ComfyUI scale. The upgrade to carry over is calibration: a quantized model without a measured quality check against its full-precision twin is an assumption, not a saving.
+
+### Agent-executable upgrades
+
+1. **Run manifest JSON.** Keep `hyperflash-run-manifest.json`: steps, LoRA, context overlap (39 frames), fuse method, encoder/decoder, generation MP, DLSS5 settings (denoise 1, details 1, quality, style), RelayVSR on/off, final resolution, wall-clock per segment, VRAM peak. The manifest is what makes the 13-minute and 45-minute timings comparable instead of anecdotal.
+2. **VRAM preflight.** Before a run, record free VRAM and the model/encoder/decoder set, and refuse the 4-step INT8 path if the card cannot hold it. The skill's 6 GB figure is the author's card, not a measured floor; the preflight turns it into a gate.
+3. **Upscale A/B gate.** Render the DLSS5 pass at the stated settings and at one step up and one step down (denoise/details), and keep the setting whose acceptance frames show added detail without invented texture. A setting chosen without the comparison is a guess.
+4. **Seam acceptance pass.** After generation, extract the 39-frame overlap joins and check them by eye and by frame diff for a visible jump. A join that jumps fails the run even if the segments look right alone.
+5. **Timing regression log.** Log wall-clock per segment for every run. The 30-minute headline is flagged unreproduced by the tutorial's own timings (45 minutes at 6 steps without LoRA, 13 minutes at 4 steps with LoRA and an image); the log is what stops the headline from being quoted as measured.
+
 ## The human method, distilled
 
 1. **Steps are the cost.** 6 steps without LoRA: 45 minutes. 4 steps with LoRA and an image: 13 minutes. Cut steps, keep quality with the LoRA.

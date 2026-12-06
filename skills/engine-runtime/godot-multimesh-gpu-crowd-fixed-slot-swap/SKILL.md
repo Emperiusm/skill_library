@@ -72,6 +72,23 @@ One shader for all water keeps the look consistent and maintenance in one place.
 **Why**
 A top-down isometric camera cannot see inside a closed roof. Cutting the building open is cheaper than a dynamic roof-hiding system and keeps the interior readable from the one camera the game has.
 
+## AAA studio practice
+
+- **Ubisoft, GDC 2015: Massive Crowd on Assassin's Creed Unity, AI Recycling (Francois Cournoyer).** The talk that defines this exact pattern: a pooling system that swaps from low-res NPCs to high-res NPCs without the player noticing, built on 40 real AIs and 120 high-resolution models to create scenes where 10,000 crowd NPCs are on screen at the same time, with a simplistic AI brain animating the thousands. (https://www.gamedeveloper.com/programming/get-coding-advice-from-insomniac-riot-and-ubisoft-at-gdc-2015)
+  The direct parallel to this skill: Last Flight's 1,000-body MultiMesh plus 32 real zombies is AC Unity's 10,000-plus-40 at indie scale, and the fixed-slot pool is Cournoyer's recycling pool. The numbers differ; the architecture is the same: cheap bodies everywhere, real AI only where the player can see it, and a swap the player never notices.
+- **Ubisoft, Assassin's Creed Unity bolt crowd.** Two systems cooperate: the bolt crowd, a complex series of algorithms simulating how people move inside a crowd (like birds flocking), and individual complex AI that dip in and out of it. "If they go away from you they become part of that bolt crowd, and when they step out, boom, full AI." A firecracker creates a zone of real AI that contaminates others around it. (https://www.techradar.com/news/gaming/inside-assassin-s-creed-unity-ubisoft-s-leap-of-faith-1268435/2)
+  The lesson for this skill: the promotion boundary is not a distance, it is a behaviour change. The flow field in Phase 1 is the bolt crowd; the 22 m promotion is the dip-out. The upgrade to carry over is contamination: a body that notices the player should promote even outside the distance, and a body that loses the player should demote even inside it.
+- **SIE Bend Studio, Days Gone horde tech.** Hordes of 50 to 500 freakers roam the open world in 40 hordes, migrating, hibernating in buildings by day, and coming out at night. The optimization is a behaviour shift: freakers show more individual functionality when alone and horde behaviour when in the horde, built from eight meshes whose size, height, and speed are randomized. Every creature makes its own decisions while thinking as one, on a heavily modified Unreal Engine 4. (https://www.altchar.com/game-news/days-gone-will-have-40-hordes-roaming-the-open-world-ajD6C6l4KfWG ; https://www.gamespot.com/articles/in-ps4s-days-gone-there-are-many-ways-to-take-out-/1100-6441001/)
+  The direct parallel: eight meshes randomized into hundreds of bodies is the same variation problem as the skill's GPU posing. The horde's individual-vs-swarm shift is the same promotion logic: cheap behaviour far away, individual behaviour close.
+
+### Agent-executable upgrades
+
+1. **Crowd manifest JSON.** Keep `crowd-manifest.json`: crowd count, promotion distance (~22 m), slot count (32), flow-field parameters, pose variation count, and the overflow behaviour (queue, nearest-first, or cap) decided before shipping.
+2. **Promotion-boundary test.** Walk the promotion distance slowly in both directions and record frame diffs at the boundary. A swap that pops in view fails the test; the fix is the out-of-view rule or the state inheritance, not a wider distance.
+3. **State-inheritance check.** On every promotion, record spot, pose, and animation frame before and after the swap and require them identical. A promoted body that changes pose or frame is a visible pop, even if it happens out of view and the player only catches the aftermath.
+4. **Slot-exhaustion decision record.** Test all 32 slots live and record what the 33rd body does. The source leaves this untested; the record is the decision, made before shipping rather than discovered by a player.
+5. **Frame-time log.** Log frame time with the full crowd, with 32 promoted, and with zero promoted. The skill states no frame rate; the log is what turns "~1,000 zombies" from a count into a budget.
+
 ## The human method, distilled
 
 1. **One draw path for the crowd, 32 slots for the real thing.** A thousand bodies are cheap; 32 animated ones are the budget.
