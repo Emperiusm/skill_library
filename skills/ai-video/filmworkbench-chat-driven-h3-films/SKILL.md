@@ -1,0 +1,74 @@
+---
+name: filmworkbench-chat-driven-h3-films
+description: "Make three-minute MiniMax H3 films chat-first with Filmworkbench: brief Claude Code or Codex in plain English, let the agent plan shots, write prompts, generate locally in ComfyUI and cut the film, stop after the first cut for human decisions, plan each clip end around the next clip start, fast mode pi-H3 1.5 at 768p or quality mode upscaled to 1080p. PARTIAL: full post text + 3 comments; repo and example films not inspected. Trigger when a multi-shot H3 film needs continuity across cuts without hand-prompting every shot."
+---
+
+# Filmworkbench: Chat-Driven MiniMax H3 Films, First-Cut Human Gate
+
+## Purpose
+
+This skill makes a three-minute film by describing it in plain English and deciding after the first cut, instead of hand-prompting every shot. Every phase has three parts: **Do** (the action), **Check** (how the human verifies it), and **Why** (the principle). The core method is: describe the film in plain English, let the agent plan and generate, and decide after the first cut.
+
+## Source
+
+Post: "I made 20 three-minute films with MiniMax H3 in ComfyUI. Here's the chat-driven workflow I used." by Eastern-Ad9515 — https://www.reddit.com/r/comfyui/comments/1ydqhw7/ (score 32, 3 comments). Evidence: the full post text (1,990 characters) and 3 comments, read firsthand. The native Reddit clip was not frame-reviewed. Repo: https://github.com/martinsommer3-oss/Filmworkbench (scene recipes, reference images, inspectable ComfyUI graphs; not inspected in this run). Scout audit 2026-12-07, audit 3.
+
+## Tools used
+
+Claude Code or Codex (agent); MiniMax H3 locally in ComfyUI; pi-H3 1.5 (fast mode). Hardware: RTX 5090. No ComfyUI version stated; do not claim one. Distinct from the konte skill (agent multi-shot system with stable asset addresses and accepted takes) and from IV Studio / triXope filmmaking nodes: Filmworkbench is the chat-brief + first-cut-gate workflow described here, not those systems.
+
+## Phase 1: Brief in plain English, plan in the agent
+
+**Do**
+1. Open the Filmworkbench folder in Claude Code or Codex and give a brief, e.g. "Make a three-minute horror film about a woman who trades places with her portrait."
+2. The agent plans the shots, writes the prompts, runs MiniMax H3 locally in ComfyUI to generate picture and sound, then cuts the clips together.
+
+**Check**
+- The repo's scene recipes, reference images, and ComfyUI graphs must be inspectable: the workflow is the deliverable, not just the films.
+
+**Why**
+The human's job is the decision, not the prompting: the agent does the mechanical generation so the human can judge the cut.
+
+## Phase 2: Plan each clip's end around the next clip's start
+
+**Do**
+1. For a conversation: open wide showing both people, move in for their lines, then come back out before the clip ends, so when H3 continues from there it can see who is standing where.
+2. Use the repo's scene recipes for recurring setups.
+
+**Check**
+- Continuity is judged at the join: people and props must stay in the right places across the cut. The author names the failure mode: action is harder, "especially when the camera cuts to the other side of a room and the people and props all need to stay in the right places."
+
+**Why**
+H3 continues from what it can see. A clip that ends on a close-up gives the next clip no geography; a clip that ends wide hands it the room.
+
+## Phase 3: Pick a mode, and stop after the first cut
+
+**Do**
+1. Fast mode: pi-H3 1.5 at 768p; a finished three-minute film takes around 1–2 hours.
+2. Quality mode: render a first pass, upscale and refine the shots to 1080p, keep the audio from the first pass; a film takes around 4–5 hours including planning and review.
+3. Ask the agent to stop after the first cut so the human can decide what needs another take.
+
+**Check**
+- Dialogue-heavy drama is the author's most reliable genre. Action and reverse angles are the known weak spots; judge those first.
+
+**Why**
+The first-cut stop is the review gate: generation is cheap, judgement is the scarce resource, and the gate is placed where judgement changes the most.
+
+## Corrections from the comments (labelled, not the author's)
+
+Commenter purelawan (unanswered in part):
+
+1. **Speech-to-text pass on every clip.** "H3 will happily invent extra lines on shots that should be silent, so I run a quick speech-to-text pass on every clip and mute or trim anything off-script before the cut." Do this before the cut, not after.
+2. **Fixed still per shot on a 5090.** Keep a fixed still per shot rather than chaining from the previous clip: "it costs smooth transitions but the faces stop drifting over 20+ shots."
+3. **Open question.** Whether pi-H3 1.5 holds faces better than the base model was asked and not answered in the retrieved comments. Do not claim an answer.
+
+Commenter TheHollywoodGeek reports setting up "3d reference showing the space and the character geometry" for a reverse-angle problem, with a linked video that was not inspected. Treat it as an untested suggestion, not part of this workflow.
+
+## The human method, distilled
+
+1. **Brief, don't prompt.** The agent plans shots and writes prompts.
+2. **End wide.** The next clip inherits its geography from the last frame.
+3. **Stop after the first cut.** Decide, then re-take.
+4. **Drama first, action last.** Reliability follows the genre.
+
+**Depth status:** PARTIAL (full post text + 3 comments; no frame review; repo and example films not inspected).

@@ -8,6 +8,7 @@ can always be checked.
 
 | Date | Report |
 | ---- | ------ |
+| 2026-12-07 | [have-vs-need-2026-12-07.md](have-vs-need-2026-12-07.md) |
 | 2026-12-06 | [have-vs-need-2026-12-06.md](have-vs-need-2026-12-06.md) |
 | 2026-12-05 | [have-vs-need-2026-12-05.md](have-vs-need-2026-12-05.md) |
 | 2026-12-04 | [have-vs-need-2026-12-04.md](have-vs-need-2026-12-04.md) |

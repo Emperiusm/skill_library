@@ -11,7 +11,7 @@ This skill reconstructs the workflow from the video's full captions and comments
 
 ## Source
 
-Creator: Default Cube (CGMatter). YouTube video: "Realistic Clouds - Blender Geometry Nodes Tutorial", https://www.youtube.com/watch?v=XXuIxMq4NqE (uploaded 2026-12-01, 808 seconds, 10,727 views at scan time). Captions: 395 segments via the innertube extractor, read in full. Comments: 27 retrieved with yt-dlp metadata only. 2026-12-02 scout run, audit 8. Distinct from the NodeMode introduction skill (frame-verified NodeMode nodes, 2026-11-09): that skill is a tool overview; this one is a complete volume-cloud build that uses NodeMode. Do not merge their node lists. The exact .blend setup is members-only at https://www.cgmatter.com/ and was not retrieved. No Blender version is stated.
+Creator: Default Cube (CGMatter). YouTube video: "Realistic Clouds - Blender Geometry Nodes Tutorial", https://www.youtube.com/watch?v=XXuIxMq4NqE (uploaded 2026-12-01, 808 seconds, 10,727 views at scan time). Captions: 395 segments via the innertube extractor, read in full. Comments: 27 retrieved with yt-dlp metadata only. 2026-12-02 scout run, audit 8. Frame verification added 2026-12-07 (re-scan, scout audit): a media download succeeded and 12 frames were read firsthand, confirming the Rest node reads Frame 85.000 and the Volume Cube sampling integer reads 50 (see Phase 3 and Phase 4 notes). Distinct from the NodeMode introduction skill (frame-verified NodeMode nodes, 2026-11-09): that skill is a tool overview; this one is a complete volume-cloud build that uses NodeMode. Do not merge their node lists. The exact .blend setup is members-only at https://www.cgmatter.com/ and was not retrieved. No Blender version is stated.
 
 ## Tools used
 
@@ -72,7 +72,7 @@ Unresolved critique (comment): TheMCFisk asks, "if your going to beat the smoke 
 
 **Do**
 1. Bake the simulation: "with our simulation, I can bake this. It's going to go pretty dang quickly." A higher-resolution simulation could have been used to begin with; the author instead adds detail after the fact, "which is a cool little trick."
-2. Hide the collider, then pick a frame to keep, around frame 84. Use the rest node to extract and freeze a frame: "use the new rest node, which you could think of as saying, I'm going to extract a frame and freeze it. If I set this to 10, it will look at frame 10." The author sets it to "frame 80ish."
+2. Hide the collider, then pick a frame to keep, around frame 84. Use the rest node to extract and freeze a frame: "use the new rest node, which you could think of as saying, I'm going to extract a frame and freeze it. If I set this to 10, it will look at frame 10." The author sets it to "frame 80ish." Frame verification 2026-12-07: the on-screen Rest node reads Frame 85.000.
 3. Check the density grid in the spreadsheet editor: the volume grid "has a size of half a gigabyte. It's simulating really, really densely."
 
 **Check**
