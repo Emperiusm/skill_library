@@ -139,6 +139,27 @@ reusable asset instead of a one-off keyframe session.
 A tool with 48 clips of docs is a tool the author expects people to learn
 in the app. The docs are part of the product, not an afterthought.
 
+## AAA studio practice
+
+No named AAA studio was found using KeyBox itself (a paid indie tool launched in 2026, tested on Windows only), and none is claimed here. What production practice does establish is the shape KeyBox is imitating: reusable animation, retiming that preserves the work, and timing judged against a written three-stage discipline.
+
+- **SideFX, Houdini for motion graphics.** SideFX's motion-graphics practice is procedural systems instead of one-off shots: motion designers build effects on flat ground, refine simulations after the fact, and wrap them onto the final screen, and for commercials they build timing into the simulation itself so retiming does not leave pieces intersecting or losing contact. (https://www.sidefx.com/industries/motion-graphics/)
+  The direct parallel to this skill: KeyBox's Transform Keys and Ease Range are the small-scale version of that rule. A retime that deforms the ease is the Houdini equivalent of retiming in post; the shape-preservation regression below is what catches it.
+- **Tumblehead Animation Studio, Turbulence (SideFX collaboration, 80 Level).** Turbulence was made entirely in Houdini, with Houdini central to rigging and animation through the KineFX and APEX workflows, plus Solaris for scene setup and Karma XPU for rendering, in collaboration with SideFX and its R and D team. (https://80.lv/articles/experience-turbulent-flight-in-this-animated-short-film-made-in-collaboration-with-sidefx ; https://www.sidefx.com/tech-demos/turbulence/)
+  The lesson for this skill: a Houdini animation pipeline that stays inside Houdini, writing standard keys and reusable rigs, is a proven production shape. KeyBox's standard-keys output (Phase 2) is what lets a shot made with it sit in the same kind of pipeline without locking the scene to the tool.
+- **SideFX, KineFX and APEX animation tooling (Houdini 21/22 release notes).** Houdini's animation tooling lets artists save, manage, and apply animations and single-frame poses through an animation catalog for reuse across projects, combine clips in a motion mixer, retarget animation onto a character, and add secondary motion (lag, overshoot, jiggle, spring) as a tool over existing animation instead of hand-keying it. (https://www.sidefx.com/docs/houdini/news/22/kinefx.html)
+  The direct parallel to this skill: KeyBox Clips are the same idea at motion-design scale, a saved move reused on other nodes. The clip-reuse test below proves a Clip reproduces its move on a second node, the way a catalog entry must.
+- **Riot Games, League of Legends VFX Style Guide (timing discipline).** Riot's guide states that linear timing curves ruin gameplay immersion, and that high-performance VFX rely on a compressed, non-linear three-stage lifetime curve: anticipation (a rapid wind-up), impact (the peak, fully activating within the first quarter of the effect's lifespan), and dissipation (a smooth fade-out, secondary to the main). (https://www.vfxapprentice.com/blog/10-league-of-legends-vfx-design-tips)
+  The discipline this adds: an ease shape is not judged by its curve alone but by which stage of the three it serves. An ease auditioned live (Phase 1) should be named for its stage, anticipation, main, or dissipation, and a linear ease on a main beat is a defect under this rule, not a neutral choice.
+
+### Agent-executable upgrades
+
+1. **KeyBox manifest JSON.** Keep `keybox-manifest.json`: one entry per applied ease with ease name, affected parameters, frame range, key counts before and after, Clip name if saved, and the Houdini version and platform. A shot whose eases live only in the Animation Editor has no record to audit.
+2. **Shape-preservation regression.** Before any Transform Keys or Ease Range edit, sample the ease curve at a fixed set of normalized times and record the values; after the edit, resample at the same normalized times and record the maximum deviation. The Phase 3 rule (same curve, new timing) becomes a measured comparison; any deviation beyond rounding is a deformed ease, and the edit is reverted, not eyeballed.
+3. **Three-stage timing audit.** Label every chained move in Track View with its stage (anticipation, main, or dissipation) and its frame range in the manifest, and flag any linear segment on a main beat. The Riot timing rule above is the standard; an unlabelled chain has not been timed, only assembled.
+4. **Clip reuse test.** Apply each saved Clip to a second node and compare the sampled motion against the original; record pass or fail in the manifest. A Clip that only works on the node it was saved from is not a reusable asset.
+5. **Standard-key interchange gate.** After applying, verify in a copy of the scene that the keys are ordinary Houdini keys (selectable, editable, undoable, no KeyBox dependency required to open or render) and record the result. The Phase 2 promise is the gate; a scene that needs KeyBox installed to open fails it, whatever the product description says.
+
 ## The human method, distilled
 
 1. **Audition, don't calculate:** pick an ease shape and watch it play;

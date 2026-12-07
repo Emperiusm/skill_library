@@ -167,6 +167,28 @@ own leftover is the lesson: the test flame shipped in the video because
 nobody swept the scene. A pre-record checklist (every flame has a source)
 costs a minute and saves exactly this embarrassment.
 
+## AAA studio practice
+
+The live raymarch in this skill is a deliberate divergence from the AAA real-time norm, and the research makes the contrast, not a pedigree, the useful part: shipped games usually bake fire and play it back, while nklbdev marches the volume live so the camera can stand inside it.
+
+- **NVIDIA, Perlin Fire (white paper, Andrei Tatarinov, 2007).** NVIDIA's volumetric fire approach ray-marches through a volume filled with fire, using three-dimensional simplex flow noise or four-dimensional simplex noise to perturb a basic fire shape built from a profile texture (the only predefined texture; it controls shape, colour, and intensity), with jittering of each ray's initial position to avoid banding artefacts. (http://developer.download.nvidia.com/SDK/10.5/direct3d/Source/PerlinFire/doc/PerlinFire.pdf)
+  The direct parallel to this skill: nklbdev's sequential foreground-to-background accumulation and world-space voxel noise are the same two decisions, a stepped march plus a noise field, with the pixel-fire twist that the noise grid is anchored to world space so its texels match the walls. The jitter point is the upgrade to steal: a fixed step count with no jitter bands, and the step-count sweep below is what finds the count where it stops banding on the target hardware.
+- **Gearbox Software, incendiary burn FX (Gnomon Workshop, Ashley Lyons).** Lyons's production workshop builds the burn as parameterized master materials in Unreal, then moves to Houdini's Pyro workflow (source creation, solver refinement, rendering) and exports the simulation as flipbook textures for a Niagara particle system, with Substance Designer textures for the ember system: the simulation is baked, the runtime plays the bake. (https://sm.thegnomonworkshop.com/workshops/creating-incendiary-burn-fx-for-game-characters)
+  The discipline this adds: bake-versus-live is a budget decision with a fallback. If the raymarched volume ever exceeds its frame budget, the documented fallback is a Houdini-style flipbook of the same fire, not a quiet downgrade to a billboard; the manifest below records which one is shipping and why.
+- **Naughty Dog, Uncharted 4 real-time VFX (SIGGRAPH 2015).** Naughty Dog's talk presents its efforts to advance real-time VFX, including explosions, smoke, and fire, on PlayStation 4 and Xbox One hardware, against the hardware limitations that had always held the discipline back, while keeping a strict cinematographic and artistic style. (https://history.siggraph.org/exhibitor-talk/chasing-film-in-5ms-a-look-at-the-real-time-vfx-of-uncharted-4-a-thiefs-end/)
+  The lesson for this skill: real-time fire in shipped games is bought with a frame budget, and the budget is the check. A fire volume with no recorded frame time is an unbudgeted effect, however good it looks in a clip.
+- **Corroboration, Houdini-to-UE4 flipbook practice (Winni Li, 80 Level, 2018).** Li's breakdown renders a Houdini fire, combines the frames into a flipbook with Houdini's mosaic node (usually 6 by 6 or 8 by 8), and plays it on a translucent UE4 particle material using the red channel as emissive colour. (https://80.lv/articles/006sdf-vfx-production-in-houdini-ue4)
+  This is a graduate breakdown, not a studio claim, and it is cited only to corroborate the Gearbox bake-and-play-back shape: simulate once, mosaic the frames, play the sheet.
+
+### Agent-executable upgrades
+
+1. **Fire-volume manifest JSON.** Keep `fire-volume-manifest.json`: volume shape (cylinder or sphere), step count, noise grid size and world-space anchor, back-face and depth-test settings, depth-carve on or off, GPU, and measured frame time. A volume with no manifest entry has no budget to regress against.
+2. **Step-count and banding sweep.** Render the same frame at several step counts, with jitter on and off, and record the lowest step count at which banding disappears at the target resolution. The NVIDIA jitter point becomes a measured sweep instead of a remembered tip, and the chosen count goes in the manifest with its frame time.
+3. **Occlusion acceptance renders.** Capture three named renders for every volume change: camera inside the fire, a barrel inside the fire, and a wall between the camera and the fire. Record pass or fail for each (renders from inside, centre carved around the barrel, wall occludes). This is the Phase 4 check as a regression suite.
+4. **Texel-density ratio record.** Measure the wall texel size and the fire pseudo-texel size in the same view and record the ratio in the manifest. The Phase 4 rule (noise density matches wall texels) becomes a number; a ratio that drifts after a noise change is a visible resolution mismatch, not a matter of taste.
+5. **State-machine regression log.** Script the Phase 3 sequence (wrench hit, shot, wait) and log every state transition with its timestamp, including the gas-runs-out branch that prevents the burst. Each state must be reachable in the log; a cylinder that jumps from hit to explosion fails the log, not just the eye.
+6. **Bake fallback decision record.** If the volume's frame time exceeds the project's VFX budget on the target hardware, record the decision (keep live, reduce steps, or fall back to a baked flipbook) in the manifest with the measured times. The Gearbox flipbook route is the named fallback; silently dropping the volume is not an option.
+
 ## The human method, distilled
 
 1. **Render the volume from the inside out:** back faces, depth testing

@@ -139,6 +139,25 @@ The compositor finish is what makes the render presentable: the chart is a
 scene, and the Alpha Over chain is how the render layers become the final
 image.
 
+## AAA studio practice
+
+No named AAA studio was found publishing a Geometry Nodes bar-chart workflow, and none is claimed here. What the research does establish is the production discipline this chart is an instance of: data-driven procedural authoring, where a dataset drives geometry through rules, hand work is preserved across regenerations, and the whole world is rebuilt on a schedule.
+
+- **Insomniac Games, Marvel's Spider-Man (SIGGRAPH 2019, David Santiago).** Procedural systems authored at least the first pass of the open world, placing crimes and vignettes by rule; to survive iterations on the city layout, the team added three improvements: preserve hand-authored work if it continues to meet specifications, place encounter components with higher fidelity, and give artists and designers guidance for placements needing more attention. (https://history.siggraph.org/wp-content/uploads/2022/09/2019-Talks-Santiago_Procedural-System-Assisted-Authoring.pdf)
+  The direct parallel to this skill: the population table is the chart's placement rule, and any hand-adjusted bar, label, or flag is hand-authored work. A regeneration that silently overwrites a hand fix breaks the Insomniac rule; the manifest below records overrides so regeneration preserves them.
+- **Ubisoft Montreal, Far Cry 5 (GDC, Etienne Carrier; SideFX case study).** Far Cry 5 built its Hope County world with Houdini and Houdini Engine procedural tools whose biome recipes react to the physical features of the land (humidity, wind vectors, slope), chained so trees clear themselves from roads and power lines, with build machines fully refreshing the world daily on nightly builds; SideFX's case summary puts the scale at over 600,000 entities per square kilometre across about 70 maps, the whole world rebuilt every night. (https://blog.playstation.com/archive/2018/03/22/how-the-stunning-open-world-of-far-cry-5s-hope-county-montana-was-created ; https://www.sidefx.com/industries/games/)
+  The discipline this adds: data-to-geometry rules are chained and rebuilt, not hand-placed once. For this chart, the value-to-height rule, the label rule, and the colour rule are one chain; changing the dataset re-runs the chain, and the regeneration gate below proves the re-run reproduces the old chart before it produces the new one.
+- **Blender Studio, Sprite Fright (Blender Developers Blog).** Geometry Nodes development was driven by production use cases validated on the Blender Studio short film Sprite Fright, starting with set dressing (pebble, flower, and tree scattering) and procedural modelling, with node groups designed to be shared across objects and Blender files. (https://code.blender.org/2020/11/nodes-modifier-part-i-sprites/)
+  The lesson for this skill: a node group is a reusable production asset, not a one-off tree. The extrusion network in Phase 2 (Extrude Mesh plus Transform Geometry) should be saved as a named, shared node group with its two driving values (Offset 0.200, the Transform Geometry translation) exposed as inputs, so the next chart reuses it instead of rebuilding it from a screenshot.
+
+### Agent-executable upgrades
+
+1. **Data-viz manifest JSON.** Keep `data-viz-manifest.json`: dataset source and page, download date and file hash, row count and ranked values, the value-to-height formula, the Extrude Mesh Offset and Transform Geometry values, flag sources, and render settings (resolution, frame range, device). A chart with no manifest entry cannot be regenerated from its data.
+2. **Regeneration determinism gate.** Re-run the node setup from the same dataset file and compare bar heights against the previous run's recorded heights; record the maximum ratio error. Same data in must give the same chart out, and the gate names any bar that moved.
+3. **Data-ratio audit.** With a Blender Python script, dump each bar's height and compare the ratios between bars to the ratios between the dataset values; record the largest deviation in the manifest. Height is the encoding, so a height that does not track the data is a wrong chart, however good it looks.
+4. **Label and flag completeness audit.** Script the count: one country-name text object and one flag plane per data row, and fail the run if any bar is missing either. This is the Phase 3 check (name above, flag below) made exhaustive instead of spot-checked on India and China.
+5. **Hand-edit preservation record.** Record any manual adjustment to a bar, label, or flag as an override in the manifest with its reason; a regeneration must list the overrides it preserved and flag any it overwrote. The Insomniac rule above is the standard: hand work that still meets the spec survives regeneration.
+
 ## The human method, distilled
 
 1. **Real data in, ranked bars out:** the World Population Review table is
