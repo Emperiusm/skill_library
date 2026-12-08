@@ -93,6 +93,24 @@ Commenter pupford: the second and third links in the post (the demo links) retur
 - The 288 checks enforce acceptance criteria, but no written AI-vendor acceptance spec was published with the post.
 - Hardware fallback figures (NVFP4, GGUF Q4/Q6, FP8 Wan 2.2) are the author's stated configuration, not measured in this run.
 
+## AAA studio practice
+
+No named AAA studio runs GameAssetStudio itself (a solo-authored MIT tool launched in 2026), and none is claimed here. What AAA production does establish is the shape this studio is imitating: a deterministic asset build system that rebuilds the whole world overnight, a hero asset approved before the batch, and validation that happens in the build, not at import.
+
+- **Ubisoft Montreal, Far Cry 5: procedural rebuild, overnight.** Far Cry 5's Houdini ecosystem rebuilt the whole game world overnight with seamless, repeatable results: designers sketched roads, rivers, fences, and power lines as splines, procedural tools repopulated vegetation whenever terrain changed, and chained tools cleared trees from roads and power lines, with biome recipes reacting to the land so the world stayed coherent after every rebuild. (https://blog.playstation.com/archive/2018/03/22/how-the-stunning-open-world-of-far-cry-5s-hope-county-montana-was-created)
+  The direct parallel to this skill: GameAssetStudio's one-prompt-to-pack run is a rebuild, not a one-off generation. A pack rebuilt from the same prompt and seed must come back identical (same directions, same locked scale, same frame counts), or the studio has no rebuild discipline. The determinism gate below is that check.
+- **Ubisoft Montreal, Far Cry 5: the asset build system.** The Far Cry 5 asset build system carries assets from edition to optimized runtime asset, built to handle a huge increase in asset volume from procedural generation, more biomes, and more characters, with the pipeline itself treated as a productivity system rather than a manual handoff. (https://www.gamedeveloper.com/production/gdc-speaker-q-a-building-the-data-pipeline-for-ubisoft-s-i-far-cry-5-i-)
+  The lesson for this skill: the 288 automated checks are the build system, not a garnish. A check that runs after the engine import is too late; GameAssetStudio's checks run at export, which is the same placement, moved upstream into the studio. The export manifest below records what the build system decided, per pack, so a failed pack can be rebuilt rather than hand-fixed in the engine.
+- **Hero-asset approval (inference, labeled).** The established AAA shape, visible across the Far Cry 5 pipeline and the hero-first discipline used in prior refinements in this library, is: approve one hero asset at final quality before producing the family. No source in this run states GameAssetStudio enforces a hero gate, and none is invented here. The gate below applies that shape to this studio: one approved character (turnaround, walk cycle, cutout) before the remaining asset classes are generated from the same prompt.
+
+### Agent-executable upgrades
+
+1. **Pack manifest JSON.** Keep `pack-manifest.json` per export: character prompt, hardware tier and fallback used (NVFP4 / GGUF Q4/Q6 / FP8), directions generated (4 or 8), frame counts per direction, export targets (Godot `.tres`, Unity, LDtk, Tiled, Aseprite), the 288-check result, and the SHA-256 of every exported file. A pack whose files are not in the manifest has not been exported, only generated.
+2. **Determinism rebuild gate.** Rebuild the same character from the same prompt and seed, and compare the second pack's frame counts, directions, and file hashes against the manifest. Any difference is recorded as non-determinism, not eyeballed away; a studio that cannot rebuild its own pack cannot be trusted with a second character.
+3. **Hero-approval gate.** Before generating the remaining asset classes (autotiles, UI kits, pose kits, modular rigs), record the approved hero character: turnaround views present, walk cycle non-wobble at locked scale, sparks/weapons surviving the cutout, and the approver's verdict. Unapproved heroes do not spawn families.
+4. **Cutout spark regression.** For every character, record one crop containing a spark or weapon detail before and after cutout cleanup, and verify the detail survives in the exported PNG. The author's own failure criterion (sparks lost in cutout) is the gate; a clean edge that eats a spark fails the pack.
+5. **Import-parity check.** After export, verify in a headless pass that the Godot `.tres` SpriteFrames references match the exported PNGs file-for-file (names and SHA-256 from the manifest, plus the `.png.import` sidecars present), and that the Unity pack lists the same frames. The SHA-256 live-sync in Phase 4 is the runtime version of this check; the manifest version is what proves the export before the engine opens it.
+
 ## The human method, distilled
 
 1. **One prompt in, one validated pack out.** The studio owns the middle.
