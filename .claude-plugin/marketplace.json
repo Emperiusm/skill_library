@@ -120,6 +120,7 @@
         "./skills/automation/retrocrunch-ps1-godot-conversion",
         "./skills/automation/steam-publish",
         "./skills/automation/url-to-skill",
+        "./skills/automation/vibe-coded-comfyui-nodes-and-frontend",
         "./skills/capture/adaptive-frame-extractor",
         "./skills/capture/ai-3d-gaussian-splats",
         "./skills/capture/ai-3d-image-to-3d-reconstruction",
@@ -144,6 +145,7 @@
         "./skills/characters/comfyui-yedp-face3d-face-reconstruction",
         "./skills/characters/facial-animation-blendshape-mocap",
         "./skills/characters/flesh-dynamics-godot-soft-body-paint",
+        "./skills/characters/gaussian-splat-proxy-mesh-rigging",
         "./skills/characters/godot-runtime-procedural-creatures",
         "./skills/characters/godot-stylized-character-shader",
         "./skills/characters/jibjab-blender-rigs",
@@ -245,6 +247,7 @@
         "./skills/engine-runtime/unity-urp-2d-water-line-shader",
         "./skills/engine-runtime/voxel-hierarchy-aggregate-forest-rendering",
         "./skills/engine-runtime/vulkan-particle-neighbour-search-benchmark",
+        "./skills/engine-runtime/wallrus-live-wallpaper-threejs",
         "./skills/engine-runtime/webgpu-black-hole-raytracer",
         "./skills/engine-runtime/xogot-modeler-godot-mesh-editing",
         "./skills/materials-shaders/ai-3d-pbr-materials-textures",
@@ -268,6 +271,7 @@
         "./skills/materials-shaders/procedural-building-shader",
         "./skills/materials-shaders/realistic-rust-materials",
         "./skills/materials-shaders/rind-godot-pbr-texture-painter",
+        "./skills/materials-shaders/screen-space-parallax-compositor-aov",
         "./skills/materials-shaders/spa-materials-baker-lumen-texture-bake",
         "./skills/materials-shaders/substance-painter-3dspace-blur-filter",
         "./skills/materials-shaders/surface3d-normal-map-sculpting",
@@ -337,6 +341,7 @@
         "./skills/procgen-worlds/unity-terragen-unified-planet-renderer",
         "./skills/procgen-worlds/unity-urp-procedural-planet-near-surface",
         "./skills/procgen-worlds/unreal-pcg-village-generation",
+        "./skills/procgen-worlds/vines-generator-geometry-nodes",
         "./skills/procgen-worlds/voronoi-border-warp-province-maps",
         "./skills/procgen-worlds/walkability-density-remap",
         "./skills/simulation-vfx/armor-simulation-mode",
@@ -368,6 +373,7 @@
         "./skills/simulation-vfx/smoke-flipbook-particles",
         "./skills/simulation-vfx/stable-fluids-blast-smoke",
         "./skills/simulation-vfx/surface-turbulence-wave-detail",
+        "./skills/simulation-vfx/threejs-rapier-procedural-stacking-game",
         "./skills/simulation-vfx/tideglass-fluid-sim",
         "./skills/simulation-vfx/ue-wind-shader-grass",
         "./skills/simulation-vfx/weta-bubbles-solver",
@@ -493,7 +499,8 @@
         "./skills/automation/predict-verify-checker-pipeline",
         "./skills/automation/retrocrunch-ps1-godot-conversion",
         "./skills/automation/steam-publish",
-        "./skills/automation/url-to-skill"
+        "./skills/automation/url-to-skill",
+        "./skills/automation/vibe-coded-comfyui-nodes-and-frontend"
       ]
     },
     {
@@ -534,6 +541,7 @@
         "./skills/characters/comfyui-yedp-face3d-face-reconstruction",
         "./skills/characters/facial-animation-blendshape-mocap",
         "./skills/characters/flesh-dynamics-godot-soft-body-paint",
+        "./skills/characters/gaussian-splat-proxy-mesh-rigging",
         "./skills/characters/godot-runtime-procedural-creatures",
         "./skills/characters/godot-stylized-character-shader",
         "./skills/characters/jibjab-blender-rigs",
@@ -643,6 +651,7 @@
         "./skills/engine-runtime/unity-urp-2d-water-line-shader",
         "./skills/engine-runtime/voxel-hierarchy-aggregate-forest-rendering",
         "./skills/engine-runtime/vulkan-particle-neighbour-search-benchmark",
+        "./skills/engine-runtime/wallrus-live-wallpaper-threejs",
         "./skills/engine-runtime/webgpu-black-hole-raytracer",
         "./skills/engine-runtime/xogot-modeler-godot-mesh-editing"
       ]
@@ -674,6 +683,7 @@
         "./skills/materials-shaders/procedural-building-shader",
         "./skills/materials-shaders/realistic-rust-materials",
         "./skills/materials-shaders/rind-godot-pbr-texture-painter",
+        "./skills/materials-shaders/screen-space-parallax-compositor-aov",
         "./skills/materials-shaders/spa-materials-baker-lumen-texture-bake",
         "./skills/materials-shaders/substance-painter-3dspace-blur-filter",
         "./skills/materials-shaders/surface3d-normal-map-sculpting",
@@ -759,6 +769,7 @@
         "./skills/procgen-worlds/unity-terragen-unified-planet-renderer",
         "./skills/procgen-worlds/unity-urp-procedural-planet-near-surface",
         "./skills/procgen-worlds/unreal-pcg-village-generation",
+        "./skills/procgen-worlds/vines-generator-geometry-nodes",
         "./skills/procgen-worlds/voronoi-border-warp-province-maps",
         "./skills/procgen-worlds/walkability-density-remap"
       ]
@@ -798,6 +809,7 @@
         "./skills/simulation-vfx/smoke-flipbook-particles",
         "./skills/simulation-vfx/stable-fluids-blast-smoke",
         "./skills/simulation-vfx/surface-turbulence-wave-detail",
+        "./skills/simulation-vfx/threejs-rapier-procedural-stacking-game",
         "./skills/simulation-vfx/tideglass-fluid-sim",
         "./skills/simulation-vfx/ue-wind-shader-grass",
         "./skills/simulation-vfx/weta-bubbles-solver",

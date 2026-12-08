@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>skill_library: game tooling skills for AI agents</title>
-<meta name="description" content="358 executable game-tooling skills learned from real workflow videos, updated daily. Installs into Claude Code, Codex, Cursor, and any Agent Skills reader.">
+<meta name="description" content="364 executable game-tooling skills learned from real workflow videos, updated daily. Installs into Claude Code, Codex, Cursor, and any Agent Skills reader.">
 <style>
   :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --dim:#8b949e; --accent:#58a6ff; }
   * { box-sizing: border-box; }
@@ -31,14 +31,14 @@
 <body>
 <main>
   <h1>skill_library</h1>
-  <p class="sub">358 executable game-tooling skills, learned from real workflow videos by a daily scout, plus imported engine skills. Every skill is a plain SKILL.md an agent can execute end to end.</p>
+  <p class="sub">364 executable game-tooling skills, learned from real workflow videos by a daily scout, plus imported engine skills. Every skill is a plain SKILL.md an agent can execute end to end.</p>
   <div class="install">
     <code>npx skills add Emperiusm/skill_library
 claude plugin marketplace add Emperiusm/skill_library
 claude plugin install skill-library@skill-library</code>
   </div>
-  <input id="search" type="search" placeholder="Search 358 skills (try: godot, keying, crowd, publish)" aria-label="Search skills">
-<section><h2>Engine and runtime <span class="count">83</span></h2>
+  <input id="search" type="search" placeholder="Search 364 skills (try: godot, keying, crowd, publish)" aria-label="Search skills">
+<section><h2>Engine and runtime <span class="count">84</span></h2>
 <div class="grid">
 <article class="card" data-search="ai-3d-engine-export hand an ai asset to unity, unreal, or blender without losing scale, materials, or pivots: shared export gates plus per-target settings tables and a fresh-scene re-import proof. trigger when exporting an ai asset into an...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/ai-3d-engine-export/SKILL.md">ai-3d-engine-export</a></h3>
@@ -364,6 +364,10 @@ claude plugin install skill-library@skill-library</code>
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/vulkan-particle-neighbour-search-benchmark/SKILL.md">vulkan-particle-neighbour-search-benchmark</a></h3>
   <p>Benchmark a Vulkan 2D particle simulation against its CPU twin: implement Atencio et al. 2025 circumference-sampled neighbour search on a uniform grid, port it to two GLSL compute shaders with atomicAdd and a dedup...</p>
 </article>
+<article class="card" data-search="wallrus-live-wallpaper-threejs run any three.js scene as a live desktop wallpaper with wallrus, a small rust engine: scenes are es modules exporting setup(ctx), the forest demo uses a cached shadow map, hdr+msaa, half-res raymarched perlin-worley...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/wallrus-live-wallpaper-threejs/SKILL.md">wallrus-live-wallpaper-threejs</a></h3>
+  <p>Run any Three.js scene as a live desktop wallpaper with Wallrus, a small Rust engine: scenes are ES modules exporting setup(ctx), the forest demo uses a cached shadow map, HDR+MSAA, half-res raymarched Perlin-Worley...</p>
+</article>
 <article class="card" data-search="webgpu-black-hole-raytracer build an interactive, physically-grounded kerr black-hole renderer in the browser with webgpu: backwards ray integration through kerr spacetime per pixel, blackbody disk color with doppler shift and gravitational...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/engine-runtime/webgpu-black-hole-raytracer/SKILL.md">webgpu-black-hole-raytracer</a></h3>
   <p>Build an interactive, physically-grounded Kerr black-hole renderer in the browser with WebGPU: backwards ray integration through Kerr spacetime per pixel, blackbody disk color with Doppler shift and gravitational...</p>
@@ -373,7 +377,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Build and edit 3D meshes directly inside the Godot editor with Xogot Modeler (first public beta, Godot Asset Store): block out levels with basic shapes, edit vertices, edges, and faces, extrude and bevel, draw curved...</p>
 </article>
 </div></section>
-<section><h2>Procedural generation and worlds <span class="count">63</span></h2>
+<section><h2>Procedural generation and worlds <span class="count">64</span></h2>
 <div class="grid">
 <article class="card" data-search="agentic-terrain-pipeline build game terrain inside unreal as an editable node graph with an ai agent driving it: erosion chains, sub-0.1s preview, auto-mask material layers, real-survey import matched to the centimeter, 4k to 16k builds, and...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/agentic-terrain-pipeline/SKILL.md">agentic-terrain-pipeline</a></h3>
@@ -618,6 +622,10 @@ claude plugin install skill-library@skill-library</code>
 <article class="card" data-search="unreal-pcg-village-generation generate a village with unreal&#x27;s pcg framework: break the environment into elements, derive placement rules, spawn points, drive static mesh spawners through transform points, and break uniformity with random choice...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/unreal-pcg-village-generation/SKILL.md">unreal-pcg-village-generation</a></h3>
   <p>Generate a village with Unreal&#x27;s PCG framework: break the environment into elements, derive placement rules, spawn points, drive Static Mesh Spawners through Transform Points, and break uniformity with Random Choice...</p>
+</article>
+<article class="card" data-search="vines-generator-geometry-nodes build a curve-driven vines generator in blender geometry nodes: low-poly alpha-cut leaf cards (scale 0.4 applied), an editable bezier curve path with extrudable ends, and modifier controls for offset (0.02, absolute)...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/vines-generator-geometry-nodes/SKILL.md">vines-generator-geometry-nodes</a></h3>
+  <p>Build a curve-driven Vines Generator in Blender Geometry Nodes: low-poly alpha-cut leaf cards (scale 0.4 applied), an editable Bezier curve path with extrudable ends, and modifier controls for offset (0.02, absolute)...</p>
 </article>
 <article class="card" data-search="voronoi-border-warp-province-maps bend voronoi province borders with 3 octaves of value noise: warp the classified point instead of moving the edges, with exact constants (lambda 26/10/4.5, a 3.6/1.4/0.5, max offset 5.5 texels). trigger when voronoi...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/procgen-worlds/voronoi-border-warp-province-maps/SKILL.md">voronoi-border-warp-province-maps</a></h3>
@@ -879,7 +887,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Clone a voice locally with ZONOS3-Mini (Zyphra, ~800M params, 43 languages, Apache 2.0) in ComfyUI or Promptus: 8-round blind comparison vs ElevenLabs v4, voice-profile vs raw-clip cloning, 25-slider voice design...</p>
 </article>
 </div></section>
-<section><h2>Automation and pipelines <span class="count">44</span></h2>
+<section><h2>Automation and pipelines <span class="count">45</span></h2>
 <div class="grid">
 <article class="card" data-search="agentic-blender-asset-pipeline drive blender as an agent subroutine to build game-ready 3d assets: screenshot-measure-execute-assess loop via blender mcp, per-asset assessment.md files, non-destructive fit studies, human-in-the-loop mechanical...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/agentic-blender-asset-pipeline/SKILL.md">agentic-blender-asset-pipeline</a></h3>
@@ -1057,8 +1065,12 @@ claude plugin install skill-library@skill-library</code>
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/url-to-skill/SKILL.md">url-to-skill</a></h3>
   <p>Turn one Reddit post or YouTube video into a publishable skill for this library: summarize the source, extract the workflow at full depth, refine it with cited AAA studio practice and agent-automation upgrades, validate...</p>
 </article>
+<article class="card" data-search="vibe-coded-comfyui-nodes-and-frontend vibe-code comfyui simplifications with an llm: build the exact workflow in comfyui first, export its api form, then have chatgpt/claude/grok wrap it as a standalone frontend app (moss studio ui, prompt recall) or as...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/automation/vibe-coded-comfyui-nodes-and-frontend/SKILL.md">vibe-coded-comfyui-nodes-and-frontend</a></h3>
+  <p>Vibe-code ComfyUI simplifications with an LLM: build the exact workflow in ComfyUI first, export its API form, then have ChatGPT/Claude/Grok wrap it as a standalone frontend app (Moss Studio UI, prompt recall) or as...</p>
+</article>
 </div></section>
-<section><h2>Simulation and VFX <span class="count">33</span></h2>
+<section><h2>Simulation and VFX <span class="count">34</span></h2>
 <div class="grid">
 <article class="card" data-search="armor-simulation-mode simulate armor impacts with sph fracture and contact modeling. trigger when adding destruction sims to games.">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/simulation-vfx/armor-simulation-mode/SKILL.md">armor-simulation-mode</a></h3>
@@ -1176,6 +1188,10 @@ claude plugin install skill-library@skill-library</code>
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/simulation-vfx/surface-turbulence-wave-detail/SKILL.md">surface-turbulence-wave-detail</a></h3>
   <p>Add fine surface waves to a cached particle-based liquid simulation without rerunning it: build a fine surface point set, track it with an advection plus repair loop (insert/delete, bend constraint, normal and...</p>
 </article>
+<article class="card" data-search="threejs-rapier-procedural-stacking-game build a physics stacking game in three.js + rapier with zero external models: procedural geometry with 2d canvas textures, hand-built compound-primitive colliders (12-wall hollow mug collider), rapier sleep for settled...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/simulation-vfx/threejs-rapier-procedural-stacking-game/SKILL.md">threejs-rapier-procedural-stacking-game</a></h3>
+  <p>Build a physics stacking game in Three.js + Rapier with zero external models: procedural geometry with 2D canvas textures, hand-built compound-primitive colliders (12-wall hollow mug collider), Rapier sleep for settled...</p>
+</article>
 <article class="card" data-search="tideglass-fluid-sim build a target-driven real-time gpu fluid sim. trigger when fluid must hit art-directed targets in real time.">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/simulation-vfx/tideglass-fluid-sim/SKILL.md">tideglass-fluid-sim</a></h3>
   <p>Build a target-driven real-time GPU fluid sim. Trigger when fluid must hit art-directed targets in real time.</p>
@@ -1193,7 +1209,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Build physically based lens flare in Houdini Copernicus with Zenith: ray-trace a real lens prescription (built-in 28/50/135/300mm lenses or your own .zmx Zemax file) instead of painting sprites, drive flare from...</p>
 </article>
 </div></section>
-<section><h2>Characters and rigging <span class="count">30</span></h2>
+<section><h2>Characters and rigging <span class="count">31</span></h2>
 <div class="grid">
 <article class="card" data-search="ai-3d-character-pipeline take an ai character from clean a-pose reference through modular parts, rigging, skins, and animation prep to an engine proof, with a movement test that decides retopology versus regeneration. trigger when making ai...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/ai-3d-character-pipeline/SKILL.md">ai-3d-character-pipeline</a></h3>
@@ -1234,6 +1250,10 @@ claude plugin install skill-library@skill-library</code>
 <article class="card" data-search="flesh-dynamics-godot-soft-body-paint add runtime soft-body flesh physics to an animated godot character with flesh dynamics: paint which parts of the mesh are soft, let them jiggle, squash against colliders, and push rigid bodies back, ship one godot-cpp...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/flesh-dynamics-godot-soft-body-paint/SKILL.md">flesh-dynamics-godot-soft-body-paint</a></h3>
   <p>Add runtime soft-body flesh physics to an animated Godot character with Flesh Dynamics: paint which parts of the mesh are soft, let them jiggle, squash against colliders, and push rigid bodies back, ship one godot-cpp...</p>
+</article>
+<article class="card" data-search="gaussian-splat-proxy-mesh-rigging rig a gaussian splat in blender by building a low-resolution proxy mesh from the splat (points to volume to mesh in geometry nodes), rigging the proxy with an existing rig, and parenting the splat to it; walking and...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/gaussian-splat-proxy-mesh-rigging/SKILL.md">gaussian-splat-proxy-mesh-rigging</a></h3>
+  <p>Rig a Gaussian splat in Blender by building a low-resolution proxy mesh from the splat (points to volume to mesh in Geometry Nodes), rigging the proxy with an existing rig, and parenting the splat to it; walking and...</p>
 </article>
 <article class="card" data-search="godot-runtime-procedural-creatures generate creatures at runtime in godot 4 with gdscript: build the skeleton and a single skin mesh from the creature design, animate with ik foot planting and body lean, drive behaviour with a daily schedule. no pre-made...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/characters/godot-runtime-procedural-creatures/SKILL.md">godot-runtime-procedural-creatures</a></h3>
@@ -1316,7 +1336,7 @@ claude plugin install skill-library@skill-library</code>
   <p>Sculpt a character with zero booleans: one Dynamesh for the whole body, extract pieces out of it, harden edges with remesh/extrude/subdivide, alphas for micro-detail, Decimation Master from 250M to 10M polys, Marmoset...</p>
 </article>
 </div></section>
-<section><h2>Materials and shaders <span class="count">27</span></h2>
+<section><h2>Materials and shaders <span class="count">28</span></h2>
 <div class="grid">
 <article class="card" data-search="ai-3d-pbr-materials-textures author and verify pbr materials for ai assets: channel meanings and color spaces, material-first texture prompting, normal map generation versus checking, the two-light and moving-light tests, and the 2k-master rule...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/ai-3d-pbr-materials-textures/SKILL.md">ai-3d-pbr-materials-textures</a></h3>
@@ -1401,6 +1421,10 @@ claude plugin install skill-library@skill-library</code>
 <article class="card" data-search="rind-godot-pbr-texture-painter paint pbr textures directly in the godot editor with rind: non-destructive layer stacks, channel-ticked brushes (color, roughness, metallic), masks, material presets, and the exact shortcuts for brush, eraser, blur...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/rind-godot-pbr-texture-painter/SKILL.md">rind-godot-pbr-texture-painter</a></h3>
   <p>Paint PBR textures directly in the Godot editor with Rind: non-destructive layer stacks, channel-ticked brushes (color, roughness, metallic), masks, material presets, and the exact shortcuts for brush, eraser, blur...</p>
+</article>
+<article class="card" data-search="screen-space-parallax-compositor-aov fake material displacement in blender&#x27;s compositor: pass a displacement map and view vectors out of the shader as aov passes, then nested-raymarch in the compositor to offset pixels on a flat plane, with optimized self...">
+  <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/screen-space-parallax-compositor-aov/SKILL.md">screen-space-parallax-compositor-aov</a></h3>
+  <p>Fake material displacement in Blender&#x27;s compositor: pass a displacement map and view vectors out of the shader as AOV passes, then nested-raymarch in the compositor to offset pixels on a flat plane, with optimized self...</p>
 </article>
 <article class="card" data-search="spa-materials-baker-lumen-texture-bake bake active lumen lighting and reflections into textures in unreal engine with spa materials baker v3.1: capture the rendered scene appearance (lumen, reflections, sky, post-process, lightmass bakes, decals, mesh...">
   <h3><a href="https://github.com/Emperiusm/skill_library/blob/main/skills/materials-shaders/spa-materials-baker-lumen-texture-bake/SKILL.md">spa-materials-baker-lumen-texture-bake</a></h3>
@@ -1497,7 +1521,7 @@ claude plugin install skill-library@skill-library</code>
   <p>NO-TOOLING: beginner modeling Q&amp;A with no extractable workflow. Kept as a negative example of what the scout skips. No trigger.</p>
 </article>
 </div></section>
-  <footer>Generated 2026-12-07 from the <a href="https://github.com/Emperiusm/skill_library">skill_library repository</a>. New skills land with every daily scout run. Imported skills are credited in THIRD-PARTY-NOTICES.md in the repo.</footer>
+  <footer>Generated 2026-12-08 from the <a href="https://github.com/Emperiusm/skill_library">skill_library repository</a>. New skills land with every daily scout run. Imported skills are credited in THIRD-PARTY-NOTICES.md in the repo.</footer>
 </main>
 <script>
   const box = document.getElementById('search');
