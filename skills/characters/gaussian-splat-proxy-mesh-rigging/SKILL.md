@@ -43,6 +43,27 @@ A splat has no surface to skin. The proxy gives the rig something to deform, and
 **Why**
 Parenting transfers motion, not correctness. A leg that follows the body instead of planting to the ground reads as floating. "Procedurally" in the post title means the proxy is generated, not that the rig is generated: no auto-rigging is claimed.
 
+## AAA studio practice
+
+The proxy-deformation idea in this skill is independently the production method for rigging splats. Bogdan Lazar's Houdini tutorial rigs and animates Gaussian splats with a proxy deformation workflow: import and segment the splats, build a KineFX skeleton, bind it to proxy geometry, drive it with APEX logic, and deform the splat by point deformation, finishing with Karma look development. The project files demonstrate the full setup. Source: https://80.lv/articles/free-tutorial-on-animating-rigging-gaussian-splats-in-houdini
+
+That tutorial is Houdini and KineFX/APEX, not Blender Geometry Nodes, so do not present it as the same steps. The transferable AAA practice is the split it enforces: segment first, bind a skeleton to a proxy, deform points from the proxy, and keep the splat itself unskinned. The Blender version in this skill does the same split with a volume-derived proxy and parenting instead of point deformation, which is weaker: parenting moves whole splats with the proxy, while point deformation can move individual points. Record which mechanism was actually used; do not call parenting point deformation.
+
+Production splat renderers treat a proxy mesh as a normal citizen, not a hack. Magnopus built a non-Niagara Unreal splat renderer because splats are all technically translucent and sorting them against other geometry was the hard problem; its observation is that rendering with scene proxies, static meshes and materials is the normal Unreal path, since those are the building blocks of almost every Unreal-rendered frame. Its renderer is reported at about 7 million splats at 60 fps, stated as the author's claim, not a measured result here. Source: https://www.magnopus.com/blog/how-i-ended-up-rendering-unlimited-gaussian-splats-in-unreal
+
+Virtual-production practice makes the proxy's second job explicit: splats have no collision geometry, so a proxy mesh must be added for physics, navigation and character interaction, and proxy geometry is one of the five decisions a virtual-production splat workflow must settle, alongside format, LOD, frame rate and colour pipeline. Source: https://www.xgrids.com/us/blogs/tech-insights/unreal-engine-gaussian-splatting-virtual-production
+
+**Agent automation**
+
+Keep a `splat-rig-manifest.json` beside the blend file, written by the agent, with: `proxy_method` (the exact Geometry Nodes chain used, including the voxel size or density actually set, recorded from the file, never a default invented here), `rig_name`, `parent_link` (splat object to proxy object), `deformation_mechanism` (parenting or point deformation, as built), `segment_list` (which splat regions were segmented, if any), and `leg_lag_status` (open or fixed, with evidence).
+
+Agent-executable gates:
+
+1. Proxy-record gate: read the Geometry Nodes modifier values from the file and write them into the manifest. A proxy with no recorded voxel size or density is unverifiable; do not fill it with a guessed value.
+2. Leg-plant gate: render a contact sheet of the walk, then for each leg record the frame the body starts moving and the frame the leg starts moving. If any leg starts more than 0 frames after the body, log the frame delta in the manifest and keep `leg_lag_status` open. The author's defect stays open until a sheet shows legs planting before the body moves.
+3. Segmentation gate: if the splat was not segmented, record that legs and body share one proxy region. A single-region proxy cannot fix leg lag by weighting, since there is nothing to weight separately; say so in the manifest instead of claiming an IK fix.
+4. Mechanism-label gate: the manifest must name parenting or point deformation exactly as built. If parenting was used, the skill's Check in Phase 2 still applies, and no claim about per-point deformation may be added.
+
 ## The human method, distilled
 
 1. **Points are not riggable; a proxy is.** Convert, rig the proxy, parent the splat.

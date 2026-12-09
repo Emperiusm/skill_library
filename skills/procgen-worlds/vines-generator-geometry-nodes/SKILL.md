@@ -61,6 +61,26 @@ A generator product is its controls. The node graph is the implementation; the o
 
 The Geometry Nodes graph itself is not recoverable from the evidence reviewed: node names are not spoken in the captions (a node-name search across all 1,634 caption segments returned only the Bézier-curve setup), and the 12 storyboard frames are 320 px wide, so node labels are illegible (one frame shows a "Vines Thickness" group box, unreadable beyond the title). No node names are claimed in this skill. A media download with full-resolution frames would add the node graph; none was attempted, because captions were obtainable and the download allowance is reserved for caption-less audits.
 
+## AAA studio practice
+
+SpeedTree is the AAA precedent for curve-and-number vegetation generation. Its co-founder describes the method as procedural: curves and numbers go into an algorithm that generates the tree, changing them changes the tree, and one button randomizes a similar-but-different variation to populate a unique forest quickly. The common misconception the same account corrects is that SpeedTree generates trees on the fly in game; it is an offline procedural tool, and artists generate a wholly unique forest in development, touch it up and arrange it by hand, while the runtime handles loading, culling, level-of-detail, lighting and wind effects for entire forests. Source: https://www.pcgamer.com/from-the-elder-scrolls-to-the-us-secret-service-where-videogame-trees-come-from
+
+The vine-specific AAA-adjacent practice is SpeedTree 10's physics-based Vine Generator, which creates hanging, drooping and crawling vines that respond to gravity and environmental geometry, alongside a Rules scripting system in Lua for custom dashboards that combine properties into single controls and automate repetitive modeling. That is the production form of this skill's modifier controls: one exposed control should combine the properties an artist actually changes, and vines should react to the surface they grow on rather than float through it. The SpeedTree source is a vendor product page, labeled as such, not a shipped-title case study, and no claim is made that any named game used this vine generator. Source: https://www.motionmedia.com/speedtree-pro-annual/
+
+Far Cry 5 supplies the world-scale discipline this single-vine generator lacks. Ubisoft Montreal built an ecosystem of Houdini and Houdini Engine procedural tools that generated freshwater networks, cliffs and vegetation as interlinked features, with biome recipes reacting to terrain humidity, slope and sunlight, and vegetation patterns that could be rebuilt nightly. The spline pattern is the direct transfer: designers sketch layouts for roads, rivers, fences and power lines with splines, and the tools repopulate vegetation when terrain changes, clearing trees from roads and power lines. A vine generator that cannot re-run cleanly after its curve moves, or that leaves vines floating after the surface moves, fails that discipline. Source: https://blog.playstation.com/archive/2018/03/22/how-the-stunning-open-world-of-far-cry-5s-hope-county-montana-was-created
+
+**Agent automation**
+
+Keep a `vines-manifest.json` beside the generator, written by the agent, with: `leaf_scale` (0.4, the author's recorded value), `offset` (0.02 with absolute offset on, the author's recorded value), `noise_seed`, `leaf_seed`, `leaf_min_scale`, `leaf_max_scale`, `leaf_min_distance`, and `node_graph_status` (unrecovered, until a full-resolution graph is inspected; the node names in this skill stay unclaimed).
+
+Agent-executable gates:
+
+1. Value-record gate: read the modifier values from the file and write them into the manifest. The 0.02 offset and 0.4 leaf scale are the tutorial's values, recorded here as the author's, not as recommended defaults for other scenes.
+2. Seed-determinism gate: set the noise and leaf seeds, record a placement hash (for example a hash of leaf positions), change the seeds, restore them, and check the hash matches. A generator whose restored seeds do not reproduce the same vine is not deterministic, whatever its controls claim.
+3. Curve-edit gate: move a Bezier handle, extrude an end, and confirm the vine follows the edited curve without regenerating leaf placement from scratch. If editing the curve re-rolls leaf seeds, record that as a defect; the skill's Phase 2 promise is placement by handles, not regeneration.
+4. Card-acceptance gate: render the vine at near, middle and far distances and record whether the alpha edge stays crisp and the bend reads from the side at each distance. A card that reads as paper at any distance fails Phase 1's bend check at that distance.
+5. Graph-recovery gate: the manifest keeps `node_graph_status` as unrecovered until node names are read from a full-resolution frame or the product file. No node name may be added to the skill from storyboard frames.
+
 ## The human method, distilled
 
 1. **Cards, not geometry, for leaves.** Alpha edge, slight bend, low poly.

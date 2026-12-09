@@ -54,6 +54,26 @@ Parallax by pixel offset can only move what was rendered. Newly revealed pixels 
 **Why**
 A compositor effect that is fast on one material and slow on a full scene is a different tool. Until the breakdown and a benchmark exist, this is a demonstrated technique with a named limitation, not an adoptable stage.
 
+## AAA studio practice
+
+Pearl Abyss's BlackSpace Engine is the direct precedent for this skill's move: community research confirmed it uses Screen Space Displacement Mapping internally, which is why Crimson Desert's surface depth looks consistent and predictable and applied universally, holding up at every viewing angle, rather than like standard parallax occlusion mapping confined to hero surfaces. The recreation work that followed found traditional POM still had untapped potential around silhouettes, self-shadowing and UV rotation handling. Source: https://80.lv/articles/how-to-create-rich-surface-details-like-crimson-desert-using-pom-silhouettes
+
+The production reason to do displacement in screen space or in the shader, rather than with geometry, is cost predictability. POM sits between normal maps and geometry displacement: normal maps are cheap but flat, with no self-occlusion, self-shadowing or silhouettes, while geometry displacement gives all of that at a mesh-complexity cost that scales unpredictably. POM's cost is per-pixel and predictable: step count times pixel coverage, generating no triangles and not interacting with LOD systems. That is the same budget argument as this skill's compositor version, with one difference to keep explicit: the compositor version pays its cost once per frame in post, while shader POM pays per covered pixel, so the two are not interchangeable numbers. Source: https://80.lv/articles/how-to-create-rich-surface-details-like-crimson-desert-using-pom-silhouettes
+
+The foundational GDC presentation on practical parallax occlusion mapping presents a novel algorithm for complex surfaces with perspective-correct details and soft self-occlusion shadows under varying light, a continuous level-of-detail approach with smooth transitions, and a real case study of integrating it into a shipping game engine. Crytek's Crysis 3 work is the shipped-title corroboration: parallax occlusion mapping giving silhouettes and self-shadowing with absolutely no polygons, made to run on Xbox 360 hardware where it theoretically should not have run. Sources: https://gdcvault.com/play/1013438/Practical-Parallax-Occlusion-Mapping-for and https://mp1st.com/news/crysis-3-crytek-aiming-for-the-best-looking-game-thats-ever-been-made-dx11-graphics-running-on-consoles
+
+**Agent automation**
+
+Keep a `parallax-manifest.json` beside the blend file, written by the agent, with: `aov_list` (every AOV the shader exports, with height map and view vectors named separately), `raymarch_steps` (the step count actually configured, recorded from the compositor, never a default), `self_shadow_method` (the method as built, or the literal value `unrecorded` if the author never answered, as in the source), `occlusion_status` (open, with the clipping workaround recorded if cropping is used), and `benchmark_log` (measured frame times per material count, or `unmeasured`).
+
+Agent-executable gates:
+
+1. AOV-presence gate: list the render passes in the file and check the height map and view-vector AOVs both exist. A missing AOV fails before any compositor work.
+2. Step-sweep gate: render the same camera move at the configured step count and at half that count, and record both outputs. If the two are indistinguishable, the step count is waste; if the half-count output slips at hard angles, record the angle where it slips.
+3. Hard-angle gate: capture the surface at grazing angles and record whether the offset stays stable or slips. Stability at hard angles is the quality bar named in Phase 2; a capture that was never taken cannot pass it.
+4. Occlusion-record gate: record every shot where newly revealed pixels behind a shifted edge show missing content, and whether cropping was used to hide it. Cropping stays labeled a demo workaround in the manifest; it must never be recorded as a fix.
+5. Benchmark gate: measure and log frame time for one material and for a full scene. Until a measurement exists, the manifest keeps `unmeasured` and the skill's Phase 3 statement stands: "incredible" with no benchmark is not a number.
+
 ## The human method, distilled
 
 1. **Flat geometry, post-processed depth.** One plane, AOVs out, raymarch in the compositor.

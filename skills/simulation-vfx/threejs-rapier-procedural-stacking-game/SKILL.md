@@ -64,6 +64,26 @@ Sleep is the performance and stability budget for a tall stack: awake contacts s
 **Why**
 The physics sells the stack; the materials sell the objects. Clearcoat reads as plastic under the same lighting that makes matte roughness read as ceramic, paper, and metal.
 
+## AAA studio practice
+
+Guerrilla Games' Jolt Physics work on Horizon Forbidden West is the AAA anchor for the sleep-and-compound discipline in this skill. Guerrilla switched from a commercial physics engine to Jolt Physics, an open-source engine born as a personal hobby project, and by switching saved memory and executable size and doubled simulation frequency while using less CPU time. The talk describes two systems built to solve bottlenecks while streaming data in and while interacting with the multi-threaded game-object update. Jolt is not Rapier, and no Jolt sleep threshold or compound-collider recipe is claimed here; the transferable practice is the discipline of measuring the physics budget (memory, size, frequency, CPU) before and after a change, and of designing bodies so background streaming does not wake the world. Source: https://gdcvault.com/play/1027560/Architecting-Jolt-Physics-for-Horizon
+
+The compound-collider rule itself is engine-neutral and documented for Unity's PhysX integration: any collider on a non-kinematic Rigidbody must be convex, a single convex hull of a concave mesh is only an approximation that fills holes and concavities, and the accurate routes are splitting the mesh so hulls represent the shape better, building a compound collider from several primitive colliders, or automatic convex decomposition such as V-HACD. That is exactly this skill's Phase 2: primitives by hand, a 12-wall hollow mug instead of one shrink-wrapped hull. Source: https://docs.unity.com/en-us/engine/6000.6/manual/physics-section/physics-overview/rigidbody/rigidbody-configure-colliders
+
+Sleep is the same budget in every engine. Unity's Chaos documentation describes the sleep/wake cycle as a state monitor: below a velocity threshold for a sustained period the body freezes and stops running physics updates, consuming near-zero CPU until a collision or script wakes it. The Rapier-specific sleep thresholds in this skill remain unanswered in the source, so no threshold value is imported from Chaos, Jolt or PhysX; the gate below measures Rapier's actual behaviour instead of borrowing another engine's numbers. A second, non-AAA source states the web-physics version of the same rules: use primitives wherever possible, never use a trimesh for a dynamic body, decompose concave meshes into a compound of convex parts, and reduce the active body count first, since that is the single most effective optimization. Source: https://abratabia.com/game-physics/physics-performance.php
+
+**Agent automation**
+
+Keep a `stacking-manifest.json` beside the game code, written by the agent, with: `prop_colliders` (per prop: primitive list and count, with the mug's 12-wall hollow collider recorded separately), `sleep_state_log` (per body: asleep or awake at each sampled time, recorded from Rapier, with no threshold value claimed), `tower_heights` (2.35 m to 3.40 m, the heights stated in the source, plus any heights measured in a local run, labeled separately), `roughness_band` (0.45 to 0.8, the author's stated band), and `bundle_size` (measured mobile bundle size, or `unmeasured`).
+
+Agent-executable gates:
+
+1. Collider-inventory gate: parse the prop definitions and list every collider primitive per prop. A prop with a single convex hull where the source requires a compound or hollow collider fails Phase 2.
+2. Hollow-mug gate: drop a small object into the mug in a test run and record whether it lands inside or sits on an invisible lid. The 12 walls are a count to verify in code, not a visual claim.
+3. Sleep-wake gate: let a tower settle, sample each body's sleep state over a timed interval, then drop a heavy prop and sample again. Record the settle time, the calm interval, and the wake result as measured; do not record a sleep threshold, since the source never answered the tuning question.
+4. Edge-catch gate: place a can on a book edge in a test run and record whether it catches or slides off. A slide is a collider failure per Phase 2, not a physics failure, and must be logged as such.
+5. Matte-band gate: scan material definitions and list any roughness outside 0.45 to 0.8. An out-of-band material is the old clearcoat look per Phase 4, even if it looks fine in one screenshot.
+
 ## The human method, distilled
 
 1. **Procedural in code, tiny on mobile.** No external models, animation hooks built in.
