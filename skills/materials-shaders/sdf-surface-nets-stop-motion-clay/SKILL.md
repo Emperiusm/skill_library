@@ -141,6 +141,74 @@ claimed here.
   meant to be driven by a coding agent, with the rendered frame as
   the verification step.
 
+## AAA studio practice
+
+- **Surface nets as the meshing algorithm.** Surface Nets
+  extracts an isosurface mesh from a signed distance field
+  sampled on a regular grid, placing one vertex per cube that
+  contains the surface and connecting adjacent vertices, with
+  normals estimated from SDF derivatives by central differencing
+  and interpolation along voxel cube edges. Chunks must be
+  padded with a 1-voxel border copied from neighbours so chunk
+  seams join. That padding rule is the production detail this
+  skill's "mesh once" rule needs at chunk boundaries, if the
+  scene ever grows past a single SDF volume. Source:
+  https://docs.rs/fast-surface-nets/0.2.1/src/fast_surface_nets/lib.rs.html
+- **SDF voxel engines re-mesh only what changed.** In a
+  procedural SDF voxel engine, the SDF values are written back
+  and only affected chunks get re-meshed, and the mesh is
+  smooth with no staircase artifacts because the surface is
+  interpolated between grid samples. The author's stricter rule
+  (never re-mesh during animation) is therefore a deliberate
+  stylistic choice for stop motion, not a technical limit of
+  SDF meshing: re-meshing is available, and the skill rejects
+  it because re-meshing would make creases pop. Source:
+  https://drewridley.com/blog/building-a-voxel-engine
+- **Aardman CG clay: fingerprints are the material.** Aardman's
+  CGI Shaun the Sheep work engineered the clay look back in:
+  baked fingerprint textures, surface irregularities, slightly
+  off geometry, matte chalky response rather than plastic
+  sheen, stepped timing referencing the 12 fps stop-motion
+  cadence, and custom shaders simulating clay's light
+  scattering. In physical claymation, Aardman preserves
+  fingertip impressions in Wallace and Gromit as a deliberate
+  stylistic choice, and Laika pairs physical puppets with
+  3D-printed replacement faces for expression range. This
+  skill's shader-bump fingerprints and matte-except-eyes rule
+  are the browser equivalent of that same discipline. Sources:
+  http://videocue.io/looks/aardman-cg-shaun and
+  https://www.toolsforfilm.com/glossary/claymation
+
+**Agent-executable upgrades**
+
+1. **Mesh-once hash gate.** Hash the built geometry buffer
+   after the build-time mesh pass and again after an animation
+   run. The hashes must be identical: any difference means a
+   re-mesh happened during animation and the run fails the
+   skill's core rule.
+2. **Rest-position print test.** Render the same pose twice
+   with the surface crawled to two different boil frames. The
+   fingerprint bump must stay glued to the same surface
+   points in both renders; sliding prints mean the bump is
+   not sampled from rest position, and the run stops for a
+   shader fix, not a noise tweak.
+3. **Matte-and-eyes check.** Record per piece: roughness and
+   shininess settings, with eyes as the only shiny material.
+   A render pair (full scene, eyes isolated) verifies the
+   rationing in Phase 2 rather than trusting the material
+   names.
+4. **Boil frame-diff gate.** Compare consecutive frames: the
+   difference must be confined to the small per-frame vertex
+   jitter along normals, with no silhouette jump. A large
+   silhouette change between adjacent frames is a pop, and
+   the frame is rejected.
+5. **Agent-loop manifest (`clay-run.json`).** For every agent
+   iteration, record the scene description hash, the rendered
+   frame hash, the defect found on the frame, and the fix
+   applied. The loop's verification is the rendered frame,
+   per Phase 5, so a fix with no frame hash is not recorded
+   as verified.
+
 ## The human method, distilled
 
 1. **Mesh once, never during animation**: the SDF carries only coarse

@@ -148,6 +148,64 @@ menu), Space (play/pause), G (grab/move), R (rotate), S (scale), A
   doing proper character animation and animating other objects, you
   probably don't want to use it for most things."
 
+## AAA studio practice
+
+No AAA game-studio source for Blender auto-keying itself was
+found, and none is claimed here. What production practice does
+supply is the contrast that bounds this skill: auto-keying is a
+quick-object-motion shortcut, not the character-animation
+blocking method.
+
+- **Blender's own keyframing contract.** The Blender Python API
+  documents `use_keyframe_insert_available` ("Insert Keyframes
+  only for properties that are already animated") and
+  `use_auto_keyframe_insert_needed` (skip keys that do not affect
+  the animation) as preferences, confirming that the Phase 3
+  setting is a deliberate, scriptable preference rather than a
+  per-scene accident. Source:
+  https://docs.blender.org/api/4.5/bpy.types.PreferencesEdit.html
+- **The professional tip, stated the same way.** Nathan Vegdahl's
+  pro tip, as reported by Creative Bloq, is identical in
+  substance to Phase 3: with Only Insert Available on, auto-keying
+  affects only scene elements already animated, so manual keying
+  is how the animator tells Blender "I want this to be
+  animated," after which auto-keying takes over. The same tip
+  names the drawback this skill's Phase 4 guards against:
+  auto-keying also sets keys on things the animator is not
+  intending to animate. Source:
+  https://www.creativebloq.com/13-blender-tips-pros-7113110
+- **Naughty Dog, Uncharted (GDC 2008 workflow account).** The
+  studio's character work keyframed over mocap for exaggeration,
+  deliberately reduced mocap keyframes, sometimes to only the key
+  poses, and kept a pose library for pasting poses. That is the
+  production shape auto-keying must not be mistaken for: key
+  poses are chosen, then in-betweens are directed. Auto-keying
+  records whatever the hand does, chosen or not. Source:
+  https://www.gameanim.com/2008/04/19/uncharted-mocap/
+
+**Agent-executable upgrades**
+
+1. **Preference audit (headless Blender).** Run a script that
+   prints `bpy.context.preferences.edit.use_keyframe_insert_available`
+   and the scene auto-keying state before animating, and records
+   both in the run log. If Only Insert Available is off, the log
+   must say so explicitly; do not animate a scene whose keying
+   contract is unknown.
+2. **Seed gate.** Before the play-pause-move pass, list every
+   selected object's F-curves (via its animation data) and
+   require at least one keyed LocRotScale channel. An object
+   with no F-curves gets the manual seed key from Phase 1 first;
+   auto-keying is never started on an unseeded object.
+3. **Stray-key sweep.** After auto-keying is turned off, list
+   objects and bones whose F-curves gained keys during the
+   session and compare them with the intended animated set.
+   Any key on a light, camera, or unanimated object is flagged
+   for deletion, with the Phase 4 failure mode named in the log.
+4. **Quick-motion-only label.** Record in the run log that the
+   pass used auto-keying for quick object motion. Character
+   blocking must use explicitly chosen key poses (the Naughty
+   Dog contrast above), not a real-time auto-keyed pass.
+
 ## The human method, distilled
 
 1. **Seed first, then record**: no first keyframe, no auto-keying.

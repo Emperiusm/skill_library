@@ -111,6 +111,78 @@ in the retrieved evidence; none are claimed here.
 - A drawn line would betray the medium: paint in a brick world
   arrives as a sticker or a painted shape, not as a stroke.
 
+## AAA studio practice
+
+- **Animal Logic, The Lego Movie (2014).** The film is CG built
+  to impersonate stop motion: animators followed stop-motion
+  laws, figures were limited by their physical dimensions, and
+  every visible piece corresponded to a real producible brick.
+  The production workflow for "on twos" was to spline first to
+  lock ideas, then manually step the animation down to expose
+  only every other frame (about 12 fps), using threes and fours
+  contextually, while keeping fast movement such as Superman's
+  flight on ones. The film also avoided motion blur, developing
+  ways to represent blur with bricks instead. Sources:
+  https://www.lego.com/categories/adults-welcome/article/was-the-lego-movie-stop-motion
+  and https://vfxreactor.com/films/the-lego-movie-2014
+- **Aardman practice, via the frame-rate literature.** At
+  Aardman, the house style is doubles, with singles used when a
+  character or the camera moves fast. That matches this skill's
+  split exactly in reverse emphasis: the author's camera stays
+  smooth at 24 fps while the figures step, where a physical
+  shoot would more often step both. Record the split as a
+  deliberate choice, not as the physical default. Source:
+  https://theoutline.com/post/6886/why-do-film-people-care-so-much-about-frame-rates
+- **Epic, Path Tracer as a production instrument.** The Path
+  Tracer is a progressive, hardware-accelerated mode for ground
+  truth comparisons and production renders, and final images
+  belong in Movie Render Queue: in the queue, the total samples
+  per pixel is the product of the spatial and temporal sample
+  counts, samples accumulate only while the view is still, and
+  moving the camera or changing materials invalidates the
+  accumulated samples. For animation with reference motion blur,
+  the documented distribution is 1 spatial sample with more
+  temporal samples; for stills, samples go to spatial. The
+  Brave Creatures short shows the production use: Adam Valdez
+  moved a UE5 short to the Path Tracer for skin, hair, and
+  translucent wings, finalising high-fidelity sequences through
+  Movie Render Queue, with extremely shallow depth of field
+  carrying the miniature scale. Sources:
+  https://gamenewsline.com/unreal-path-tracer-instrument-calibration-limits/
+  and
+  https://www.unrealengine.com/spotlights/from-lion-king-to-fairyland-inside-the-brave-creatures
+
+**Agent-executable upgrades**
+
+1. **Frame-rate contract (`lookdev.json`).** Record the figure
+   rate (12 drawings per second), the camera rate (24 fps),
+   and which elements, if any, run on ones (fast moves, per
+   the Lego Movie practice above). A Sequencer track whose
+   figure keys are not held for two frames each fails the
+   contract check.
+2. **Stepped-figures gate.** Before rendering, verify figure
+   animation uses constant (held) interpolation between the
+   12 fps poses while the camera track stays smooth. Do not
+   let a spline pass re-smooth the figures after the step-down.
+3. **Movie Render Queue preset.** Render through Movie Render
+   Queue with the Path Tracer module enabled, anti-aliasing
+   overridden to None, and the spatial-by-temporal sample
+   product recorded per shot in `lookdev.json`. Render a
+   sample ladder (increasing total samples) on one test frame
+   and keep the lowest total that passes visual review; never
+   bake an invented sample count into the skill as a required
+   value, since no count is stated in the source evidence.
+4. **Defect checklist.** Record per shot: edge rounding applied
+   (very small, per the author), seating error present, batch
+   colour variation present, dust and fingerprints omitted on
+   purpose, stud logos omitted on purpose. A shot missing a
+   checklist line is unreviewed, not finished.
+5. **Viewer-feedback log.** Mirror the author's QA loop: log
+   each "what breaks the illusion" note with the shot time,
+   the author's accept or reject decision, and the fix, so
+   the flat-chest and pristine-parts tells in Phase 3 are
+   tracked rather than re-found.
+
 ## The human method, distilled
 
 1. **Real size first**: parts at real proportions, so macro depth of

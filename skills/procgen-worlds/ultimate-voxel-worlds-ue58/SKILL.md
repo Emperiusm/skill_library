@@ -110,6 +110,68 @@ are claimed here.
   not answer that request in the retrieved comments, so seed
   determinism is not claimed for this plugin.
 
+## AAA studio practice
+
+- **Voxel Plugin 2 (Unreal Engine).** The established voxel
+  terrain plugin authors worlds with stamps (height or volume,
+  driven by static data, splines, or graphs) layered onto a
+  Voxel World, states that all procedural generation is
+  deterministic rather than random, and applies materials
+  through Surface Types, including Smart Surface Types that
+  apply a cliff material on steep slopes or snow above a
+  height automatically. Foliage is not handled by the plugin
+  directly; it integrates with Unreal's PCG framework, which
+  can query voxel terrain and metadata. That is the
+  production shape of this skill's graph-plus-editor split:
+  graphs decide placement and material rules, a separate
+  system scatters the things that live on the terrain. Source:
+  https://docs.voxelplugin.com/2.0p8%20-%20v2/design-docs/overview
+- **Planetation (2Bit Studios), 80 Level.** The voxel survival
+  game redefined its biomes on a single world-spanning Voronoi
+  diagram: each cell links to a biome, blending happens between
+  neighbouring biomes along shared edges, and perturbing the
+  sample locations breaks up predictable straight edges. The
+  properties the team relied on were determinism and
+  parallelism, and the fix for stale edge data was to
+  pre-calculate edges, neighbours, and relations at load.
+  That is the direct precedent for this skill's Phase 3: blend
+  along shared borders, and compute the border data once
+  rather than re-deriving it per sample. Source:
+  https://80.lv/articles/learn-how-space-survival-planetation-redefined-voxel-biomes
+
+**Agent-executable upgrades**
+
+1. **Seed-locked regeneration gate.** Record the graph, the
+   seed (if the plugin exposes one; the skill's source
+   evidence does not state that Ultimate Voxel Worlds is
+   deterministic, so determinism is a check to run, not a
+   claim), and the generated biome map hash. Regenerate and
+   require the same hash. A changed hash on identical inputs
+   is logged as non-deterministic generation, and the
+   commenter's deterministic-seed request in the platform
+   note stays open.
+2. **Biome-border transect check.** Sample a line across each
+   biome border and record, per sample, the visual material
+   and the height. Flag any border where height steps by more
+   than one voxel in one cell while the visual material has
+   already blended: that is the stair-step wall from Phase 3,
+   caught as data rather than by eye.
+3. **Feature-variation audit.** For each feature painted in
+   the 3D feature editor, count the distinct variations
+   stored and record the count in the world manifest. A
+   feature with one variation fails the Phase 2 check and is
+   logged as stamped identical.
+4. **In-game round-trip log.** Record each in-game edit with
+   the world state hash before and after, and verify the
+   edited world is the same world the graph designed (same
+   graph hash, same world identifier). An edit that lands in
+   a separate copy fails the Phase 4 rule.
+5. **Platform record.** Record the tested platform (Windows,
+   per the listing) and mark any other platform untested
+   until a run on it is logged. The author's cross-platform
+   expectation stays labelled as expectation, per the
+   platform note.
+
 ## The human method, distilled
 
 1. **Design visually, play in the same world**: no separate export

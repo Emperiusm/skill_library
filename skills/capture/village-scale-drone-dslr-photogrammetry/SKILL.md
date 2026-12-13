@@ -119,6 +119,60 @@ or decimation/retopo steps are stated; none are claimed here.
   geometry to hold the stone-level precision, and treats
   simplification as a downstream export choice.
 
+## AAA studio practice
+
+- **DICE, GDC 2016, "Star Wars: Battlefront and the Art of
+  Photogrammetry" (Keneth Brown, Andrew Hamilton).** DICE
+  photographed real locations and original props from every angle
+  and reconstructed them, using mainly Agisoft software while
+  experimenting with RealityCapture. The talk's central lesson,
+  as summarised in contemporary coverage, is that overlap is the
+  single most important capture factor, and that shooting from
+  further away makes overlap easier to achieve. The same coverage
+  reports the pipeline ran the traditional asset phases but faster,
+  with the high-topology sculpt phase becoming retouching, and an
+  estimated 50% time saving at first, rising toward 70% with
+  pipeline refinements. Sources:
+  https://www.3dmag.com/inspiration/3d-scanning-star-wars-battlefront/
+  and
+  https://3dprintingindustry.com/news/3d-scanning-tech-drives-major-success-battlefield-1-97353/
+- **Scale is not a check: RealityScan control and check points.**
+  Published guidance drawn from the RealityScan and Metashape
+  documentation separates the two jobs: a measured distance or
+  control point sets scale, while separate points held back from
+  the fit are what validate it. RealityScan recommends at least
+  2 control points in 2 to 5 images, with test points distributed
+  evenly in the scene. That is the production correction to this
+  skill's single-stone method: the stone sets scale, it does not
+  prove the scan is dimensionally correct. Source:
+  https://www.3dmag.com/3d-wikipedia/terrestrial-photogrammetry-explained/
+
+**Agent-executable upgrades**
+
+1. **Capture manifest (`capture.json`).** One record per house:
+   drone photo count, ground photo count, shooting minutes per
+   tier, camera and lens, the tape-measured feature and its
+   measured length, and a second, longer baseline measurement
+   held back as a check (adopting the commenter's advice in
+   Phase 3 as the check, not as author practice). Reject a house
+   record that has only the single stone measurement and no
+   held-back check.
+2. **Count gate.** Before reconstruction, count image files per
+   house and tier and compare them with the author's budgets
+   (600 to 1,000 drone, 900 to 1,500 ground). Log any house
+   below budget as under-covered rather than reconstructing it
+   and discovering holes later.
+3. **Scale-and-check gate.** After Define Ground and scaling in
+   RealityScan, measure the held-back baseline in the model and
+   record the difference from the tape value in `capture.json`.
+   A house with no recorded check measurement stays unscaled
+   for game-ready use, however detailed it looks.
+4. **Section-export gate.** If the raw mesh is too large to open
+   and work with on the target machine (the commenter's 50
+   million polygon warning in Phase 4), export sections plus a
+   lower-resolution simplified model and record both in the
+   manifest. Do not silently decimate the only copy.
+
 ## The human method, distilled
 
 1. **Shoot more than feels reasonable**: 600-1,000 drone plus
