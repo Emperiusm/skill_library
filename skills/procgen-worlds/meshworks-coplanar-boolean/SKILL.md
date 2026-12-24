@@ -1,0 +1,211 @@
+---
+name: meshworks-coplanar-boolean
+description: "Run flush, coplanar booleans in Blender with the MeshWorks plugin (Blender Bros) where native Float and Exact solvers glitch: prove the failure first, turn off competing boolean add-ons, snap cutters exactly coplanar, apply and inspect in Edit Mode and wireframe, keep cutters non-destructive until the design settles. Trigger when a boolean cutter must land exactly flush with a surface, or when evaluating MeshWorks before purchase."
+---
+
+# MeshWorks Coplanar Booleans in Blender
+
+## Purpose
+
+Reconstructs the workflow Josh (Blender Bros) demonstrates in "We (Somehow)
+Created The 'Perfect' Boolean in Blender": native Blender booleans fail on
+coplanar geometry, and MeshWorks' own boolean buttons handle the same cases
+cleanly. Every phase has Do, Check, and Why. Evidence limits are part of the
+skill: the mechanism is undisclosed, all demos are cubes and extrusions, and
+the creator's late-video "Mesh Machine" naming conflicts with the MeshWorks
+product name, so verify product identity before buying.
+
+## Source
+
+Source: https://www.youtube.com/watch?v=yafLAslLmkk | 526 s (8:46) |
+YouTube channel scan (JoshGambrell), uploaded 2026-12-22, 4,076 views at
+scan time. Full captions read (241 segments). Comments mined: 6 retrieved.
+
+Tools used: Blender (version not stated), MeshWorks plugin by Blender Bros
+(the product being sold; description link:
+https://www.blenderbros.com/meshworks/), Bool Tool (named only as an add-on
+to turn off), Mesh Machine (named at the end; see naming note below).
+Price stated in the video: $97 list, launch promo "50% off, only 47 bucks"
+(the arithmetic is the creator's; 50% of $97 is $48.50).
+
+This audit reconstructs the exact workflow shown in the video, step by step,
+so another agent can follow the same process. Every phase has three parts:
+**Do** (the action), **Check** (how the human verifies it), and **Why**
+(the principle). The video's core method is: prove native Blender booleans
+fail on coplanar (flush, face-sharing) geometry, then run the same cases
+through MeshWorks' own boolean buttons and inspect the applied result in
+Edit Mode and wireframe.
+
+Naming note, stated plainly because it matters for any purchase decision:
+the description and the first half of the video call the plugin MeshWorks,
+but from about 6:45 the creator repeatedly says "Mesh Machine" ("this is
+why you want to use Mesh Machine for hard surface modeling", "grab a copy
+of Mesh Machine", "Hope you enjoy Mesh Machine"). Mesh Machine is also the
+name of a long-standing third-party Blender hard-surface add-on by a
+different author. The video never explains the two names. Inference,
+labelled: a script slip, or a rename mid-production. Do not buy on the
+assumption that MeshWorks and Mesh Machine are the same product; verify on
+the sales page first.
+
+### Phase 1: Reproduce the native failure on coplanar cutters
+
+**Do**
+1. Place several cubes so cutter faces sit exactly flush with the target
+   mesh's faces (coplanar: "these are on the same exact face. They're
+   sharing the face").
+2. Run a basic (Float solver) difference boolean on the first cutter.
+3. Run the second, then switch its solver to Exact ("change this over to
+   exact, so that way it hopefully works").
+4. Run a regular boolean on a non-coplanar cutter as the control.
+5. Duplicate a cutter, scale it up, run a difference boolean, then switch
+   that one to Exact as well.
+6. Apply all the booleans, hide the cutters, enter Edit Mode.
+
+**Check**
+- The coplanar Float boolean glitches; the coplanar Exact boolean also
+  glitches or leaves stray geometry after applying ("if we actually go in
+  and apply these here, you're going to see it actually didn't work. We
+  [have] this stray geometry right here").
+- The non-coplanar control "works just fine", isolating coplanarity as the
+  variable.
+- Edit Mode verdict: "we basically have a disaster of geometry on this
+  mesh."
+
+**Why**
+The failure is numerical, not user error: "Blender unfortunately can't
+calculate that well" when cutter and target share a face exactly. Exact
+solver (created "about four years ago", per the creator) "tends to work,
+but sometimes it doesn't work", and a result that looks right unapplied
+can still be wrong once applied, so the check must happen after Apply, in
+Edit Mode or wireframe, never on the live preview.
+
+### Phase 2: Reject the standard workaround (move the cutter off the surface)
+
+**Do**
+1. Take the flush union case that Exact appears to fix, inspect it in
+   wireframe: "it's has this weird, you know, issue even with the exact
+   Boolean."
+2. Nudge the cutter slightly off the surface, as commenters usually
+   advise ("why don't you move it a little bit off the surface?").
+3. Apply and inspect the seam.
+
+**Check**
+- Moving off-surface trades the glitch for a defect: "you're going to end
+  up with this little gap right here... this really, really tiny, you
+  know, set of faces and vertices right here."
+
+**Why**
+Flush is often the design intent, not sloppiness: "We want to keep this
+coplanar. We want to keep this flush." A workaround that changes the
+intended geometry (a gap, a sliver face strip) is not a fix for hard-surface
+work where the cutter face is meant to land exactly on the surface.
+
+### Phase 3: Run the same cases through MeshWorks
+
+**Do**
+1. Start a new scene. Turn OFF other boolean add-ons first: the first
+   MeshWorks attempt fails because Bool Tool is still enabled ("the reason
+   that's not working is because I think I have Bool Tool turned on. I need
+   to turn that off... turn off any Boolean add-ons you have").
+2. Vertex-snap a cutter so it is "perfectly overlapped" (coplanar), run
+   MeshWorks difference.
+3. Run a MeshWorks union on a second coplanar cutter; apply it.
+4. Repeat difference and union on coplanar surfaces in wireframe view.
+5. Recreate the tiny-extrusion case: small extrusion, cube snapped flush
+   over it, scaled to cover it, MeshWorks difference.
+6. A/B control: disable MeshWorks, delete that boolean, re-run the same
+   cut natively (Float, then Exact), then re-enable MeshWorks and re-run.
+
+**Check**
+- Each MeshWorks result after Apply: "Zero issues. It's perfect."
+  "Zero geometry issues. Zero, right?"
+- The A/B control fails natively both ways ("we're going to get a
+  disaster... If I go in here and change this to exact, it's still not
+  going to work. We have these really weird mesh artifacts"), then passes
+  again with MeshWorks on, same geometry, one button click.
+
+**Why**
+The claim is a replacement boolean calculation, not a solver setting: "You
+don't need to use exact, float. You don't have to use any of these
+anymore... The whole point of MeshWorks is you don't have to use these
+other bad Boolean calculations." The A/B on identical geometry is the
+evidence offered; the mechanism itself is never disclosed in the video.
+
+### Phase 4: Non-destructive cutter workflow and re-union
+
+**Do**
+1. Keep cutters unapplied and revisit them ("this is completely
+   non-destructive. I can go in here and I can, you know, go to Bull
+   scroll [caption garble, likely a cutter-scroll feature] and just, you
+   know, go back to my Boolean cutters unless I've applied them").
+2. Use the default cutting mode ("which is what I prefer") to cut a
+   coplanar section off in wireframe.
+3. Grid-snap to a corner and re-union the cut piece back into its own
+   object; apply; adjust in Edit Mode.
+4. Fill a remaining small gap with another union.
+
+**Check**
+- Wireframe after each op: "everything looks fantastic. There's zero
+  issues here."
+- Edit Mode after apply and adjustment: "it's going to look completely
+  fine" (with the caveat that pre-apply Edit Mode "looks weird... because
+  this is before I use Mesh Machine" [sic]).
+
+**Why**
+Non-destructive cutters keep hard-surface decisions reversible until the
+apply point, and re-union of a cut-off piece is the stress test: the piece
+lands exactly coplanar with its parent, the precise case native solvers
+fail.
+
+### Phase 5: Product shape and install
+
+**Do**
+1. Install by drag and drop into Blender ("Literally, you drag and drop it
+   into Blender and you're good to go... start using it in the next 20
+   seconds").
+2. Access via pie menu with all boolean options and cutting tools; pitched
+   as "an all-in-one type of plugin" for hard-surface problems beyond
+   booleans, though no other feature is demonstrated in this video.
+
+**Check**
+- No check offered in the video beyond the boolean demos. No version
+  requirement, Blender version range, license terms, or refund terms are
+  stated.
+
+**Why**
+Positioning, quoted: "using default Blender booleans or any other tools is
+like driving horse and carriage in 2026."
+
+### The human method, distilled
+1. Isolate the variable before selling the fix: same cutters, coplanar vs
+   not, Float vs Exact, add-on on vs off, applied and inspected every time.
+2. Never trust the unapplied preview: "it might look like it worked here,
+   but if we actually go in and apply these here, you're going to see it
+   actually didn't work."
+3. Flush is a design requirement, not an error to nudge away: "We want to
+   keep this coplanar. We want to keep this flush."
+4. One conflicting add-on silently breaks the tool: turn off every other
+   boolean add-on before judging the result.
+5. Keep cutters alive and non-destructive until the design settles; apply
+   is the commitment point.
+
+### Comments mined (6 retrieved, gems only)
+- @appuser (mechanism hypothesis, unconfirmed by the creator): "it should
+  tweak the object being used as the 'cutter' so it lines up exactly,
+  compensating for the inaccuracies which cause the issues. It's surprising
+  I haven't seen this before now in other plugins." This is a commenter's
+  inference about how MeshWorks might work, not a disclosed mechanism.
+- @khalilb12 asks the load-bearing question, unanswered in the retrieved
+  thread: "arent you relying on blender 's existing manifold bool?" If the
+  answer is yes, the value is in cutter preparation, not a new solver.
+- @AGW3D asks how it handles organic shapes (sphere, torus), unanswered.
+  Every demo in the video is cubes and extrusions; curved coplanar cases
+  are untested on camera.
+- @tbt_2.0 reports buying it two days earlier and being "totally happy";
+  no parameters or defect reports in the thread.
+
+**Depth status:** FULL for what the video shows (full captions, comments
+mined, no download needed), with three evidence limits stated: the boolean
+mechanism is undisclosed, all demos are box/extrusion geometry (no organic
+or curved coplanar case), and the MeshWorks vs Mesh Machine naming conflict
+is unresolved in the video itself.

@@ -13,15 +13,15 @@ skill.
 
 ## The skills
 
-375 skills in 9 categories, growing with every daily scout run. The full grouped
+377 skills in 9 categories, growing with every daily scout run. The full grouped
 list is in [`skills/`](skills/README.md); new skills are announced in the daily
 reports under [`docs/scout-reports/`](docs/scout-reports/).
 
 | Category | Skills | What it covers |
 |---|---|---|
 | [`capture`](skills/capture/) | 15 | Photogrammetry, 3D Gaussian splats, greenscreen plates, photo-based intake |
-| [`characters`](skills/characters/) | 32 | Character pipelines, consistent identities, rigging, cloth and hair |
-| [`procgen-worlds`](skills/procgen-worlds/) | 67 | Procedural generation: terrain, cities, creatures, whole games from a seed |
+| [`characters`](skills/characters/) | 33 | Character pipelines, consistent identities, rigging, cloth and hair |
+| [`procgen-worlds`](skills/procgen-worlds/) | 68 | Procedural generation: terrain, cities, creatures, whole games from a seed |
 | [`ai-video`](skills/ai-video/) | 63 | AI video generation and editing, multi-shot pipelines, avatar evaluation |
 | [`simulation-vfx`](skills/simulation-vfx/) | 34 | Physics sims, fluids, fracture, VFX effects and environment breakdowns |
 | [`materials-shaders`](skills/materials-shaders/) | 29 | Material authoring, shaders, texturing |
