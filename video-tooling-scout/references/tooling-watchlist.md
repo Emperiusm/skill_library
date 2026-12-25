@@ -511,6 +511,7 @@ How to use it:
 |2026-12-24|AI tri-view clay reference sheet|D9|WATCH|front/side/3-4 matcap clay for sculpting|
 |2026-12-24|Mask-border pivot neck posing|D9|WATCH|pose bust, face stays symmetric|
 |2026-12-24|Shrinkwrap+Solidify+Subdiv modeled brows/lashes|D9|WATCH||
+|2026-12-25|Stylized hair + ponytail sculpt stage (Ryan King Part 4)|D9|WATCH|DEPTH-LIMITED, captions pending, recheck|
 
 
 ## Detail Files
@@ -523,4 +524,4 @@ How to use it:
 - D6: `tooling-watchlist-detail-2026-11-17-to-2026-11-25.md` — first seen 2026-11-17 to 2026-11-25 (65 entries); open with `muse.read` when Detail is D6.
 - D7: `tooling-watchlist-detail-2026-11-26-to-2026-12-04.md` — first seen 2026-11-26 to 2026-12-04 (62 entries); open with `muse.read` when Detail is D7.
 - D8: `tooling-watchlist-detail-2026-12-05-to-2026-12-12.md` — first seen 2026-12-05 to 2026-12-12 (57 entries); open with `muse.read` when Detail is D8.
-- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (5 entries); open with `muse.read` when Detail is D9.
+- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (6 entries); open with `muse.read` when Detail is D9.
