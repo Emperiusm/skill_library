@@ -203,3 +203,118 @@ Genuinely new or distinctive relative to generic sculpting practice: the Blender
 ## Relevance to game pipelines
 
 This is a high-poly character sculpt stage only, for a presentation bust. It does not cover retopology, UV unwrapping, baking, rigging, skinning, blendshapes, PBR texturing, or hair (neither curves nor cards); hair is announced for Part 4, materials and rendering for later, and the only texturing hint is that final voxel density (0.002) is partly chosen to support vertex painting. Commenters asking about texturing and hair curves got no answers, which matches the gap: those stages simply are not in the released material. Adjacency notes for a game pipeline: the separate-object segmentation (eyeball, brows, lashes, shirt) maps reasonably onto game character part separation, and the modeled brow and lash pieces are closer to game-ready geometry than the sculpt. Against that, the workflow is actively anti-pipeline in places a game asset would care about: voxel remesh topology is not deformation topology, the pose and expression are baked into the sculpt, mirrors are applied and symmetry destroyed at the end, and there is no neutral-pose, retopo-ready checkpoint preserved on camera beyond the incremental saves. Verdict: useful as a stylized head sculpting reference and for the reference-sheet and mask-pivot techniques; it does not fill retopo, UV, rig, texture, or hair gaps, and nothing in Parts 1 to 3 should be mistaken for a game-ready character workflow.
+
+## AAA studio practice
+
+Added 2026-12-24 from production sources. This section does not turn the
+bust sculpt above into a game character. It records what shipped-game and
+studio character pipelines do around a sculpt like this, so an agent stops
+at the right checkpoint and hands off the right artifacts.
+
+- **The sculpt is an intermediate, not the shipping asset.** Blizzard's
+  Overwatch team shared high-poly ZBrush work explicitly as work that
+  "helped support the final assets you see in the game", used to concept,
+  sculpt, and block out in 3D, with concept, tech art, animation, audio,
+  story, and game design feeding the result (80 Level, The Character Art
+  of Overwatch, Renaud Galand quoted):
+  https://80.lv/articles/the-character-art-of-overwatch
+  Applied here: keep the Phase 15 symmetric, neutral head as the source
+  sculpt. The Phase 14 neck pose and Phase 16 expression are presentation
+  derivatives. Never let the posed, asymmetry-broken file become the only
+  copy, because retopology, rigging, and facial work need the neutral.
+- **Stay in primary form longer than feels finished.** In an
+  Overwatch-style stylized breakdown, Patrick Yeung (Lightstorm
+  Entertainment, Avatar sequels) reports Leticia Gillet's Gnomon method:
+  build primary blockout from duplicated subdivided cubes with the Move
+  brush only, and stay there to protect primary form, silhouette, and
+  clean surfaces, which he calls especially effective for Overwatch
+  characters: https://80.lv/articles/stylized-character-production-tips-and-tricks
+  Applied here: this validates the voxel ladder, and sharpens its gate.
+  Do not climb from one remesh value to the next until the silhouette
+  reads at thumbnail size from front, side, and three-quarter. Detail
+  that only reads zoomed in is not a reason to raise resolution.
+- **Retopology is a separate, deformation-driven mesh, and clothing
+  topology must agree with body topology.** Yeung decimates the sculpt to
+  about 100k polygons, retopologizes in Maya Quad Draw, and lines up
+  topology from body to outfit and accessories so a rigger gets even
+  deformation without penetration from inconsistent topology; his hair,
+  loincloth, and bracelet loops run in continuity with the head, legs,
+  and arm: https://80.lv/articles/stylized-character-production-tips-and-tricks
+  Applied here: the shirt, brows, and lashes being separate objects is
+  only half the game requirement. If this bust goes to a game, the shirt
+  collar and neck loops, and the brow and lash pieces against the face,
+  need loop continuity planned before anyone rigs a head turn or a blink.
+  The 100k figure is that artist's retopo working density, not a budget
+  for this head. Do not copy it as a target.
+- **Reproject sculpt detail onto retopology, then bake from topology plus
+  UVs.** Blender Studio's realistic character workflow reprojects sculpted
+  detail onto the retopology with a Multires modifier subdivided to a
+  similar detail level and a Shrinkwrap modifier below it in Project,
+  Above Surface, Negative mode, applying the shrinkwrap so it lands on
+  the multires subdivisions rather than the base mesh, because sculpt
+  detail is eventually baked from that topology and its UV map:
+  https://studio.blender.org/training/realistic-human-research/reprojection-sculpt-layers/
+  Applied here: if a game version is commissioned, the sequence is
+  neutral sculpt, retopology with eye and mouth loops, UVs, reprojection,
+  then bake. Vertex painting at voxel size 0.002, the density rationale
+  in Phase 15, is a presentation choice and does not substitute for any
+  of those steps.
+- **Keep tertiary detail and expression on separable layers where the
+  tool allows it.** The same Blender Studio workflow puts pores, wrinkles,
+  aging, and complexion on individual sculpt layers to make sculpting
+  less destructive and to sculpt directional wrinkle and expression
+  variations, with clothing tertiary detail on its own layer for separate
+  baking: https://studio.blender.org/training/realistic-human-research/reprojection-sculpt-layers/
+  Applied here, labeled inference: Blender voxel remesh sculpting as
+  shown in Parts 1 to 3 has no such layer separation, so the equivalent
+  discipline is file and collection separation. Neutral, posed, and
+  expression states live as separate saved checkpoints, never as
+  successive destructive edits to one mesh. Note the source's own warning
+  that its Sculpt Layers add-on is required and has pitfalls with
+  modifiers and shape keys, so do not adopt that add-on silently.
+
+### Agent automation
+
+Executable checks an agent can run around the human sculpting above. The
+sculpting judgment stays human. These gates protect the checkpoints.
+
+1. **Neutral-checkpoint gate, before Phase 14.** Duplicate the collection
+   or incrementally save, then record a manifest next to the .blend:
+   object names (head, eyeball, brows, lashes, shirt), symmetry state per
+   object, Mirror modifiers still unapplied, head remesh voxel size, and
+   focal length 100. Fail the gate if the only saved state is already
+   posed or expression-broken. Why: the Overwatch and Blender Studio
+   sources both treat the sculpt as an input to later stages, and later
+   stages need the neutral.
+2. **Silhouette contact sheet at every remesh step.** Render front, side,
+   top, and three-quarter clay views at the matched focal length 100 from
+   Phase 1, plus one thumbnail-size front view, into a dated folder per
+   remesh value (for example `checks/remesh-0.0035/`). The human compares
+   the sheet against the tri-view reference before the next remesh.
+   Check: cheekbone is the farthest-out point in three-quarter, profile
+   landmarks recede nose, top lip, bottom lip, chin, eyes sit at about
+   head-center height. Why: it makes the Phase 8 zoom-out habit an
+   artifact that survives the session instead of a memory.
+3. **Separate-object audit.** Script or manually list every object and
+   verify: eyeball is its own object with Mirror mirrored from the head,
+   brows carry Mirror, Shrinkwrap to head, Solidify, Subdivision in that
+   order, lashes have no Shrinkwrap, shirt is separate, and no Mirror
+   modifier has been applied before Phase 16. Record modifier stacks in
+   the manifest from step 1. Why: applied mirrors and merged parts are
+   the silent failure that destroys the game handoff while the render
+   still looks fine.
+4. **Game-handoff verdict, written, not implied.** If anyone asks whether
+   this is game-ready, answer from a checklist with each item marked
+   present or absent: retopology, UVs, baked maps, rig and skinning,
+   blendshapes or facial rig, hair, LODs. On Parts 1 to 3 evidence every
+   item is absent, so the verdict is presentation bust. Why: the skill's
+   own relevance section already says this, and the checklist stops a
+   polished render from being misread as a production asset.
+5. **Retopo working copy, only if a game version is commissioned.**
+   Decimate a copy of the neutral sculpt for retopology reference and
+   keep the full sculpt untouched for reprojection and baking, following
+   the decimate-then-retopologize and reproject-then-bake order in the
+   sources above. Record the decimated copy's polygon count and the
+   target budget given by the project. If no budget was given, stop and
+   ask for one instead of inventing a number. Why: budgets come from the
+   target game and camera, not from a tutorial.

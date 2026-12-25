@@ -209,3 +209,113 @@ mined, no download needed), with three evidence limits stated: the boolean
 mechanism is undisclosed, all demos are box/extrusion geometry (no organic
 or curved coplanar case), and the MeshWorks vs Mesh Machine naming conflict
 is unresolved in the video itself.
+
+## AAA studio practice
+
+Added 2026-12-24 from production sources. The video proves a narrow claim
+on cubes. Shipped-game hard-surface practice shows where booleans sit in a
+full asset pipeline, and what has to be checked after any boolean, flush
+or not, before the result can ship.
+
+- **Booleans are a blockout and high-poly tool inside a blockout, high-poly,
+  low-poly sequence, not the final topology.** Ron Frölich, Principal Hard
+  Surface Artist at Remedy Entertainment (Alan Wake II, Max Payne 1 & 2
+  Remake; earlier Crytek, Crysis series, Ryse: Son of Rome, Hunt: Showdown),
+  divides modeling into detailed blockout, high-poly, then final unwrapped
+  low-poly, spends the bulk of his time in blockout, and uses Blender
+  Boolean modifiers with Box Cutter there because modifier booleans can be
+  changed or reordered, stay live and non-destructive, and do not care much
+  about topology while shapes are being found:
+  https://80.lv/articles/hard-surface-modeling-tips-tricks-for-creating-a-vintage-quirky-looking-gun
+  Applied here: a clean coplanar cut solves the blockout problem. It does
+  not by itself produce a game low-poly, UVs, or a bake. Judge MeshWorks
+  on the stage it actually serves.
+- **Messy boolean wireframe is acceptable in the high-poly if it bakes
+  cleanly, and that is the real acceptance test.** Henrique Lopes, whose
+  hard-surface credits include Rise of the Tomb Raider, Call of Duty, Rage
+  2, Prey, and Spider-Man, uses sub-d for simple shapes and booleans for
+  complex ones, builds booleans with enough geometry to be dynameshed and
+  polished in ZBrush, and states of the resulting high-poly that it is a
+  complete mess wireframe-wise but what matters is whether it bakes well
+  to the low poly: https://80.lv/articles/004adk-modeling-animating-a-rhino-revolver
+  Applied here: extend the video's Edit Mode and wireframe inspection
+  with a bake test. A flush cut that looks perfect applied can still
+  shade or bake badly, and a topologically ugly high-poly that bakes
+  clean is production-acceptable. Neither direction is visible in the
+  video's demos.
+- **High-poly finish after booleans is its own step: bevels, weighted
+  normals, or remesh and smooth.** Frölich finishes boolean blockouts
+  either with Bevel and Weighted Normal modifiers, which he prefers first
+  because the result stays close to the low-poly in volume and silhouette
+  and bakes cleanly, or with a Lazy Remesh approach: crease sharp edges,
+  Subdivision, Triangulate with Minimum Vertices 5 ahead of subdivision,
+  Remesh set to Sharp with Octree Depth raised until smoothing shows no
+  artifacts, then Corrective Smooth set to Only Smooth:
+  https://80.lv/articles/hard-surface-modeling-tips-tricks-for-creating-a-vintage-quirky-looking-gun
+  Applied here: if a flush boolean edge must catch light in game, plan
+  the bevel or remesh finish explicitly. A mathematically flush, razor
+  edge is a shading decision, not a finished edge.
+- **Live, non-destructive boolean stacks are the established production
+  pattern, with an explicit commit step.** Maxon's ZBrush documentation
+  describes Live Boolean as a real-time preview of addition, subtraction,
+  and intersection SubTools that stays editable, including sculpting and
+  duplicating, until Make Boolean Mesh processes the final model, and
+  notes the preview must be on before final creation so the result can be
+  anticipated: https://help.maxon.net/zbr/en-us/Content/html/user-guide/3d-modeling/modeling-basics/creating-meshes/live-boolean/live-boolean-mode/live-boolean-mode.html
+  Applied here: MeshWorks keeping cutters alive matches this pattern.
+  Keep the same discipline the documentation implies: preview freely,
+  commit deliberately, inspect the committed mesh, never the preview.
+  This source is vendor documentation for ZBrush, not evidence about
+  MeshWorks internals, and it says nothing about coplanar cases.
+- **Native Blender already documents a solver tradeoff for coplanar faces,
+  so any replacement must be benchmarked against all three solvers.**
+  Blender's Python API describes Exact as the slower solver with the best
+  results for coplanar faces, Float as simple and fast without support
+  for overlapping geometry, and Manifold as fastest but working only on
+  manifold meshes: https://docs.blender.org/api/5.1/bpy.types.GeometryNodeMeshBoolean.html
+  Applied here: the video tests Float and Exact. A purchase or pipeline
+  decision in current Blender also needs the Manifold solver in the A/B,
+  on watertight inputs, before concluding a paid plugin is required.
+  Labeled inference: solver availability depends on Blender version,
+  which the video never states, so record the version in every test.
+
+### Agent automation
+
+Executable checks an agent can run before anyone pays for, or standardizes
+on, a boolean plugin. No result below is claimed in advance. The harness
+exists because the video's evidence is cubes, an undisclosed mechanism,
+and an unresolved product name.
+
+1. **Boolean regression scene.** Build one .blend with named cases:
+   coplanar difference, coplanar union, tiny extrusion covered flush
+   (the video's Phase 3 case), re-union of a cut-off piece (Phase 4), and
+   the unanswered commenter cases, a sphere and a torus cutter landing
+   flush. Keep every cutter as a separate, named object. Why: it converts
+   the video's one-off demos plus its open questions into a repeatable
+   test that survives plugin and Blender updates.
+2. **Solver matrix, same geometry every time.** For each case run Float,
+   Exact, and Manifold where the Blender version offers it, then
+   MeshWorks if installed, with all other boolean add-ons disabled as
+   Phase 3 requires. Record Blender version, solver, operation, and
+   pass or fail per case in a table. Why: the A/B on identical geometry
+   is the video's own evidence standard, extended to the solver it
+   omitted.
+3. **Applied-mesh audit, scripted.** After applying each result, count
+   non-manifold edges, loose vertices and edges, internal faces where
+   detectable, face count, and signed volume, and compare volume against
+   the expected result for the cube cases where it is computable by
+   hand. Fail any case with stray geometry even if the viewport looks
+   clean. Why: Phase 1's lesson is that unapplied previews lie. Counts
+   make the Edit Mode inspection repeatable by an agent.
+4. **Bake gate before adoption.** Take one representative hard-surface
+   part through the full sequence the production sources describe:
+   boolean blockout, bevel and weighted normals or remesh finish,
+   low-poly, UVs, bake. Adopt the plugin for production only if the bake
+   is clean, per the Lopes acceptance test above. Why: flush geometry
+   that bakes badly is not a production win, however perfect the cut.
+5. **Identity and license check, recorded.** Before purchase, verify on
+   the sales page that the product is MeshWorks by Blender Bros and not
+   Mesh Machine by its different author, and record Blender version
+   range, license terms, and price actually paid against the video's
+   stated $97 list and $47 launch figures. Why: the naming conflict is
+   unresolved in the source, and no version or license terms were stated.
