@@ -512,8 +512,10 @@ How to use it:
 |2026-12-24|Mask-border pivot neck posing|D9|WATCH|pose bust, face stays symmetric|
 |2026-12-24|Shrinkwrap+Solidify+Subdiv modeled brows/lashes|D9|WATCH||
 |2026-12-25|Stylized hair + ponytail sculpt stage (Ryan King Part 4)|D9|WATCH|DEPTH-LIMITED, captions pending, recheck; seen again 2026-12-26; seen again 2026-12-27|
-|2026-12-26|Stylized head finish stage: lower poly, HDRI lighting, skin/eye materials, render, color variation (Ryan King Part 5)|D9|WATCH|DEPTH-LIMITED, captions unobtainable (429), recheck; seen again 2026-12-27|
+|2026-12-26|Stylized head finish stage: lower poly, HDRI lighting, skin/eye materials, render, color variation (Ryan King Part 5)|D9|WATCH|DEPTH-LIMITED, captions unobtainable (429), recheck; seen again 2026-12-27; seen again 2026-12-28|
 |2026-12-27|Color node plugged into SSS radius (Blender skin material)|D9|WATCH|Part 5 at 16:25, comment gem, creator-confirmed|
+|2026-12-28|Ryan King 2027 Blender channel recommendations (proposed scout channels)|D9|WATCH|18 handles, 8 pipeline-relevant proposals, unverified, Ehsan's call|
+|2026-12-28|P2Design rigging courses (Art Of Effective Rigging 2, Advanced Rigify)|D9|WATCH|adjacent to P1 rig gap, training not a stage|
 
 
 ## Detail Files
@@ -526,4 +528,4 @@ How to use it:
 - D6: `tooling-watchlist-detail-2026-11-17-to-2026-11-25.md` — first seen 2026-11-17 to 2026-11-25 (65 entries); open with `muse.read` when Detail is D6.
 - D7: `tooling-watchlist-detail-2026-11-26-to-2026-12-04.md` — first seen 2026-11-26 to 2026-12-04 (62 entries); open with `muse.read` when Detail is D7.
 - D8: `tooling-watchlist-detail-2026-12-05-to-2026-12-12.md` — first seen 2026-12-05 to 2026-12-12 (57 entries); open with `muse.read` when Detail is D8.
-- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (8 entries); open with `muse.read` when Detail is D9.
+- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (10 entries); open with `muse.read` when Detail is D9.
