@@ -516,6 +516,7 @@ How to use it:
 |2026-12-27|Color node plugged into SSS radius (Blender skin material)|D9|WATCH|Part 5 at 16:25, comment gem, creator-confirmed|
 |2026-12-28|Ryan King 2027 Blender channel recommendations (proposed scout channels)|D9|WATCH|18 handles, 8 pipeline-relevant proposals, unverified, Ehsan's call|
 |2026-12-28|P2Design rigging courses (Art Of Effective Rigging 2, Advanced Rigify)|D9|WATCH|adjacent to P1 rig gap, training not a stage|
+|2026-12-29|3D Secrets 90s gamepad photo-scan + retopology course|D9|WATCH|photo scan, retopologize, buttons, lighting/materials/render; training, not a stage|
 
 
 ## Detail Files
@@ -528,4 +529,4 @@ How to use it:
 - D6: `tooling-watchlist-detail-2026-11-17-to-2026-11-25.md` — first seen 2026-11-17 to 2026-11-25 (65 entries); open with `muse.read` when Detail is D6.
 - D7: `tooling-watchlist-detail-2026-11-26-to-2026-12-04.md` — first seen 2026-11-26 to 2026-12-04 (62 entries); open with `muse.read` when Detail is D7.
 - D8: `tooling-watchlist-detail-2026-12-05-to-2026-12-12.md` — first seen 2026-12-05 to 2026-12-12 (57 entries); open with `muse.read` when Detail is D8.
-- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (10 entries); open with `muse.read` when Detail is D9.
+- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (11 entries); open with `muse.read` when Detail is D9.
