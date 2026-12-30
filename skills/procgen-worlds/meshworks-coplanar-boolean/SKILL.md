@@ -210,6 +210,127 @@ mechanism is undisclosed, all demos are box/extrusion geometry (no organic
 or curved coplanar case), and the MeshWorks vs Mesh Machine naming conflict
 is unresolved in the video itself.
 
+## Update 2026-12-30: BoolWorks, 90-degree connection points, BoolSnap, Guide Snap
+
+Second source: "The Old Boolean Workflow is DEAD..." (Josh - Blender Bros),
+https://www.youtube.com/watch?v=ysw0F_mb3EM | 985 s (16:25), uploaded
+2026-12-29. Full ASR captions read (423 segments); all 51 comments mined.
+No price stated in this video (launch-period lowest price only; the $97 /
+$47 figures above are from the first video). Creator comment: recorded
+about 2 months before upload, since updated to 5.3. Full tutorials are
+included with purchase (creator comment). Naming conflict resolved by the
+creator in comments: "Mesh Machine isn't our addon, just fyi." MeshWorks
+is Blender Bros' product; on-camera "Mesh Machine" slips are slips. The
+verify-identity warning above can be retired.
+
+### Phase 6: Draw cutters with BoolWorks, snapped coplanar
+
+**Do**
+1. Wireframe on, bevel on, BoolWorks on ("which is basically what allows
+   us to draw cutters").
+2. BoolSnap cutters onto the object perfectly coplanar; run difference
+   cuts with bevel off and on; run a flush corner union.
+3. Apply everything and inspect; reverse-test by difference-removing a
+   piece and union-rebuilding the default cube.
+
+**Check**
+- "Absolutely zero topology artifacts" in both bevel states; applied
+  result has "not a single mesh artifact. Zero."
+- Flush union "repaired the geometry perfectly, non-destructively."
+
+**Why**
+Exact snap placement means the solver never sees near-coplanar
+ambiguity. Non-destructive union repair makes cuts reversible by
+geometry, not undo history.
+
+### Phase 7: Judge booleans by their two connection points
+
+**Do**
+1. Native control: many arbitrary booleans (rectangles, rotated cuts,
+   circles, N-gon) on a cube in wireframe; inspect connection points;
+   toggle loop slide; apply and inspect.
+2. MeshWorks on: draw cutters with BoolWorks, add weighted normal,
+   escalate to rotated cuts, circles, N-gon cuts; move cuts after
+   placement. Apply all in one click when modifier-stack performance
+   matters.
+
+**Check**
+- Native connection points run "at a very, very harsh tangent" and
+  produce artifacts; loop slide "doesn't always work... sometimes it
+  makes the result worse."
+- The rule: "the most ideal connection point is not like this, it's 90
+  degrees... every Boolean needs two connection points. And then when
+  you have two at 90 degrees, you can actually go in here and get rid of
+  this junk." Bad connections limit bevels.
+- MeshWorks claim: "Perfectly 90-degree connection points, which
+  dynamically update... it recalculates these connection points at
+  perfect 90-degree angles," including while moving cuts.
+- Stated limit: overlapping bevels still break. "That's just polygon
+  software."
+- Mechanism as disclosed: scenario data in code ("we basically fed this
+  add-on like a ton of different scenarios... it has data in the code
+  that knows... how I should run the connections"). No algorithm, no
+  benchmarks, no timings disclosed.
+
+**Why**
+The 90-degree connection-point rule is product-independent: any boolean
+workflow can be scored by connection tangents before bevel or bake.
+Dynamic recalculation removes topology janitor work after every cut.
+
+### Phase 8: BoolSnap and Guide Snap placement
+
+**Do**
+1. BoolSnap: hold Control for corner snap, hover to choose the snap axis
+   (yellow square); or toggle snap on for edge/vertex snapping without
+   holding Control. Works with bevels on or off.
+2. Repair loop: snap, press X, then X again for union.
+3. Guide Snap: click, hold Shift while hovering reference points to set
+   purple guide lines, align, X X for union. Stated provenance: "we
+   basically built the same feature that Plasticity has."
+4. A/B close: native snapped cube cutter fails coplanar; MeshWorks on,
+   same cut passes non-destructively.
+
+**Check**
+- Guide-snapped union: "Zero topology artifacts. It's perfectly
+  patched." Two misaligned attempts are shown and corrected on camera;
+  alignment is operator-checked.
+- "You don't have to worry about float Booleans or exact Booleans" once
+  snapped coplanar (creator claim).
+
+**Why**
+CAD-style alignment (corner, axis, edge, vertex, guide lines) is what
+makes flush boolean work usable instead of nudged.
+
+### Comments mined 2026-12-30 (51 retrieved, gems only)
+- Manifold objection answered: @mkotechno3972: "you can just use boolean
+  manifold mode and have coplanar stuff since a year ago, in vanilla
+  blender." Creator: "Manifold does not work in every situation. Give it
+  a try on unions, insets and others. It still produces geometry
+  artifacts as shown in the video." Creator-asserted, not benchmarked;
+  add union and inset cases to the solver matrix below.
+- @khalilb12 from use: "even with manifold, meshworks does other
+  cleaning geo nodes (normal weights, auto shading, auto organizing
+  modifers, ...) the latter is a real headache solved by meshworks."
+  Single-user report of features not in captions.
+- Positioning: creator on Boxcutter: "Boxcutter is fantastic, btw. We
+  just needed more base functionality added on top of it, which is what
+  MeshWorks is for." Base functionality under Hard Ops/Boxcutter-class
+  tools, not a replacement. @williamcousert's "what can it do that Hard
+  Ops/Boxcutter can't" went unanswered.
+- Version floor signal: "Great addon too bad I'm stuck at blender 4.1"
+  (@v..7-y6l). Inference, labeled: likely needs newer than 4.1; no
+  version range stated.
+- Top comment pushback (@basspig, 10 likes): coplanar failures "should
+  be considered bugs and blender Foundation should fix the bugs."
+  "Vibe coded" accusation disputed by creator citing MaterialWorks
+  (2022) and development resources; no evidence either way in thread.
+
+**Depth status (update):** FULL for what the video shows. Demos remain
+cubes, rectangles, circles, and N-gon cuts on a box; organic or curved
+coplanar cases still untested; mechanism still undisclosed beyond
+scenario data; Manifold insufficiency creator-asserted in comments.
+
+
 ## AAA studio practice
 
 Added 2026-12-24 from production sources. The video proves a narrow claim
