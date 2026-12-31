@@ -517,7 +517,8 @@ How to use it:
 |2026-12-28|Ryan King 2027 Blender channel recommendations (proposed scout channels)|D9|WATCH|18 handles, 8 pipeline-relevant proposals, unverified, Ehsan's call|
 |2026-12-28|P2Design rigging courses (Art Of Effective Rigging 2, Advanced Rigify)|D9|WATCH|adjacent to P1 rig gap, training not a stage|
 |2026-12-29|3D Secrets 90s gamepad photo-scan + retopology course|D9|WATCH|photo scan, retopologize, buttons, lighting/materials/render; training, not a stage|
-|2026-12-30|Soda-can real-world-scale sub-D prop modeling (Ryan King Part 1)|D9|WATCH|12.3x6.6 cm measured rig, 20-vert cylinder, parts 2-5 pending|
+|2026-12-30|Soda-can real-world-scale sub-D prop modeling (Ryan King Part 1)|D9|WATCH|12.3x6.6 cm measured rig, 20-vert cylinder, parts 2-5 pending; seen again 2026-12-31|
+|2026-12-31|Soda-can lighting/materials/UV + label-in-Blender stage (Ryan King Part 2)|D9|WATCH|HDRI+Track-To rig, Follow Active Quads, UV Smooth All, emission label file|
 
 
 ## Detail Files
@@ -530,4 +531,4 @@ How to use it:
 - D6: `tooling-watchlist-detail-2026-11-17-to-2026-11-25.md` — first seen 2026-11-17 to 2026-11-25 (65 entries); open with `muse.read` when Detail is D6.
 - D7: `tooling-watchlist-detail-2026-11-26-to-2026-12-04.md` — first seen 2026-11-26 to 2026-12-04 (62 entries); open with `muse.read` when Detail is D7.
 - D8: `tooling-watchlist-detail-2026-12-05-to-2026-12-12.md` — first seen 2026-12-05 to 2026-12-12 (57 entries); open with `muse.read` when Detail is D8.
-- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (12 entries); open with `muse.read` when Detail is D9.
+- D9: `tooling-watchlist-detail-2026-12-24.md` — first seen 2026-12-24 onward (13 entries); open with `muse.read` when Detail is D9.

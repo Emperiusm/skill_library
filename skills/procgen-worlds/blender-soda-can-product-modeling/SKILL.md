@@ -1,17 +1,18 @@
 ---
 name: blender-soda-can-product-modeling
-description: "Model a hard-surface product prop in Blender at real-world scale for a product animation: measured reference rig (12.3 by 6.6 cm can), locked unselectable references, 20-vertex cylinder profile by extrude-and-scale rings, asymmetric detail under Mirror, subdivision sharpening with loop cuts and bevels judged at render distance, centimeter-scale clip and merge retuning. Trigger when modeling a small product prop that will be lit, labeled, and animated, or when scale accuracy matters for depth of field."
+description: "Model a hard-surface product prop in Blender at real-world scale for a product animation: measured reference rig (12.3 by 6.6 cm can), locked unselectable references, 20-vertex cylinder profile by extrude-and-scale rings, asymmetric detail under Mirror, subdivision sharpening with loop cuts and bevels judged at render distance, centimeter-scale clip and merge retuning, then HDRI plus Track-To product lighting, brushed-chrome material values, rectangle label UV with Follow Active Quads and Subsurf UV Smooth All, and label authoring as emission geometry in a second Blender file under Standard color management. Trigger when modeling a small product prop that will be lit, labeled, and animated, or when scale accuracy matters for depth of field."
 ---
 
-# Soda Can Product Modeling in Blender (Part 1: Modeling)
+# Soda Can Product Modeling in Blender (Parts 1-2: Modeling, Lighting/Materials/UV/Label Start)
 
 ## Purpose
 
-Reconstructs part 1 of Ryan King Art's 5-part soda can product animation
-series: modeling the entire can. Parts 2 to 5 (lighting/materials/UV,
-label texture in Blender, water droplets/render/composite, spin
-animation) were announced but unpublished when this was audited; do not
-invent them. Every phase has Do, Check, and Why.
+Reconstructs parts 1 and 2 of Ryan King Art's 5-part soda can product
+animation series: modeling the entire can, then lighting, materials, UV
+unwrapping, and the start of the label. Parts 3 to 5 (finish label and
+render it onto the can, water droplets/render/composite, spin animation)
+were announced but unpublished when this was audited; do not invent
+them. Every phase has Do, Check, and Why.
 
 ## Source
 
@@ -179,9 +180,152 @@ at centimeter scale the defaults swallow detail.
 7. Small parts as separate objects; final proportion by eye, even
    against the reference.
 
-**Depth status:** FULL for part 1 (full manual captions, comments
-mined). Parts 2 to 5 pending publication; extend this skill when they
-land instead of guessing their workflows.
+
+## Part 2: Lighting, materials, UV, label start
+
+Source: https://www.youtube.com/watch?v=ZVh2s2MI9R8 | 1255 s (20:55) |
+Ryan King Art, uploaded 2026-12-31. Full ASR captions read (710
+segments). Comments mined: 3 retrieved, no technique gems. Chapters:
+1:38 Lighting, 4:16 Materials, 7:02 UV Unwrap, 12:00 Make Label.
+
+Tools used in part 2: Blender (version not stated), Cycles, Poly Haven
+climbing gym HDRI (free; 1K HDR locked in part 1), creator's Ultimate
+Blender Procedural Material Pack via the Asset Browser (brushed chrome;
+no price stated), Node Wrangler, Vincendo Italic font (free,
+1001fonts.com).
+
+### Phase 7: HDRI environment and throwaway-metal lighting check
+
+**Do**
+1. World Properties, Surface, Color, Environment Texture, open the
+   climbing gym HDRI. Cycles. Color Management Filmic, Look Very High
+   Contrast. Film Transparent on so the HDRI reflects but is not seen.
+2. Temporary can material: gray, metallic up, roughness down, explicitly
+   "just for right now so we can kind of get the lighting right."
+3. Area light to the side; Constraints, Track To, target the can, so it
+   orbits while always pointing at the can. Duplicate to the back,
+   scale up along Z as a rim strip; duplicate again, power down to 2.
+
+**Check**
+- HDRI vertical strips read as lines down the can sides; main light
+  orbited until a bright reflection sits on the side. Lighting stays
+  provisional until the real material lands.
+
+**Why**
+Choose the environment for reflection shape, hide it with transparent
+film, and judge lighting on neutral metal so material tuning never
+chases lighting errors.
+
+### Phase 8: Brushed chrome, 100 mm camera, label slot
+
+**Do**
+1. Delete the throwaway material. Asset Browser search "brushed", drag
+   brushed chrome onto the can.
+2. Camera via Ctrl+Alt+Numpad 0, focal length 100, move out.
+3. Select can, tab, rivet; Ctrl+A Apply Scale before judging material
+   scale.
+4. Values: material scale 40, base color hex C6C6C6, roughness 0.7 as
+   stated by the creator. Brush rotation and clear coat at defaults.
+5. Label slot: Alt+click and Shift+Alt+click label loops, new material
+   "can label", Assign, placeholder dark blue.
+
+**Check**
+- Brushed metal reads on the can top where it will be visible; label
+  region is legible placeholder color.
+
+**Why**
+Three tuned numbers on a library material beat hand-building brushed
+metal; 100 mm flattens perspective for a product read; procedural scale
+is only meaningful after object scale is applied.
+
+### Phase 9: Back seam and rectangle UV with Follow Active Quads
+
+**Do**
+1. Seam on the back edge column through the label: "the back is going
+   to be less visible, so it's a better place to add seams." U, Mark
+   Seam.
+2. Select by "can label" material, U, Unwrap angle based.
+3. Straighten one island corner: rotate/move, then scale each corner
+   edge to 0 on its axis (S, axis constrain, 0, Enter) until edges are
+   perfectly horizontal/vertical.
+4. A select all, Shift+click the straightened face last (active face),
+   Follow Active Quads. Scale island into the UV corner, pivot 2D
+   Cursor at the corner, scale up to fill UV space.
+
+**Check**
+- Whole island is a rectangle; a flat label image maps without length
+  distortion.
+
+**Why**
+A cylindrical label is a rectangle wrapped once. One hidden seam plus
+a rectangular island turns label design into flat design; Follow Active
+Quads propagates one hand-straightened face across the grid.
+
+### Phase 10: UV grid verification and Subsurf UV Smooth = All
+
+**Do**
+1. Image Texture node, New, Generated Type UV Grid, into Base Color.
+   Inspect stretch in rendered or material preview.
+2. Accept mild top-curve stretch where art is a gradient. Fix seam
+   rounding (text would round over) in the Subdivision modifier:
+   Advanced, UV Smooth = All. Do not disable subdivision.
+3. Delete the grid image after the check.
+
+**Check**
+- Grid squares stay square across the seam.
+
+**Why**
+Prove UVs before authoring art. Named failure mode: subdivision UV
+smoothing rounds texture across seams; the fix is one dropdown, not a
+re-unwrap.
+
+### Phase 11: Label authored as emission geometry in a second file
+
+**Do**
+1. In the can file: label faces selected only, UV, Export UV Layout
+   PNG. Save, close. The PNG is the aspect/scale contract.
+2. New file "soda can label": drag in UV layout, rotate 90 degrees
+   upright, orthographic camera, match output resolution aspect to the
+   reference (corner pivot = 3D Cursor; "pretty close" is enough),
+   delete reference, resolution percentage 150.
+3. Gradient plane: Emission shader (delete Principled), Ctrl+B camera
+   boundary, Color Management Standard with Look None ("this is just a
+   texture. It's a color texture"), Gradient Texture, Node Wrangler
+   Ctrl+T, Mapping Z rotation -90, ColorRamp stops hex E52924 (red) to
+   2D31FF (blue) dragged together for contrast. Overlays off.
+4. Text logo: Vincendo Italic, "blend" emission white and "fizz"
+   emission orange hex FF5400 as separate objects; Shift+D black
+   emission duplicates offset as shadow; rename materials; Ctrl+P
+   Object Keep Transform parenting so the logo moves as one. Duplicate
+   pair scaled down for "berry flavor", shadow parented to white copy.
+5. Save. Part 3 announced: finish label, render it, apply to the can.
+
+**Check**
+- Hex colors render exact under Standard transform; logo plus shadow
+  moves as one parented group; layout judged against real-can
+  references.
+
+**Why**
+A second file is a flat design canvas: orthographic camera, emission
+materials, and Standard transform make the render a literal color
+texture. Filmic/AgX belong to the beauty render, never texture
+authoring. Fake brand avoids trademark art while following real layout
+conventions.
+
+### The human method, distilled (part 2 additions)
+
+8. Light on throwaway neutral metal; hero material after lighting.
+9. Seam where the camera will not look; rectangle island via one
+   straightened active face and Follow Active Quads.
+10. UV grid check before art; UV Smooth = All for seam rounding.
+11. Texture authoring is its own scene: exported UV layout as contract,
+    orthographic camera, emission, Standard transform, exact hex.
+
+**Depth status:** FULL for parts 1 and 2 (part 1 full manual captions,
+part 2 full ASR captions, comments mined both). Parts 3 to 5 pending
+publication; extend this skill when they land instead of guessing their
+workflows.
+
 
 ## AAA studio practice
 
