@@ -1,18 +1,20 @@
 ---
 name: blender-soda-can-product-modeling
-description: "Model a hard-surface product prop in Blender at real-world scale for a product animation: measured reference rig (12.3 by 6.6 cm can), locked unselectable references, 20-vertex cylinder profile by extrude-and-scale rings, asymmetric detail under Mirror, subdivision sharpening with loop cuts and bevels judged at render distance, centimeter-scale clip and merge retuning, then HDRI plus Track-To product lighting, brushed-chrome material values, rectangle label UV with Follow Active Quads and Subsurf UV Smooth All, and label authoring as emission geometry in a second Blender file under Standard color management. Trigger when modeling a small product prop that will be lit, labeled, and animated, or when scale accuracy matters for depth of field."
+description: "Model a hard-surface product prop in Blender at real-world scale for a product animation: measured reference rig (12.3 by 6.6 cm can), locked unselectable references, 20-vertex cylinder profile by extrude-and-scale rings, asymmetric detail under Mirror, subdivision sharpening with loop cuts and bevels judged at render distance, centimeter-scale clip and merge retuning, then HDRI plus Track-To product lighting, brushed-chrome material values, rectangle label UV with Follow Active Quads and Subsurf UV Smooth All, and label authoring as emission geometry in a second Blender file under Standard color management, finished with duplicate-text copy density, a 10-sample emission render-to-texture, UV-island orientation flips, seam-in-gradient placement, and a clear-coat printed-metal finish. Trigger when modeling a small product prop that will be lit, labeled, and animated, or when scale accuracy matters for depth of field."
 ---
 
-# Soda Can Product Modeling in Blender (Parts 1-2: Modeling, Lighting/Materials/UV/Label Start)
+# Soda Can Product Modeling in Blender (Parts 1-3: Modeling, Lighting/Materials/UV, Label Finish and Apply)
 
 ## Purpose
 
-Reconstructs parts 1 and 2 of Ryan King Art's 5-part soda can product
+Reconstructs parts 1 to 3 of Ryan King Art's 5-part soda can product
 animation series: modeling the entire can, then lighting, materials, UV
-unwrapping, and the start of the label. Parts 3 to 5 (finish label and
-render it onto the can, water droplets/render/composite, spin animation)
-were announced but unpublished when this was audited; do not invent
-them. Every phase has Do, Check, and Why.
+unwrapping, and label authoring as emission geometry in a second file,
+then finishing the label, rendering it to a texture, applying it to the
+can, and the clear-coat material finish. Parts 4 and 5 (water
+droplets/render/composite, spin animation) were announced but
+unpublished when part 3 was audited; do not invent them. Every phase
+has Do, Check, and Why.
 
 ## Source
 
@@ -321,10 +323,197 @@ conventions.
 11. Texture authoring is its own scene: exported UV layout as contract,
     orthographic camera, emission, Standard transform, exact hex.
 
-**Depth status:** FULL for parts 1 and 2 (part 1 full manual captions,
-part 2 full ASR captions, comments mined both). Parts 3 to 5 pending
-publication; extend this skill when they land instead of guessing their
-workflows.
+
+
+## Part 3: Label finish, render to texture, apply, material finish
+
+Source: https://www.youtube.com/watch?v=t68sLCqt88A | 1771 s (29:31) |
+Ryan King Art, uploaded 2027-01-01. Full ASR captions read (954
+segments). Comments mined: 7 retrieved, no technique gems. Chapters:
+0:15 Can Label, 22:16 Add to Can, 24:53 Fix the Label, 26:06 Decal
+Normal Maps, 26:44 Fix the UV Map, 27:56 Improve Materials.
+
+Tools used in part 3: Blender (version not stated), Cycles at 10 samples
+for the label render, Import Images as Planes (emission), Pixabay label
+images (raspberry, registered, recycle, gluten-free, barcode), Source
+Sans Pro semi-bold/thin/black, RGB Curves and Hue Saturation Value
+nodes, brushed chrome material on the top pieces. Advertised, not used:
+Sci-Fi Decal Normal Maps pack (50 decals, PNG/JPEG, no price stated).
+
+### Phase 12: Slogan and hand-traced gray backing around the logo
+
+**Do**
+1. Deepen the logo shadow offset. Duplicate the flavor-line text pair,
+   edit to "the 3D artist's beverage of choice", center alignment in
+   Text settings, reduce line spacing, replace the shadow copy with a
+   fresh black duplicate offset down.
+2. Backing plane behind the logo, emission gray hex 5B5759. Ctrl+2
+   subdivision, level raised to 4. Trace the italic letterforms with
+   loop cuts dragged to sharpen, edge slide (double-tap G), Ctrl+B
+   bevels, bottom flattened by scaling to 0, faces deleted where the
+   backing opens around descenders. Slogan gets one tilted square
+   backing instead of a letter trace (duplicate a face down, stretch,
+   tilt, loop cuts to sharpen).
+
+**Check**
+- Backing reads as one continuous ribbon in camera view; straight runs
+  stay straight; thickness thinned where it reads heavy.
+
+**Why**
+Flat design is still geometry in this rig: subdivision plus supporting
+loop cuts gives a smooth traced outline with locally sharp corners,
+the part 1 sharpening discipline applied to a label.
+
+### Phase 13: Imported art graded in the shader; copy density from duplicated text
+
+**Do**
+1. Add, Image, Mesh Plane, raspberry image, emission, Import Images as
+   Planes. Three copies, rotated and rescaled for variety. Grade in
+   Shading: RGB Curves pulled up at top and down at bottom for
+   contrast, Hue Saturation Value saturation 2.
+2. Technical copy: duplicate a text object, set Source Sans Pro
+   semi-bold, type "12 fluid ounces, also 355 milliliters". Duplicate
+   and retype per line ("contains caffeine", "naturally flavored").
+   Registered mark as an imported emission plane scaled tiny beside
+   the logo, duplicated and converted to white in the shader
+   (disconnect emission color, emission and base color fully white).
+   Ctrl+J cannot join a text object to a mesh plane; they stay
+   separate.
+3. Nutrition panel from an online reference dragged into the scene
+   (background hidden with H while placing): plane extruded and inset
+   to a thin frame, overlapping extra face deleted, inner emission
+   hex 8155FF as stated, duplicated thin white rule bars, duplicate-
+   text rows in Source Sans Pro black for headings and thin for body
+   ("nutrition facts", "serving size", "calories 140", "percentage
+   daily value", joke row "blender power 100%", legal line copied from
+   reference, "daily values are based on a 2,000 calorie diet").
+4. Parent the whole label: select all, Shift+select background last,
+   Ctrl+P Object (Keep Transform). Delete the reference, Alt+H. Leave
+   top space for the can taper.
+5. Ingredients, best-by 10/2027, company, fake address, copyright line
+   pasted into a text object: all duplicate-text. Lock the background
+   unselectable in the Outliner so box-select grabs elements only.
+   Recycle and gluten-free icons as emission planes whitened in the
+   shader; "please recycle" text. Reserve a blank seam band in the
+   art. Barcode plane plus a white emission backing plane ("barcode
+   white") for even quiet-zone margin.
+
+**Check**
+- Wireframe to place, material preview to judge; overlapping planes
+  glitch outside material preview. "It doesn't have to be exact to the
+  reference. We're just kind of using it as a general guide."
+- Moving the parent moves the whole label; that group scale is the
+  later on-can size control.
+
+**Why**
+Detail is plausible copy density rebuilt element by element from real
+references, never traced. One duplicated text object is the template
+for every line; font weight is the hierarchy. Icons are whitened in
+the shader, not an image editor. Seam space is reserved in the art
+before wrapping.
+
+### Phase 14: Render the label at 10 samples; apply; flip the island, not the art
+
+**Do**
+1. Sampling = 10 ("everything is basically an emission"), save, F12,
+   save PNG as "can label". Close the label file.
+2. Can file, Shading, Image Texture node, open the label PNG, Color to
+   Base Color. Preview is rotated because the part 2 island was
+   rotated: UV Editing, A, rotate island 90 degrees, move/scale into
+   place with axis-constrained scaling.
+3. Label flipped: pivot to Median Point (not 3D Cursor), S, constrain
+   axis, type -1, Enter; repeat -1 on the other axis. Text reads
+   correctly front and back. Scale island to the image size for
+   correct proportions.
+4. Wrap check in orthographic view (numpad 5): nutrition block low,
+   logo wraps too far around the front and reads poorly.
+
+**Check**
+- Front legibility and back block judged wrapped, not flat; seam area
+  free of cut-off content.
+
+**Why**
+Emission plus Standard transform makes the render a literal texture,
+so samples collapse to 10. Orientation errors belong to the UV island:
+rotate 90 plus two -1 flips is numeric and reversible, and pivot
+choice decides whether the island also translates while flipping.
+
+### Phase 15: Fix-the-label loop and the stale-preview trap
+
+**Do**
+1. Label file: raise ingredients, scale blocks, shrink the whole logo
+   group for readability, shrink one text block. Save, F12, Save As,
+   overwrite "can label" (version-two naming named as the alternative).
+2. Can file: rendered view reloads the texture; material preview does
+   not. Refresh by re-picking the image on the Image Texture node in
+   Shading. Verify nutrition higher, logo smaller. Close label file.
+
+**Check**
+- Both viewports agree after refresh before judging the change.
+
+**Why**
+The two-file split costs one render-overwrite-refresh cycle per
+change, with a named trap: material preview caches the old image.
+Overwriting keeps one canonical texture name.
+
+### Phase 16: Seam in the gradient; logo centered by UV drag
+
+**Do**
+1. Drag the UV island left/right to center the logo on the front face.
+2. Inspect the back seam (red in edit mode): it blends because the
+   texture repeats by default. Mis-scaling deliberately breaks it,
+   proving alignment is scale-dependent.
+3. Park the seam inside a plain gradient band, away from text, so
+   small scale error stays invisible. Final front/back centering in
+   material preview.
+
+**Check**
+- Seam invisible at the back; logo centered front, information
+  centered back.
+
+**Why**
+A rectangle island one repeat wide tiles seamlessly at exact scale;
+a uniform band at the join makes it robust to small error. UV dragging
+is the fine positioner; the art file is never reopened for placement.
+
+### Phase 17: Clear-coat printed-metal finish
+
+**Do**
+1. Shading, rendered viewport. Label material: metallic 1, roughness
+   0.4. Coat weight 1, coat roughness 0.07.
+2. Judge HDRI and light reflections in the label; move lights now
+   that the material is final. Before clear coat "just looks a bit
+   bland"; after adds "that extra layer of shininess".
+3. Brushed chrome on the two top pieces. Layout, rendered view,
+   Ctrl+S. Part 4 announced: condensation droplets and final renders.
+
+**Check**
+- Reflection behavior in rendered view, not the numbers alone.
+
+**Why**
+Printed aluminum is metal under a glossy coat: metallic 1 with
+roughness 0.4 for the metal read, full coat at roughness 0.07 for the
+sharp clear layer.
+
+### The human method, distilled (part 3 additions)
+
+12. Detail is copy density: duplicated text objects, font-weight
+    hierarchy, real-label conventions rebuilt, never traced.
+13. Parent the label to its background and lock the background
+    unselectable; layout becomes one object.
+14. Render emission textures at 10 samples; the PNG is the interface
+    between files.
+15. Fix orientation in the UV island (rotate 90, scale -1, Median
+    Point pivot), never by re-authoring art.
+16. Know the stale-preview trap in the render-overwrite-refresh loop.
+17. Park the seam in a uniform gradient band; center by dragging UVs.
+18. Printed metal finish: metallic 1, roughness 0.4, coat 1, coat
+    roughness 0.07, judged by reflections.
+
+**Depth status:** FULL for parts 1 to 3 (part 1 full manual captions,
+parts 2 and 3 full ASR captions, comments mined all). Parts 4 and 5
+pending publication; extend this skill when they land instead of
+guessing their workflows.
 
 
 ## AAA studio practice
